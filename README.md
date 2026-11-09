@@ -80,11 +80,11 @@ Every document is evaluated sequentially through 13 deterministic accounting, fo
 | 4 | `R_IBAN_CHECKSUM` | Payment IBAN Format | Rearranges first 4 chars to end, converts letters, checks `int % 97 == 1` | ISO 7064 MOD-97-10 | **Human review (Yellow)** |
 | 5 | `R_REF_CHECKSUM` | Payment Reference | Finnish creditor reference (viitenumero) weighted right-to-left `[7, 3, 1]` | Finnish Reference 7-3-1 | **Human review (Yellow)** |
 | 6 | `R_DUE_DATE` | Payment Due Date | `due_date == invoice_date + timedelta(days=terms_days)` | Temporal reconciliation | **Human review (Yellow)** |
-| 7 | `R_LINE_ARITH` | Line Item Arithmetic | Recalculates $\text{round}(q \times p, 2) == \text{stated\_net}$ for every line item | Line arithmetic | **Invalid (Red)** |
-| 8 | `R_SUBTOTAL` | Subtotal Net Sum | $\sum \text{line\_nets} == \text{subtotal}$ | Net sum balance | **Invalid (Red)** |
-| 9 | `R_VAT_RATE` | VAT Rate Specification | Confirms $\text{rate} \in \{0\%, 10\%, 14\%, 24\%, 25.5\%\}$ | Finnish VAT brackets | **Human review (Yellow)** |
-| 10 | `R_VAT_CALC` | VAT Calculation | Recalculates $\text{round}(\text{base} \times \frac{\text{rate}}{100}, 2) == \text{vat}$ and matches `vat_total` | VAT reconciliation | **Invalid (Red)** |
-| 11 | `R_TOTAL` | Total Balance | $\text{subtotal} + \text{vat\_total} == \text{grand\_total}$ | Financial balance | **Invalid (Red)** |
+| 7 | `R_LINE_ARITH` | Line Item Arithmetic | `round(qty * unit_price, 2) == stated_net` for every line item | Line arithmetic | **Invalid (Red)** |
+| 8 | `R_SUBTOTAL` | Subtotal Net Sum | `sum(line_nets) == subtotal` | Net sum balance | **Invalid (Red)** |
+| 9 | `R_VAT_RATE` | VAT Rate Specification | `rate in {0%, 10%, 14%, 24%, 25.5%}` | Finnish VAT brackets | **Human review (Yellow)** |
+| 10 | `R_VAT_CALC` | VAT Calculation | `round(vat_base * (rate / 100), 2) == vat` and matches `vat_total` | VAT reconciliation | **Invalid (Red)** |
+| 11 | `R_TOTAL` | Total Balance | `subtotal + vat_total == grand_total` | Financial balance | **Invalid (Red)** |
 | 12 | `R_DUPLICATE` | Duplicate Invoice | Detects re-issued duplicate invoices with matching `(supplier_id, invoice_number)` | Audit deduplication | **Human review (Yellow)** |
 | 13 | `R_GROUNDING` | OCR Text Grounding | Flags invoices where extracted values diverge from underlying PDF text layer | Bounding box / OCR grounding | **Human review (Yellow)** |
 
