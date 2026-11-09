@@ -10,7 +10,7 @@
 **Course:** Visualization VU (193.166) 2026W  
 **Author:** Muhammad Sajid Bashir  
 **Group:** OtherTopic 02 (Solo Project)  
-**Repository:** [https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-](https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-)
+**Repository:** [https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-](https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo)
 
 ---
 
