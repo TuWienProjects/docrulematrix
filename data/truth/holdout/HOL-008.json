@@ -1,0 +1,111 @@
+{
+  "id": "HOL-008",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S01",
+  "supplier_name": "Koemäki Kalusteet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "vat_rate_unknown",
+    "expected_failed_rules": [
+      "R_VAT_RATE"
+    ],
+    "detail": {
+      "field": "lines[*].vat_rate",
+      "original": [
+        "25.5"
+      ],
+      "changed_to": "22",
+      "note": "totals recomputed consistently"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "2025-0131",
+    "invoice_date": "2025-02-17",
+    "due_date": "2025-03-03",
+    "delivery_date": "2025-02-17",
+    "payment_terms_days": 14,
+    "order_ref": "PO-8109",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koemäki Kalusteet Oy",
+      "business_id": "3691671-5",
+      "vat_id": "FI36916715",
+      "address": [
+        "Esimerkkikuja 59",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@koemakikalusteetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Footrest / Jalkatuki",
+        "qty": "15",
+        "unit": "pcs",
+        "unit_price": "46.52",
+        "vat_rate": "22",
+        "net": "697.80",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Office chair / Toimistotuoli",
+        "qty": "5",
+        "unit": "pcs",
+        "unit_price": "205.96",
+        "vat_rate": "22",
+        "net": "1029.80",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Office chair / Toimistotuoli",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "126.70",
+        "vat_rate": "22",
+        "net": "2027.20",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koemäki Kalusteet Oy",
+      "iban": "FI47 9999 9905 5473 99",
+      "bic": "DEMOFIXX",
+      "reference": "202599458"
+    },
+    "vat_summary": [
+      {
+        "rate": "22",
+        "base": "3754.80",
+        "vat": "826.06"
+      }
+    ],
+    "subtotal": "3754.80",
+    "vat_total": "826.06",
+    "total": "4580.86"
+  }
+}

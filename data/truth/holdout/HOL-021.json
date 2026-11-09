@@ -1,0 +1,98 @@
+{
+  "id": "HOL-021",
+  "set": "holdout",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S08",
+  "supplier_name": "Demomäki Pakkaus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "00391",
+    "invoice_date": "2025-08-31",
+    "due_date": "2025-09-30",
+    "delivery_date": "2025-08-28",
+    "payment_terms_days": 30,
+    "order_ref": "PO-3778",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demomäki Pakkaus Oy",
+      "business_id": "4192779-3",
+      "vat_id": "FI41927793",
+      "address": [
+        "Esimerkkikuja 92",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@demomakipakkausoy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Lava",
+        "qty": "3",
+        "unit": "kpl",
+        "unit_price": "10.61",
+        "vat_rate": "25.5",
+        "net": "31.83",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kuplamuovi",
+        "qty": "13",
+        "unit": "pak.",
+        "unit_price": "24.83",
+        "vat_rate": "25.5",
+        "net": "322.79",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Lava",
+        "qty": "2",
+        "unit": "kpl",
+        "unit_price": "16.36",
+        "vat_rate": "25.5",
+        "net": "32.72",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demomäki Pakkaus Oy",
+      "iban": "FI80 9999 9921 5534 54",
+      "bic": "DEMOFIXX",
+      "reference": "202564399"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "387.34",
+        "vat": "98.77"
+      }
+    ],
+    "subtotal": "387.34",
+    "vat_total": "98.77",
+    "total": "486.11"
+  }
+}

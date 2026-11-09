@@ -1,0 +1,103 @@
+{
+  "id": "DEV-090",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S11",
+  "supplier_name": "Testiranta Ruokapalvelu Oy",
+  "layout": "variant",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.00",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "2026-0507",
+    "invoice_date": "2026-10-26",
+    "due_date": "2026-11-09",
+    "delivery_date": "2026-10-26",
+    "payment_terms_days": 14,
+    "order_ref": "PO-8356",
+    "currency": "EUR",
+    "seller": {
+      "name": "Testiranta Ruokapalvelu Oy",
+      "business_id": "8258217-0",
+      "vat_id": "FI82582170",
+      "address": [
+        "Harjoituspolku 62",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@testirantaruokapalveluoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Tarjoilupalvelu",
+        "qty": "4",
+        "unit": "h",
+        "unit_price": "50.26",
+        "vat_rate": "25.5",
+        "net": "201.04",
+        "vat_amount": "51.27",
+        "gross": null
+      },
+      {
+        "description": "Tarjoilupalvelu",
+        "qty": "1.5",
+        "unit": "h",
+        "unit_price": "56.64",
+        "vat_rate": "25.5",
+        "net": "84.96",
+        "vat_amount": "21.66",
+        "gross": null
+      },
+      {
+        "description": "Kahvitarjoilu",
+        "qty": "7",
+        "unit": "kpl",
+        "unit_price": "4.09",
+        "vat_rate": "14",
+        "net": "28.63",
+        "vat_amount": "4.01",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Testiranta Ruokapalvelu Oy",
+      "iban": "FI88 9999 9926 7391 24",
+      "bic": "DEMOFIXX",
+      "reference": "202631125"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "286.00",
+        "vat": "72.93"
+      },
+      {
+        "rate": "14",
+        "base": "28.63",
+        "vat": "4.01"
+      }
+    ],
+    "subtotal": "314.63",
+    "vat_total": "76.94",
+    "total": "391.57"
+  }
+}

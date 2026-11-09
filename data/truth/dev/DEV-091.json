@@ -1,0 +1,139 @@
+{
+  "id": "DEV-091",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S02",
+  "supplier_name": "Harjoituslaakso Puhdistus Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "subtotal_off",
+    "expected_failed_rules": [
+      "R_SUBTOTAL",
+      "R_TOTAL"
+    ],
+    "detail": {
+      "field": "subtotal",
+      "original": "4563.13",
+      "delta": "1.00"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "INV000184",
+    "invoice_date": "2026-01-27",
+    "due_date": "2026-02-10",
+    "delivery_date": "2026-01-27",
+    "payment_terms_days": 14,
+    "order_ref": "PO-6701",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituslaakso Puhdistus Oy",
+      "business_id": "7388235-8",
+      "vat_id": "FI73882358",
+      "address": [
+        "Demotie 38",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoituslaaksopuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Disposable gloves / Kertakäyttöhanskat",
+        "qty": "24",
+        "unit": "pkg",
+        "unit_price": "9.06",
+        "vat_rate": "25.5",
+        "net": "217.44",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Floor cleaning concentrate / Lattianpesuaine",
+        "qty": "73",
+        "unit": "l",
+        "unit_price": "11.53",
+        "vat_rate": "25.5",
+        "net": "841.69",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "All-purpose cleaner / Yleispuhdistusaine",
+        "qty": "94",
+        "unit": "l",
+        "unit_price": "4.80",
+        "vat_rate": "25.5",
+        "net": "451.20",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Disinfectant / Desinfiointiaine",
+        "qty": "109",
+        "unit": "l",
+        "unit_price": "25.55",
+        "vat_rate": "25.5",
+        "net": "2784.95",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Disposable gloves / Kertakäyttöhanskat",
+        "qty": "22",
+        "unit": "pkg",
+        "unit_price": "10.48",
+        "vat_rate": "25.5",
+        "net": "230.56",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "37.29",
+        "vat_rate": "25.5",
+        "net": "37.29",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituslaakso Puhdistus Oy",
+      "iban": "FI24 9999 9977 6687 68",
+      "bic": "DEMOFIXX",
+      "reference": "202616946"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "4563.13",
+        "vat": "1163.60"
+      }
+    ],
+    "subtotal": "4564.13",
+    "vat_total": "1163.60",
+    "total": "5726.73"
+  }
+}

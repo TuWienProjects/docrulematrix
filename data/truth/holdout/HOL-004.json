@@ -1,0 +1,258 @@
+{
+  "id": "HOL-004",
+  "set": "holdout",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "-0.02",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00569",
+    "invoice_date": "2025-10-04",
+    "due_date": "2025-11-03",
+    "delivery_date": "2025-09-30",
+    "payment_terms_days": 30,
+    "order_ref": "PO-1580",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513183-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pens / Kynät [6626]",
+        "qty": "29",
+        "unit": "pkg",
+        "unit_price": "4.82",
+        "vat_rate": "25.5",
+        "net": "139.78",
+        "vat_amount": "35.64",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [3574]",
+        "qty": "1",
+        "unit": "pcs",
+        "unit_price": "98.01",
+        "vat_rate": "25.5",
+        "net": "98.01",
+        "vat_amount": "24.99",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [8696]",
+        "qty": "18",
+        "unit": "pcs",
+        "unit_price": "2.01",
+        "vat_rate": "25.5",
+        "net": "36.18",
+        "vat_amount": "9.23",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [5805]",
+        "qty": "27",
+        "unit": "pkg",
+        "unit_price": "3.83",
+        "vat_rate": "25.5",
+        "net": "103.41",
+        "vat_amount": "26.37",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [4641]",
+        "qty": "24",
+        "unit": "pkg",
+        "unit_price": "6.99",
+        "vat_rate": "25.5",
+        "net": "167.76",
+        "vat_amount": "42.78",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [6033]",
+        "qty": "22",
+        "unit": "pcs",
+        "unit_price": "36.38",
+        "vat_rate": "25.5",
+        "net": "800.36",
+        "vat_amount": "204.09",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [3097]",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "4.05",
+        "vat_rate": "25.5",
+        "net": "64.80",
+        "vat_amount": "16.52",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [4724]",
+        "qty": "23",
+        "unit": "pkg",
+        "unit_price": "3.96",
+        "vat_rate": "25.5",
+        "net": "91.08",
+        "vat_amount": "23.23",
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja [7274]",
+        "qty": "10",
+        "unit": "pcs",
+        "unit_price": "9.63",
+        "vat_rate": "25.5",
+        "net": "96.30",
+        "vat_amount": "24.56",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [3457]",
+        "qty": "12",
+        "unit": "pkg",
+        "unit_price": "5.51",
+        "vat_rate": "25.5",
+        "net": "66.12",
+        "vat_amount": "16.86",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [8695]",
+        "qty": "12",
+        "unit": "pkg",
+        "unit_price": "4.02",
+        "vat_rate": "25.5",
+        "net": "48.24",
+        "vat_amount": "12.30",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [3949]",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "55.57",
+        "vat_rate": "25.5",
+        "net": "889.12",
+        "vat_amount": "226.73",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [1910]",
+        "qty": "19",
+        "unit": "pcs",
+        "unit_price": "65.84",
+        "vat_rate": "25.5",
+        "net": "1250.96",
+        "vat_amount": "318.99",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [4237]",
+        "qty": "16",
+        "unit": "pkg",
+        "unit_price": "5.17",
+        "vat_rate": "25.5",
+        "net": "82.72",
+        "vat_amount": "21.09",
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja [4119]",
+        "qty": "4",
+        "unit": "pcs",
+        "unit_price": "11.22",
+        "vat_rate": "25.5",
+        "net": "44.88",
+        "vat_amount": "11.44",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [8941]",
+        "qty": "19",
+        "unit": "pcs",
+        "unit_price": "3.37",
+        "vat_rate": "25.5",
+        "net": "64.03",
+        "vat_amount": "16.33",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [3942]",
+        "qty": "4",
+        "unit": "pkg",
+        "unit_price": "6.73",
+        "vat_rate": "25.5",
+        "net": "26.92",
+        "vat_amount": "6.86",
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja [7240]",
+        "qty": "18",
+        "unit": "pcs",
+        "unit_price": "12.85",
+        "vat_rate": "25.5",
+        "net": "231.30",
+        "vat_amount": "58.98",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [8419]",
+        "qty": "21",
+        "unit": "pcs",
+        "unit_price": "118.04",
+        "vat_rate": "25.5",
+        "net": "2478.84",
+        "vat_amount": "632.10",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": "FI67 9999 9905 8719 89",
+      "bic": "DEMOFIXX",
+      "reference": "202593276"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "6780.81",
+        "vat": "1729.11"
+      }
+    ],
+    "subtotal": "6780.81",
+    "vat_total": "1729.11",
+    "total": "8509.92"
+  }
+}

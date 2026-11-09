@@ -1,0 +1,128 @@
+{
+  "id": "DEV-046",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "ytunnus_digit",
+    "expected_failed_rules": [
+      "R_BID_CHECKSUM"
+    ],
+    "detail": {
+      "field": "seller.business_id",
+      "original": "2513183-2",
+      "changed_to": "2513283-2"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "-0.01",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00564",
+    "invoice_date": "2025-06-26",
+    "due_date": "2025-07-26",
+    "delivery_date": "2025-06-26",
+    "payment_terms_days": 30,
+    "order_ref": "PO-1113",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513283-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [1535]",
+        "qty": "15",
+        "unit": "pcs",
+        "unit_price": "50.83",
+        "vat_rate": "25.5",
+        "net": "762.45",
+        "vat_amount": "194.42",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [1499]",
+        "qty": "12",
+        "unit": "pcs",
+        "unit_price": "137.47",
+        "vat_rate": "25.5",
+        "net": "1649.64",
+        "vat_amount": "420.66",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [4628]",
+        "qty": "8",
+        "unit": "pcs",
+        "unit_price": "3.77",
+        "vat_rate": "25.5",
+        "net": "30.16",
+        "vat_amount": "7.69",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [9428]",
+        "qty": "18",
+        "unit": "pkg",
+        "unit_price": "5.11",
+        "vat_rate": "25.5",
+        "net": "91.98",
+        "vat_amount": "23.45",
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja [9907]",
+        "qty": "17",
+        "unit": "pcs",
+        "unit_price": "10.73",
+        "vat_rate": "25.5",
+        "net": "182.41",
+        "vat_amount": "46.51",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": "FI67 9999 9905 8719 89",
+      "bic": "DEMOFIXX",
+      "reference": "202572572"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2716.64",
+        "vat": "692.74"
+      }
+    ],
+    "subtotal": "2716.64",
+    "vat_total": "692.74",
+    "total": "3409.38"
+  }
+}

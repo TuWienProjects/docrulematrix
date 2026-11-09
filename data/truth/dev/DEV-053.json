@@ -1,0 +1,108 @@
+{
+  "id": "DEV-053",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S04",
+  "supplier_name": "Kuvituskallio IT-palvelut Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "LA-2025-226",
+    "invoice_date": "2025-12-29",
+    "due_date": "2026-01-12",
+    "delivery_date": "2025-12-27",
+    "payment_terms_days": 14,
+    "order_ref": "PO-5984",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvituskallio IT-palvelut Oy",
+      "business_id": "8017964-4",
+      "vat_id": "FI80179644",
+      "address": [
+        "Näytekatu 63",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@kuvituskallioitpalvelutoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "User licence / Käyttäjälisenssi",
+        "qty": "12",
+        "unit": "pcs",
+        "unit_price": "19.60",
+        "vat_rate": "25.5",
+        "net": "235.20",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Backup service / Varmuuskopiointipalvelu",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "144.98",
+        "vat_rate": "25.5",
+        "net": "144.98",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Backup service / Varmuuskopiointipalvelu",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "219.41",
+        "vat_rate": "25.5",
+        "net": "219.41",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "18.98",
+        "vat_rate": "25.5",
+        "net": "18.98",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvituskallio IT-palvelut Oy",
+      "iban": "FI56 9999 9956 2699 92",
+      "bic": "DEMOFIXX",
+      "reference": "202534507"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "618.57",
+        "vat": "157.74"
+      }
+    ],
+    "subtotal": "618.57",
+    "vat_total": "157.74",
+    "total": "776.31"
+  }
+}

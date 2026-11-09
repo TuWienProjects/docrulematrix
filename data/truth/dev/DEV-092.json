@@ -1,0 +1,109 @@
+{
+  "id": "DEV-092",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S03",
+  "supplier_name": "Koeniemi Toimistotarvikkeet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "iban_digit",
+    "expected_failed_rules": [
+      "R_IBAN_CHECKSUM",
+      "R_SUPPLIER_IBAN"
+    ],
+    "detail": {
+      "field": "payment.iban",
+      "original": "FI64 9999 9963 2654 88",
+      "changed_to": "FI64 9999 9963 2654 08"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00189",
+    "invoice_date": "2026-07-01",
+    "due_date": "2026-07-31",
+    "delivery_date": "2026-06-28",
+    "payment_terms_days": 30,
+    "order_ref": "PO-8651",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koeniemi Toimistotarvikkeet Oy",
+      "business_id": "5389529-0",
+      "vat_id": "FI53895290",
+      "address": [
+        "Esimerkkikuja 96",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@koeniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pens / Kynät",
+        "qty": "19",
+        "unit": "pkg",
+        "unit_price": "4.12",
+        "vat_rate": "25.5",
+        "net": "78.28",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot",
+        "qty": "7",
+        "unit": "pcs",
+        "unit_price": "2.88",
+        "vat_rate": "25.5",
+        "net": "20.16",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "17.69",
+        "vat_rate": "25.5",
+        "net": "17.69",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koeniemi Toimistotarvikkeet Oy",
+      "iban": "FI64 9999 9963 2654 08",
+      "bic": "DEMOFIXX",
+      "reference": "202690564"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "116.13",
+        "vat": "29.61"
+      }
+    ],
+    "subtotal": "116.13",
+    "vat_total": "29.61",
+    "total": "145.74"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "DEV-045",
+  "set": "dev",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S02",
+  "supplier_name": "Harjoituslaakso Puhdistus Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "duplicate",
+    "expected_failed_rules": [
+      "R_DUPLICATE"
+    ],
+    "detail": {
+      "duplicate_of": "DEV-059",
+      "note": "identical content re-issued under a new file"
+    }
+  },
+  "duplicate_of": "DEV-059",
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "INV000169",
+    "invoice_date": "2025-11-01",
+    "due_date": "2025-11-15",
+    "delivery_date": "2025-10-30",
+    "payment_terms_days": 14,
+    "order_ref": "PO-8514",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituslaakso Puhdistus Oy",
+      "business_id": "7388235-8",
+      "vat_id": "FI73882358",
+      "address": [
+        "Demotie 38",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoituslaaksopuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Hand soap / Käsisaippua",
+        "qty": "6",
+        "unit": "l",
+        "unit_price": "5.29",
+        "vat_rate": "25.5",
+        "net": "31.74",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "87.35",
+        "vat_rate": "25.5",
+        "net": "87.35",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituslaakso Puhdistus Oy",
+      "iban": "FI24 9999 9977 6687 68",
+      "bic": "DEMOFIXX",
+      "reference": "202599283"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "119.09",
+        "vat": "30.37"
+      }
+    ],
+    "subtotal": "119.09",
+    "vat_total": "30.37",
+    "total": "149.46"
+  }
+}

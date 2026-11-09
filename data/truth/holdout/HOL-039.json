@@ -1,0 +1,128 @@
+{
+  "id": "HOL-039",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S01",
+  "supplier_name": "Koemäki Kalusteet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "2026-0141",
+    "invoice_date": "2026-10-27",
+    "due_date": "2026-11-17",
+    "delivery_date": "2026-10-25",
+    "payment_terms_days": 21,
+    "order_ref": "PO-8682",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koemäki Kalusteet Oy",
+      "business_id": "3691671-5",
+      "vat_id": "FI36916715",
+      "address": [
+        "Esimerkkikuja 59",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@koemakikalusteetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Storage cabinet / Säilytyskaappi",
+        "qty": "3",
+        "unit": "pcs",
+        "unit_price": "251.19",
+        "vat_rate": "25.5",
+        "net": "753.57",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Office chair / Toimistotuoli",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "199.75",
+        "vat_rate": "25.5",
+        "net": "3196.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Storage cabinet / Säilytyskaappi",
+        "qty": "21",
+        "unit": "pcs",
+        "unit_price": "334.73",
+        "vat_rate": "25.5",
+        "net": "7029.33",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Storage cabinet / Säilytyskaappi",
+        "qty": "25",
+        "unit": "pcs",
+        "unit_price": "314.31",
+        "vat_rate": "25.5",
+        "net": "7857.75",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Monitor arm / Näyttötuki",
+        "qty": "22",
+        "unit": "pcs",
+        "unit_price": "76.44",
+        "vat_rate": "25.5",
+        "net": "1681.68",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "32.04",
+        "vat_rate": "25.5",
+        "net": "32.04",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koemäki Kalusteet Oy",
+      "iban": "FI47 9999 9905 5473 99",
+      "bic": "DEMOFIXX",
+      "reference": "202674881"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "20550.37",
+        "vat": "5240.34"
+      }
+    ],
+    "subtotal": "20550.37",
+    "vat_total": "5240.34",
+    "total": "25790.71"
+  }
+}

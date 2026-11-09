@@ -1,0 +1,108 @@
+{
+  "id": "DEV-054",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S02",
+  "supplier_name": "Harjoituslaakso Puhdistus Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "INV000159",
+    "invoice_date": "2026-09-18",
+    "due_date": "2026-10-02",
+    "delivery_date": "2026-09-13",
+    "payment_terms_days": 14,
+    "order_ref": "PO-3425",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituslaakso Puhdistus Oy",
+      "business_id": "7388235-8",
+      "vat_id": "FI73882358",
+      "address": [
+        "Demotie 38",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoituslaaksopuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Waste bags / Jätesäkit",
+        "qty": "12",
+        "unit": "pkg",
+        "unit_price": "7.92",
+        "vat_rate": "25.5",
+        "net": "95.04",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Disinfectant / Desinfiointiaine",
+        "qty": "12",
+        "unit": "l",
+        "unit_price": "23.36",
+        "vat_rate": "25.5",
+        "net": "280.32",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Microfibre cloth / Mikrokuitupyyhe",
+        "qty": "5",
+        "unit": "pcs",
+        "unit_price": "3.44",
+        "vat_rate": "25.5",
+        "net": "17.20",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "67.35",
+        "vat_rate": "25.5",
+        "net": "67.35",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituslaakso Puhdistus Oy",
+      "iban": "FI24 9999 9977 6687 68",
+      "bic": "DEMOFIXX",
+      "reference": "202635192"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "459.91",
+        "vat": "117.28"
+      }
+    ],
+    "subtotal": "459.91",
+    "vat_total": "117.28",
+    "total": "577.19"
+  }
+}

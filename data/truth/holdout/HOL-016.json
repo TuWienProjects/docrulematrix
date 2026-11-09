@@ -1,0 +1,88 @@
+{
+  "id": "HOL-016",
+  "set": "holdout",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S07",
+  "supplier_name": "Kuvitusmäki Puhdistus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000360",
+    "invoice_date": "2025-08-09",
+    "due_date": "2025-08-23",
+    "delivery_date": "2025-08-07",
+    "payment_terms_days": 14,
+    "order_ref": "PO-1504",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvitusmäki Puhdistus Oy",
+      "business_id": "0130621-2",
+      "vat_id": "FI01306212",
+      "address": [
+        "Näytekatu 7",
+        "65100 Vaasa, Finland"
+      ],
+      "email": "laskutus@kuvitusmakipuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kertakäyttöhanskat",
+        "qty": "29",
+        "unit": "pak.",
+        "unit_price": "11.28",
+        "vat_rate": "25.5",
+        "net": "327.12",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "35.72",
+        "vat_rate": "25.5",
+        "net": "35.72",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvitusmäki Puhdistus Oy",
+      "iban": "FI67 9999 9909 1431 20",
+      "bic": "DEMOFIXX",
+      "reference": "202537546"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "362.84",
+        "vat": "92.52"
+      }
+    ],
+    "subtotal": "362.84",
+    "vat_total": "92.52",
+    "total": "455.36"
+  }
+}

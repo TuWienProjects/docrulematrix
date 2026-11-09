@@ -1,0 +1,108 @@
+{
+  "id": "DEV-005",
+  "set": "dev",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S15",
+  "supplier_name": "Harjoitusmäki Huolto Ab",
+  "layout": "fi_only",
+  "language": "sv",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "sv",
+    "invoice_number": "202500624",
+    "invoice_date": "2025-07-07",
+    "due_date": "2025-07-21",
+    "delivery_date": "2025-07-06",
+    "payment_terms_days": 14,
+    "order_ref": "PO-4148",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoitusmäki Huolto Ab",
+      "business_id": "8640586-8",
+      "vat_id": "FI86405868",
+      "address": [
+        "Koekatu 77",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoitusmakihuoltoab.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Reservdelar",
+        "qty": "11",
+        "unit": "st",
+        "unit_price": "152.24",
+        "vat_rate": "25.5",
+        "net": "1674.64",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Reservdelar",
+        "qty": "24",
+        "unit": "st",
+        "unit_price": "169.52",
+        "vat_rate": "25.5",
+        "net": "4068.48",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Periodiskt underhåll",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "434.85",
+        "vat_rate": "25.5",
+        "net": "434.85",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Frakt",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "22.11",
+        "vat_rate": "25.5",
+        "net": "22.11",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoitusmäki Huolto Ab",
+      "iban": "FI16 9999 9954 6567 29",
+      "bic": "DEMOFIXX",
+      "reference": "202563992"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "6200.08",
+        "vat": "1581.02"
+      }
+    ],
+    "subtotal": "6200.08",
+    "vat_total": "1581.02",
+    "total": "7781.10"
+  }
+}

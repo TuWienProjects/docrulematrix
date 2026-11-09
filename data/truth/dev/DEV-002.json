@@ -1,0 +1,98 @@
+{
+  "id": "DEV-002",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.00",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00549",
+    "invoice_date": "2026-07-16",
+    "due_date": "2026-08-15",
+    "delivery_date": "2026-07-12",
+    "payment_terms_days": 30,
+    "order_ref": "PO-3650",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513183-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Stapler / Nitoja [1457]",
+        "qty": "24",
+        "unit": "pcs",
+        "unit_price": "4.04",
+        "vat_rate": "25.5",
+        "net": "96.96",
+        "vat_amount": "24.72",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [7016]",
+        "qty": "20",
+        "unit": "pcs",
+        "unit_price": "123.35",
+        "vat_rate": "25.5",
+        "net": "2467.00",
+        "vat_amount": "629.09",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [2779]",
+        "qty": "17",
+        "unit": "pcs",
+        "unit_price": "1.31",
+        "vat_rate": "25.5",
+        "net": "22.27",
+        "vat_amount": "5.68",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": "FI67 9999 9905 8719 89",
+      "bic": "DEMOFIXX",
+      "reference": "202699206"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2586.23",
+        "vat": "659.49"
+      }
+    ],
+    "subtotal": "2586.23",
+    "vat_total": "659.49",
+    "total": "3245.72"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "DEV-020",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S01",
+  "supplier_name": "Koemäki Kalusteet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "2025-0102",
+    "invoice_date": "2025-04-10",
+    "due_date": "2025-05-01",
+    "delivery_date": "2025-04-06",
+    "payment_terms_days": 21,
+    "order_ref": "PO-8116",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koemäki Kalusteet Oy",
+      "business_id": "3691671-5",
+      "vat_id": "FI36916715",
+      "address": [
+        "Esimerkkikuja 59",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@koemakikalusteetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Meeting table / Kokouspöytä",
+        "qty": "9",
+        "unit": "pcs",
+        "unit_price": "655.71",
+        "vat_rate": "25.5",
+        "net": "5901.39",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Height adjustable desk / Sähköpöytä",
+        "qty": "10",
+        "unit": "pcs",
+        "unit_price": "483.60",
+        "vat_rate": "25.5",
+        "net": "4836.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Monitor arm / Näyttötuki",
+        "qty": "13",
+        "unit": "pcs",
+        "unit_price": "85.78",
+        "vat_rate": "25.5",
+        "net": "1115.14",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "86.24",
+        "vat_rate": "25.5",
+        "net": "86.24",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koemäki Kalusteet Oy",
+      "iban": "FI47 9999 9905 5473 99",
+      "bic": "DEMOFIXX",
+      "reference": "202503871"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "11938.77",
+        "vat": "3044.39"
+      }
+    ],
+    "subtotal": "11938.77",
+    "vat_total": "3044.39",
+    "total": "14983.16"
+  }
+}

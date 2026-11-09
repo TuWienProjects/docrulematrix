@@ -1,0 +1,131 @@
+{
+  "id": "DEV-014",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S03",
+  "supplier_name": "Koeniemi Toimistotarvikkeet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "vat_rate_unknown",
+    "expected_failed_rules": [
+      "R_VAT_RATE"
+    ],
+    "detail": {
+      "field": "lines[*].vat_rate",
+      "original": [
+        "25.5"
+      ],
+      "changed_to": "22",
+      "note": "totals recomputed consistently"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00176",
+    "invoice_date": "2026-06-19",
+    "due_date": "2026-07-03",
+    "delivery_date": "2026-06-15",
+    "payment_terms_days": 14,
+    "order_ref": "PO-6963",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koeniemi Toimistotarvikkeet Oy",
+      "business_id": "5389529-0",
+      "vat_id": "FI53895290",
+      "address": [
+        "Esimerkkikuja 96",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@koeniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4",
+        "qty": "11",
+        "unit": "pkg",
+        "unit_price": "3.53",
+        "vat_rate": "22",
+        "net": "38.83",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja",
+        "qty": "7",
+        "unit": "pcs",
+        "unit_price": "9.99",
+        "vat_rate": "22",
+        "net": "69.93",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput",
+        "qty": "26",
+        "unit": "pkg",
+        "unit_price": "5.02",
+        "vat_rate": "22",
+        "net": "130.52",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti",
+        "qty": "25",
+        "unit": "pcs",
+        "unit_price": "143.16",
+        "vat_rate": "22",
+        "net": "3579.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "17.73",
+        "vat_rate": "22",
+        "net": "17.73",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koeniemi Toimistotarvikkeet Oy",
+      "iban": "FI64 9999 9963 2654 88",
+      "bic": "DEMOFIXX",
+      "reference": "202668693"
+    },
+    "vat_summary": [
+      {
+        "rate": "22",
+        "base": "3836.01",
+        "vat": "843.92"
+      }
+    ],
+    "subtotal": "3836.01",
+    "vat_total": "843.92",
+    "total": "4679.93"
+  }
+}

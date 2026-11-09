@@ -1,0 +1,118 @@
+{
+  "id": "DEV-021",
+  "set": "dev",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S14",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "en",
+    "invoice_number": "LA-2025-583",
+    "invoice_date": "2025-04-07",
+    "due_date": "2025-05-07",
+    "delivery_date": "2025-04-04",
+    "payment_terms_days": 30,
+    "order_ref": "PO-2982",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "5814230-0",
+      "vat_id": "FI58142300",
+      "address": [
+        "Esimerkkikuja 36",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Toner cartridge",
+        "qty": "24",
+        "unit": "pcs",
+        "unit_price": "113.06",
+        "vat_rate": "25.5",
+        "net": "2713.44",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Pens",
+        "qty": "17",
+        "unit": "pkg",
+        "unit_price": "5.93",
+        "vat_rate": "25.5",
+        "net": "100.81",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Pens",
+        "qty": "29",
+        "unit": "pkg",
+        "unit_price": "6.18",
+        "vat_rate": "25.5",
+        "net": "179.22",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Pens",
+        "qty": "30",
+        "unit": "pkg",
+        "unit_price": "2.49",
+        "vat_rate": "25.5",
+        "net": "74.70",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "60.89",
+        "vat_rate": "25.5",
+        "net": "60.89",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI43 9999 9908 7827 12",
+      "bic": "DEMOFIXX",
+      "reference": "202527242"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "3129.06",
+        "vat": "797.91"
+      }
+    ],
+    "subtotal": "3129.06",
+    "vat_total": "797.91",
+    "total": "3926.97"
+  }
+}

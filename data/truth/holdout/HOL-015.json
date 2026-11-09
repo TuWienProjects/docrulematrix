@@ -1,0 +1,138 @@
+{
+  "id": "HOL-015",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S03",
+  "supplier_name": "Koeniemi Toimistotarvikkeet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "total_off",
+    "expected_failed_rules": [
+      "R_TOTAL"
+    ],
+    "detail": {
+      "field": "total",
+      "original": "5101.99",
+      "delta": "0.10"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00191",
+    "invoice_date": "2025-12-30",
+    "due_date": "2026-01-13",
+    "delivery_date": "2025-12-30",
+    "payment_terms_days": 14,
+    "order_ref": "PO-3173",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koeniemi Toimistotarvikkeet Oy",
+      "business_id": "5389529-0",
+      "vat_id": "FI53895290",
+      "address": [
+        "Esimerkkikuja 96",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@koeniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti",
+        "qty": "25",
+        "unit": "pcs",
+        "unit_price": "150.03",
+        "vat_rate": "25.5",
+        "net": "3750.75",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4",
+        "qty": "22",
+        "unit": "pkg",
+        "unit_price": "4.37",
+        "vat_rate": "25.5",
+        "net": "96.14",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot",
+        "qty": "20",
+        "unit": "pcs",
+        "unit_price": "3.75",
+        "vat_rate": "25.5",
+        "net": "75.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4",
+        "qty": "19",
+        "unit": "pkg",
+        "unit_price": "4.21",
+        "vat_rate": "25.5",
+        "net": "79.99",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "2.74",
+        "vat_rate": "25.5",
+        "net": "43.84",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "19.61",
+        "vat_rate": "25.5",
+        "net": "19.61",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koeniemi Toimistotarvikkeet Oy",
+      "iban": "FI64 9999 9963 2654 88",
+      "bic": "DEMOFIXX",
+      "reference": "202565592"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "4065.33",
+        "vat": "1036.66"
+      }
+    ],
+    "subtotal": "4065.33",
+    "vat_total": "1036.66",
+    "total": "5102.09"
+  }
+}

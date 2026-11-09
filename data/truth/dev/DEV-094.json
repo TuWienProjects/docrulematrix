@@ -1,0 +1,89 @@
+{
+  "id": "DEV-094",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S10",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "iban_digit",
+    "expected_failed_rules": [
+      "R_IBAN_CHECKSUM",
+      "R_SUPPLIER_IBAN"
+    ],
+    "detail": {
+      "field": "payment.iban",
+      "original": "FI41 9999 9967 2588 10",
+      "changed_to": "FI41 9999 9967 2588 40"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "202500472",
+    "invoice_date": "2025-05-01",
+    "due_date": "2025-05-31",
+    "delivery_date": "2025-04-26",
+    "payment_terms_days": 30,
+    "order_ref": "PO-6749",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "3329654-9",
+      "vat_id": "FI33296549",
+      "address": [
+        "Testitie 16",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kansiot",
+        "qty": "18",
+        "unit": "kpl",
+        "unit_price": "2.69",
+        "vat_rate": "25.5",
+        "net": "48.42",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI41 9999 9967 2588 40",
+      "bic": "DEMOFIXX",
+      "reference": "202591469"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "48.42",
+        "vat": "12.35"
+      }
+    ],
+    "subtotal": "48.42",
+    "vat_total": "12.35",
+    "total": "60.77"
+  }
+}

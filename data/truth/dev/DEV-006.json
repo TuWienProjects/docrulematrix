@@ -1,0 +1,118 @@
+{
+  "id": "DEV-006",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S08",
+  "supplier_name": "Demomäki Pakkaus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "total_off",
+    "expected_failed_rules": [
+      "R_TOTAL"
+    ],
+    "detail": {
+      "field": "total",
+      "original": "526.42",
+      "delta": "-0.10"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "00360",
+    "invoice_date": "2026-01-08",
+    "due_date": "2026-02-07",
+    "delivery_date": "2026-01-07",
+    "payment_terms_days": 30,
+    "order_ref": "PO-6924",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demomäki Pakkaus Oy",
+      "business_id": "4192779-3",
+      "vat_id": "FI41927793",
+      "address": [
+        "Esimerkkikuja 92",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@demomakipakkausoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pakkausteippi",
+        "qty": "24",
+        "unit": "kpl",
+        "unit_price": "2.50",
+        "vat_rate": "25.5",
+        "net": "60.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Lava",
+        "qty": "19",
+        "unit": "kpl",
+        "unit_price": "9.93",
+        "vat_rate": "25.5",
+        "net": "188.67",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kutistekalvo",
+        "qty": "5",
+        "unit": "kpl",
+        "unit_price": "18.33",
+        "vat_rate": "25.5",
+        "net": "91.65",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "79.14",
+        "vat_rate": "25.5",
+        "net": "79.14",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demomäki Pakkaus Oy",
+      "iban": "FI80 9999 9921 5534 54",
+      "bic": "DEMOFIXX",
+      "reference": "202605685"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "419.46",
+        "vat": "106.96"
+      }
+    ],
+    "subtotal": "419.46",
+    "vat_total": "106.96",
+    "total": "526.32"
+  }
+}

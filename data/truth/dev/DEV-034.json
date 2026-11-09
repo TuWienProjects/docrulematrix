@@ -1,0 +1,88 @@
+{
+  "id": "DEV-034",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S08",
+  "supplier_name": "Demomäki Pakkaus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "00366",
+    "invoice_date": "2025-12-20",
+    "due_date": "2026-01-19",
+    "delivery_date": "2025-12-19",
+    "payment_terms_days": 30,
+    "order_ref": "PO-4348",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demomäki Pakkaus Oy",
+      "business_id": "4192779-3",
+      "vat_id": "FI41927793",
+      "address": [
+        "Esimerkkikuja 92",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@demomakipakkausoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pakkausteippi",
+        "qty": "4",
+        "unit": "kpl",
+        "unit_price": "2.63",
+        "vat_rate": "25.5",
+        "net": "10.52",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "28.26",
+        "vat_rate": "25.5",
+        "net": "28.26",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demomäki Pakkaus Oy",
+      "iban": "FI80 9999 9921 5534 54",
+      "bic": "DEMOFIXX",
+      "reference": "202548108"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "38.78",
+        "vat": "9.89"
+      }
+    ],
+    "subtotal": "38.78",
+    "vat_total": "9.89",
+    "total": "48.67"
+  }
+}

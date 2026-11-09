@@ -1,0 +1,118 @@
+{
+  "id": "HOL-049",
+  "set": "holdout",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S10",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "202500483",
+    "invoice_date": "2025-09-27",
+    "due_date": "2025-10-27",
+    "delivery_date": "2025-09-24",
+    "payment_terms_days": 30,
+    "order_ref": "PO-3198",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "3329654-9",
+      "vat_id": "FI33296549",
+      "address": [
+        "Testitie 16",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kynät",
+        "qty": "25",
+        "unit": "pak.",
+        "unit_price": "6.74",
+        "vat_rate": "25.5",
+        "net": "168.50",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kynät",
+        "qty": "19",
+        "unit": "pak.",
+        "unit_price": "6.02",
+        "vat_rate": "25.5",
+        "net": "114.38",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Nitoja",
+        "qty": "20",
+        "unit": "kpl",
+        "unit_price": "9.25",
+        "vat_rate": "25.5",
+        "net": "185.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Nitoja",
+        "qty": "22",
+        "unit": "kpl",
+        "unit_price": "14.58",
+        "vat_rate": "25.5",
+        "net": "320.76",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kansiot",
+        "qty": "8",
+        "unit": "kpl",
+        "unit_price": "1.23",
+        "vat_rate": "25.5",
+        "net": "9.84",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI41 9999 9967 2588 10",
+      "bic": "DEMOFIXX",
+      "reference": "202574868"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "798.48",
+        "vat": "203.61"
+      }
+    ],
+    "subtotal": "798.48",
+    "vat_total": "203.61",
+    "total": "1002.09"
+  }
+}

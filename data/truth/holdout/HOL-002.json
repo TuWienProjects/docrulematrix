@@ -1,0 +1,118 @@
+{
+  "id": "HOL-002",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S02",
+  "supplier_name": "Harjoituslaakso Puhdistus Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "INV000186",
+    "invoice_date": "2025-12-10",
+    "due_date": "2025-12-24",
+    "delivery_date": "2025-12-07",
+    "payment_terms_days": 14,
+    "order_ref": "PO-8964",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituslaakso Puhdistus Oy",
+      "business_id": "7388235-8",
+      "vat_id": "FI73882358",
+      "address": [
+        "Demotie 38",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoituslaaksopuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Microfibre cloth / Mikrokuitupyyhe",
+        "qty": "24",
+        "unit": "pcs",
+        "unit_price": "4.18",
+        "vat_rate": "25.5",
+        "net": "100.32",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Disinfectant / Desinfiointiaine",
+        "qty": "14",
+        "unit": "l",
+        "unit_price": "23.52",
+        "vat_rate": "25.5",
+        "net": "329.28",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "All-purpose cleaner / Yleispuhdistusaine",
+        "qty": "89",
+        "unit": "l",
+        "unit_price": "5.81",
+        "vat_rate": "25.5",
+        "net": "517.09",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Disinfectant / Desinfiointiaine",
+        "qty": "79",
+        "unit": "l",
+        "unit_price": "12.51",
+        "vat_rate": "25.5",
+        "net": "988.29",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "40.24",
+        "vat_rate": "25.5",
+        "net": "40.24",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituslaakso Puhdistus Oy",
+      "iban": "FI24 9999 9977 6687 68",
+      "bic": "DEMOFIXX",
+      "reference": "202580742"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1975.22",
+        "vat": "503.68"
+      }
+    ],
+    "subtotal": "1975.22",
+    "vat_total": "503.68",
+    "total": "2478.90"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "HOL-027",
+  "set": "holdout",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S07",
+  "supplier_name": "Kuvitusmäki Puhdistus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "iban_digit",
+    "expected_failed_rules": [
+      "R_IBAN_CHECKSUM",
+      "R_SUPPLIER_IBAN"
+    ],
+    "detail": {
+      "field": "payment.iban",
+      "original": "FI67 9999 9909 1431 20",
+      "changed_to": "FI67 9999 3909 1431 20"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000361",
+    "invoice_date": "2025-08-08",
+    "due_date": "2025-08-22",
+    "delivery_date": "2025-08-05",
+    "payment_terms_days": 14,
+    "order_ref": "PO-3552",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvitusmäki Puhdistus Oy",
+      "business_id": "0130621-2",
+      "vat_id": "FI01306212",
+      "address": [
+        "Näytekatu 7",
+        "65100 Vaasa, Finland"
+      ],
+      "email": "laskutus@kuvitusmakipuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Käsisaippua",
+        "qty": "120",
+        "unit": "l",
+        "unit_price": "6.03",
+        "vat_rate": "25.5",
+        "net": "723.60",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvitusmäki Puhdistus Oy",
+      "iban": "FI67 9999 3909 1431 20",
+      "bic": "DEMOFIXX",
+      "reference": "202508517"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "723.60",
+        "vat": "184.52"
+      }
+    ],
+    "subtotal": "723.60",
+    "vat_total": "184.52",
+    "total": "908.12"
+  }
+}

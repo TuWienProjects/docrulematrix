@@ -1,0 +1,163 @@
+{
+  "id": "DEV-030",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S12",
+  "supplier_name": "Esimerkkilaakso Painotalo Oy",
+  "layout": "variant",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.00",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000521",
+    "invoice_date": "2025-12-01",
+    "due_date": "2025-12-15",
+    "delivery_date": "2025-11-27",
+    "payment_terms_days": 14,
+    "order_ref": "PO-5686",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkilaakso Painotalo Oy",
+      "business_id": "1011152-1",
+      "vat_id": "FI10111521",
+      "address": [
+        "Koekatu 69",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@esimerkkilaaksopainotalooy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Esitteet [7412]",
+        "qty": "12",
+        "unit": "kpl",
+        "unit_price": "0.95",
+        "vat_rate": "25.5",
+        "net": "11.40",
+        "vat_amount": "2.91",
+        "gross": "14.31"
+      },
+      {
+        "description": "Esitteet [7372]",
+        "qty": "14",
+        "unit": "kpl",
+        "unit_price": "1.83",
+        "vat_rate": "25.5",
+        "net": "25.62",
+        "vat_amount": "6.53",
+        "gross": "32.15"
+      },
+      {
+        "description": "Käyntikortit [6653]",
+        "qty": "9",
+        "unit": "pak.",
+        "unit_price": "29.12",
+        "vat_rate": "25.5",
+        "net": "262.08",
+        "vat_amount": "66.83",
+        "gross": "328.91"
+      },
+      {
+        "description": "Käyntikortit [5869]",
+        "qty": "28",
+        "unit": "pak.",
+        "unit_price": "18.14",
+        "vat_rate": "25.5",
+        "net": "507.92",
+        "vat_amount": "129.52",
+        "gross": "637.44"
+      },
+      {
+        "description": "Esitteet [1237]",
+        "qty": "9",
+        "unit": "kpl",
+        "unit_price": "1.13",
+        "vat_rate": "25.5",
+        "net": "10.17",
+        "vat_amount": "2.59",
+        "gross": "12.76"
+      },
+      {
+        "description": "Kirjat [5861]",
+        "qty": "9",
+        "unit": "kpl",
+        "unit_price": "25.63",
+        "vat_rate": "10",
+        "net": "230.67",
+        "vat_amount": "23.07",
+        "gross": "253.74"
+      },
+      {
+        "description": "Kirjat [1044]",
+        "qty": "19",
+        "unit": "kpl",
+        "unit_price": "22.21",
+        "vat_rate": "10",
+        "net": "421.99",
+        "vat_amount": "42.20",
+        "gross": "464.19"
+      },
+      {
+        "description": "Esitteet [4484]",
+        "qty": "7",
+        "unit": "kpl",
+        "unit_price": "1.43",
+        "vat_rate": "25.5",
+        "net": "10.01",
+        "vat_amount": "2.55",
+        "gross": "12.56"
+      },
+      {
+        "description": "Kirjat [6780]",
+        "qty": "15",
+        "unit": "kpl",
+        "unit_price": "15.95",
+        "vat_rate": "10",
+        "net": "239.25",
+        "vat_amount": "23.93",
+        "gross": "263.18"
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkilaakso Painotalo Oy",
+      "iban": "FI88 9999 9993 9165 71",
+      "bic": "DEMOFIXX",
+      "reference": "202514420"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "827.20",
+        "vat": "210.94"
+      },
+      {
+        "rate": "10",
+        "base": "891.91",
+        "vat": "89.19"
+      }
+    ],
+    "subtotal": "1719.11",
+    "vat_total": "300.13",
+    "total": "2019.24"
+  }
+}

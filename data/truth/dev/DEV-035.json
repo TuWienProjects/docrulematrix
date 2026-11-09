@@ -1,0 +1,138 @@
+{
+  "id": "DEV-035",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.00",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00562",
+    "invoice_date": "2026-07-14",
+    "due_date": "2026-08-13",
+    "delivery_date": "2026-07-09",
+    "payment_terms_days": 30,
+    "order_ref": "PO-7761",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513183-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Sticky notes / Muistilaput [2137]",
+        "qty": "3",
+        "unit": "pkg",
+        "unit_price": "3.44",
+        "vat_rate": "25.5",
+        "net": "10.32",
+        "vat_amount": "2.63",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [1724]",
+        "qty": "23",
+        "unit": "pkg",
+        "unit_price": "2.23",
+        "vat_rate": "25.5",
+        "net": "51.29",
+        "vat_amount": "13.08",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [1962]",
+        "qty": "19",
+        "unit": "pkg",
+        "unit_price": "6.36",
+        "vat_rate": "25.5",
+        "net": "120.84",
+        "vat_amount": "30.81",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [7705]",
+        "qty": "20",
+        "unit": "pkg",
+        "unit_price": "6.06",
+        "vat_rate": "25.5",
+        "net": "121.20",
+        "vat_amount": "30.91",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [6152]",
+        "qty": "12",
+        "unit": "pcs",
+        "unit_price": "109.09",
+        "vat_rate": "25.5",
+        "net": "1309.08",
+        "vat_amount": "333.82",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [6250]",
+        "qty": "27",
+        "unit": "pkg",
+        "unit_price": "5.98",
+        "vat_rate": "25.5",
+        "net": "161.46",
+        "vat_amount": "41.17",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [3467]",
+        "qty": "4",
+        "unit": "pkg",
+        "unit_price": "3.73",
+        "vat_rate": "25.5",
+        "net": "14.92",
+        "vat_amount": "3.80",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": "FI67 9999 9905 8719 89",
+      "bic": "DEMOFIXX",
+      "reference": "202697143"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1789.11",
+        "vat": "456.22"
+      }
+    ],
+    "subtotal": "1789.11",
+    "vat_total": "456.22",
+    "total": "2245.33"
+  }
+}

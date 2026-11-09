@@ -1,0 +1,137 @@
+{
+  "id": "HOL-032",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S05",
+  "supplier_name": "Demokallio Huolto Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "missing_field",
+    "expected_failed_rules": [
+      "R_SCHEMA"
+    ],
+    "detail": {
+      "field": "due_date",
+      "original": "2026-08-25"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "202600268",
+    "invoice_date": "2026-08-11",
+    "due_date": null,
+    "delivery_date": "2026-08-11",
+    "payment_terms_days": 14,
+    "order_ref": "PO-2058",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demokallio Huolto Oy",
+      "business_id": "6446976-4",
+      "vat_id": "FI64469764",
+      "address": [
+        "Näytekatu 95",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@demokalliohuoltooy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Scheduled service / Määräaikaishuolto",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "454.82",
+        "vat_rate": "25.5",
+        "net": "454.82",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Maintenance work / Huoltotyö",
+        "qty": "2",
+        "unit": "h",
+        "unit_price": "59.13",
+        "vat_rate": "25.5",
+        "net": "118.26",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Scheduled service / Määräaikaishuolto",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "139.55",
+        "vat_rate": "25.5",
+        "net": "139.55",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Scheduled service / Määräaikaishuolto",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "465.44",
+        "vat_rate": "25.5",
+        "net": "465.44",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Spare parts / Varaosat",
+        "qty": "11",
+        "unit": "pcs",
+        "unit_price": "109.39",
+        "vat_rate": "25.5",
+        "net": "1203.29",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "40.44",
+        "vat_rate": "25.5",
+        "net": "40.44",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demokallio Huolto Oy",
+      "iban": "FI65 9999 9994 8188 91",
+      "bic": "DEMOFIXX",
+      "reference": "202609995"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2421.80",
+        "vat": "617.56"
+      }
+    ],
+    "subtotal": "2421.80",
+    "vat_total": "617.56",
+    "total": "3039.36"
+  }
+}

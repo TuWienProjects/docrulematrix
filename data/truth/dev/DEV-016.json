@@ -1,0 +1,108 @@
+{
+  "id": "DEV-016",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S10",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "202500441",
+    "invoice_date": "2025-08-28",
+    "due_date": "2025-09-27",
+    "delivery_date": "2025-08-24",
+    "payment_terms_days": 30,
+    "order_ref": "PO-5589",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "3329654-9",
+      "vat_id": "FI33296549",
+      "address": [
+        "Testitie 16",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kopiopaperi A4",
+        "qty": "24",
+        "unit": "pak.",
+        "unit_price": "4.26",
+        "vat_rate": "25.5",
+        "net": "102.24",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kansiot",
+        "qty": "8",
+        "unit": "kpl",
+        "unit_price": "1.57",
+        "vat_rate": "25.5",
+        "net": "12.56",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Tulostinvärikasetti",
+        "qty": "24",
+        "unit": "kpl",
+        "unit_price": "85.74",
+        "vat_rate": "25.5",
+        "net": "2057.76",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Nitoja",
+        "qty": "8",
+        "unit": "kpl",
+        "unit_price": "9.15",
+        "vat_rate": "25.5",
+        "net": "73.20",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI41 9999 9967 2588 10",
+      "bic": "DEMOFIXX",
+      "reference": "202538134"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2245.76",
+        "vat": "572.67"
+      }
+    ],
+    "subtotal": "2245.76",
+    "vat_total": "572.67",
+    "total": "2818.43"
+  }
+}

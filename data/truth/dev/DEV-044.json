@@ -1,0 +1,111 @@
+{
+  "id": "DEV-044",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S09",
+  "supplier_name": "Koevirta Kuljetus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "vat_rate_unknown",
+    "expected_failed_rules": [
+      "R_VAT_RATE"
+    ],
+    "detail": {
+      "field": "lines[*].vat_rate",
+      "original": [
+        "25.5"
+      ],
+      "changed_to": "22",
+      "note": "totals recomputed consistently"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "LA-2025-402",
+    "invoice_date": "2025-04-29",
+    "due_date": "2025-05-29",
+    "delivery_date": "2025-04-26",
+    "payment_terms_days": 30,
+    "order_ref": "PO-9607",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koevirta Kuljetus Oy",
+      "business_id": "8154358-3",
+      "vat_id": "FI81543583",
+      "address": [
+        "Testitie 88",
+        "40100 Jyväskylä, Finland"
+      ],
+      "email": "laskutus@koevirtakuljetusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kuormausmaksu",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "36.45",
+        "vat_rate": "22",
+        "net": "36.45",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Odotusaika",
+        "qty": "8",
+        "unit": "h",
+        "unit_price": "55.00",
+        "vat_rate": "22",
+        "net": "440.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kuljetuspalvelu",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "294.77",
+        "vat_rate": "22",
+        "net": "294.77",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koevirta Kuljetus Oy",
+      "iban": "FI37 9999 9992 6327 24",
+      "bic": "DEMOFIXX",
+      "reference": "202561936"
+    },
+    "vat_summary": [
+      {
+        "rate": "22",
+        "base": "771.22",
+        "vat": "169.67"
+      }
+    ],
+    "subtotal": "771.22",
+    "vat_total": "169.67",
+    "total": "940.89"
+  }
+}

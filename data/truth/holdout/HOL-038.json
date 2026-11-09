@@ -1,0 +1,117 @@
+{
+  "id": "HOL-038",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S06",
+  "supplier_name": "Koevirta Puhdistus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "duplicate",
+    "expected_failed_rules": [
+      "R_DUPLICATE"
+    ],
+    "detail": {
+      "duplicate_of": "HOL-017",
+      "note": "identical content re-issued under a new file"
+    }
+  },
+  "duplicate_of": "HOL-017",
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "2026-0308",
+    "invoice_date": "2026-03-07",
+    "due_date": "2026-04-06",
+    "delivery_date": "2026-03-02",
+    "payment_terms_days": 30,
+    "order_ref": "PO-5451",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koevirta Puhdistus Oy",
+      "business_id": "1563247-3",
+      "vat_id": "FI15632473",
+      "address": [
+        "Koekatu 32",
+        "02600 Espoo, Finland"
+      ],
+      "email": "laskutus@koevirtapuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Mikrokuitupyyhe",
+        "qty": "13",
+        "unit": "kpl",
+        "unit_price": "3.78",
+        "vat_rate": "25.5",
+        "net": "49.14",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Desinfiointiaine",
+        "qty": "87",
+        "unit": "l",
+        "unit_price": "11.66",
+        "vat_rate": "25.5",
+        "net": "1014.42",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Lattianpesuaine",
+        "qty": "59",
+        "unit": "l",
+        "unit_price": "6.17",
+        "vat_rate": "25.5",
+        "net": "364.03",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Lattianpesuaine",
+        "qty": "32",
+        "unit": "l",
+        "unit_price": "11.99",
+        "vat_rate": "25.5",
+        "net": "383.68",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koevirta Puhdistus Oy",
+      "iban": "FI11 9999 9979 5229 63",
+      "bic": "DEMOFIXX",
+      "reference": "202695970"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1811.27",
+        "vat": "461.87"
+      }
+    ],
+    "subtotal": "1811.27",
+    "vat_total": "461.87",
+    "total": "2273.14"
+  }
+}

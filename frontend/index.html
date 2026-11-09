@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocRuleMatrix - Visual Verification of AI-Extracted Invoices</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER AND CONTROL PANEL (View A)
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="brand-section">
+      <h1>
+        DocRuleMatrix
+        <span class="badge-tuv">TU Wien 193.166</span>
+      </h1>
+      <p>Visual Verification of AI-Extracted Invoice Data with Deterministic Rule Matrices &bull; Muhammad Sajid Bashir</p>
+    </div>
+
+    <!-- Executive KPI summary metrics -->
+    <div class="kpi-container">
+      <div class="kpi-card kpi-total">
+        <div class="kpi-value" id="kpi-total-val">-</div>
+        <div class="kpi-label">Total Invoices</div>
+      </div>
+      <div class="kpi-card kpi-pass">
+        <div class="kpi-value" id="kpi-pass-val" style="color: var(--color-pass);">-</div>
+        <div class="kpi-label">Pass (Green)</div>
+      </div>
+      <div class="kpi-card kpi-review">
+        <div class="kpi-value" id="kpi-review-val" style="color: #b45309;">-</div>
+        <div class="kpi-label">Review (Yellow)</div>
+      </div>
+      <div class="kpi-card kpi-invalid">
+        <div class="kpi-value" id="kpi-invalid-val" style="color: var(--color-invalid);">-</div>
+        <div class="kpi-label">Invalid (Red)</div>
+      </div>
+    </div>
+
+    <!-- Dataset Split Selector -->
+    <div class="split-selector">
+      <button class="split-btn active" data-split="all">All (2,050)</button>
+      <button class="split-btn" data-split="dev">Dev (100)</button>
+      <button class="split-btn" data-split="holdout">Holdout (50)</button>
+      <button class="split-btn" data-split="fixtures">Fixtures (1,900)</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="app-container">
+
+    <!-- VISUALIZATION PANEL (View B): 3 Linked Views -->
+    <section class="vis-panel">
+      <div class="vis-header">
+        <h2>
+          <span>Rule Matrix &amp; Data Flow Architecture</span>
+          <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">
+            (Adapted from IEEE TVCG 2018 "RuleMatrix", Ming et al.)
+          </span>
+        </h2>
+        
+        <!-- Legend -->
+        <div class="vis-legend">
+          <div class="legend-item">
+            <div class="legend-color color-stream"></div>
+            <span>Document Flow</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color color-pass"></div>
+            <span>Pass (Clean)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color color-review"></div>
+            <span>Human Review</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color color-invalid"></div>
+            <span>Invalid</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- D3 Multi-View Canvas Wrapper -->
+      <div class="matrix-container-wrapper">
+        <svg id="vis-canvas"></svg>
+      </div>
+    </section>
+
+    <!-- FILTER AND CONTROL TOOLBAR (View C) -->
+    <section class="filter-toolbar">
+      <div class="filter-group-left">
+        <!-- Triage Quick Filter Pills -->
+        <div class="triage-pills">
+          <button class="triage-pill active" data-route="all">All Records</button>
+          <button class="triage-pill" data-route="Pass">● Pass (Green)</button>
+          <button class="triage-pill" data-route="Human review">● Review (Yellow)</button>
+          <button class="triage-pill" data-route="Invalid">● Invalid (Red)</button>
+        </div>
+
+        <!-- Rule Filter -->
+        <select id="select-rule-filter" class="filter-select">
+          <option value="all">All 13 Rules</option>
+        </select>
+
+        <!-- Supplier Filter -->
+        <select id="select-supplier-filter" class="filter-select">
+          <option value="all">All Suppliers (15)</option>
+        </select>
+      </div>
+
+      <!-- Active Filter Badge & Reset -->
+      <div class="active-filter-indicator">
+        <span id="active-filter-badge" class="filter-badge" style="display: none;"></span>
+        <button id="btn-clear-filters" class="btn-clear-filter" style="display: none;">Reset Filters</button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="input-search" placeholder="Search by ID, invoice #, buyer, seller...">
+      </div>
+    </section>
+
+    <!-- DETAILS-ON-DEMAND DATA TABLE (View D) -->
+    <section class="table-panel">
+      <div class="table-header">
+        <h3>Details-on-Demand: Filtered Invoices</h3>
+        <span class="table-count-label" id="table-count-label">Loading invoices...</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table" id="invoices-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Invoice #</th>
+              <th>Supplier</th>
+              <th>Invoice Date</th>
+              <th>Due Date</th>
+              <th style="text-align: right;">Subtotal</th>
+              <th style="text-align: right;">VAT Total</th>
+              <th style="text-align: right;">Grand Total</th>
+              <th>Triage Route</th>
+              <th>Failed Rules</th>
+              <th style="text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated via TableView -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-container">
+        <span id="page-indicator">Page 1 of 1</span>
+        <div class="pagination-controls">
+          <button class="pagination-btn" id="btn-prev-page" disabled>&larr; Previous</button>
+          <button class="pagination-btn" id="btn-next-page">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Floating Tooltip -->
+  <div class="vis-tooltip" id="vis-tooltip"></div>
+
+  <!-- DETAILS DRAWER MODAL (Details on Demand) -->
+  <div class="drawer-overlay" id="inspection-modal">
+    <div class="drawer-modal">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2>
+            <span>Invoice Inspection:</span>
+            <span id="modal-invoice-id" style="font-family: monospace; color: #0284c7;">-</span>
+          </h2>
+        </div>
+        <button class="drawer-close" id="btn-close-modal">&times;</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-tab="trace">13-Rule Validation Audit Trace</button>
+        <button class="drawer-tab" data-tab="json">Raw Extracted JSON &amp; OCR Metadata</button>
+      </div>
+
+      <div class="drawer-body" id="modal-body-content">
+        <!-- Injected via DocRuleMatrixApp -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: Local D3.js with CDN Fallback -->
+  <script src="vendor/d3.min.js"></script>
+  <script>
+    if (typeof d3 === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- View Components -->
+  <script src="js/sankey_view.js"></script>
+  <script src="js/matrix_view.js"></script>
+  <script src="js/support_view.js"></script>
+  <script src="js/table_view.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

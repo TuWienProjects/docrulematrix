@@ -1,0 +1,118 @@
+{
+  "id": "HOL-019",
+  "set": "holdout",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S12",
+  "supplier_name": "Esimerkkilaakso Painotalo Oy",
+  "layout": "variant",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "reference_digit",
+    "expected_failed_rules": [
+      "R_REF_CHECKSUM"
+    ],
+    "detail": {
+      "field": "payment.reference",
+      "original": "202585035",
+      "changed_to": "402585035"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "-0.01",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000533",
+    "invoice_date": "2025-02-28",
+    "due_date": "2025-03-30",
+    "delivery_date": "2025-02-28",
+    "payment_terms_days": 30,
+    "order_ref": "PO-8920",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkilaakso Painotalo Oy",
+      "business_id": "1011152-1",
+      "vat_id": "FI10111521",
+      "address": [
+        "Koekatu 69",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@esimerkkilaaksopainotalooy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Julisteet [7036]",
+        "qty": "12",
+        "unit": "kpl",
+        "unit_price": "8.37",
+        "vat_rate": "25.5",
+        "net": "100.44",
+        "vat_amount": "25.61",
+        "gross": "126.05"
+      },
+      {
+        "description": "Julisteet [3894]",
+        "qty": "3",
+        "unit": "kpl",
+        "unit_price": "6.93",
+        "vat_rate": "25.5",
+        "net": "20.79",
+        "vat_amount": "5.30",
+        "gross": "26.09"
+      },
+      {
+        "description": "Esitteet [6823]",
+        "qty": "4",
+        "unit": "kpl",
+        "unit_price": "1.70",
+        "vat_rate": "25.5",
+        "net": "6.80",
+        "vat_amount": "1.73",
+        "gross": "8.53"
+      },
+      {
+        "description": "Esitteet [5473]",
+        "qty": "3",
+        "unit": "kpl",
+        "unit_price": "0.85",
+        "vat_rate": "25.5",
+        "net": "2.55",
+        "vat_amount": "0.65",
+        "gross": "3.20"
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkilaakso Painotalo Oy",
+      "iban": "FI88 9999 9993 9165 71",
+      "bic": "DEMOFIXX",
+      "reference": "402585035"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "130.58",
+        "vat": "33.30"
+      }
+    ],
+    "subtotal": "130.58",
+    "vat_total": "33.30",
+    "total": "163.88"
+  }
+}

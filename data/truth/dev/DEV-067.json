@@ -1,0 +1,129 @@
+{
+  "id": "DEV-067",
+  "set": "dev",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S14",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "vat_total_off",
+    "expected_failed_rules": [
+      "R_VAT_CALC",
+      "R_TOTAL"
+    ],
+    "detail": {
+      "field": "vat_total",
+      "original": "245.07",
+      "delta": "-0.10"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "en",
+    "invoice_number": "LA-2025-600",
+    "invoice_date": "2025-03-21",
+    "due_date": "2025-04-20",
+    "delivery_date": "2025-03-19",
+    "payment_terms_days": 30,
+    "order_ref": "PO-7585",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "5814230-0",
+      "vat_id": "FI58142300",
+      "address": [
+        "Esimerkkikuja 36",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Sticky notes",
+        "qty": "19",
+        "unit": "pkg",
+        "unit_price": "6.23",
+        "vat_rate": "25.5",
+        "net": "118.37",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Sticky notes",
+        "qty": "17",
+        "unit": "pkg",
+        "unit_price": "2.72",
+        "vat_rate": "25.5",
+        "net": "46.24",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Stapler",
+        "qty": "19",
+        "unit": "pcs",
+        "unit_price": "4.39",
+        "vat_rate": "25.5",
+        "net": "83.41",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge",
+        "qty": "11",
+        "unit": "pcs",
+        "unit_price": "63.40",
+        "vat_rate": "25.5",
+        "net": "697.40",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "15.64",
+        "vat_rate": "25.5",
+        "net": "15.64",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI43 9999 9908 7827 12",
+      "bic": "DEMOFIXX",
+      "reference": "202592837"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "961.06",
+        "vat": "244.97"
+      }
+    ],
+    "subtotal": "961.06",
+    "vat_total": "244.97",
+    "total": "1206.13"
+  }
+}

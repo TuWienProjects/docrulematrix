@@ -1,0 +1,128 @@
+{
+  "id": "DEV-097",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S11",
+  "supplier_name": "Testiranta Ruokapalvelu Oy",
+  "layout": "variant",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "reference_digit",
+    "expected_failed_rules": [
+      "R_REF_CHECKSUM"
+    ],
+    "detail": {
+      "field": "payment.reference",
+      "original": "202521468",
+      "changed_to": "232521468"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.01",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "2025-0519",
+    "invoice_date": "2025-03-18",
+    "due_date": "2025-04-01",
+    "delivery_date": "2025-03-15",
+    "payment_terms_days": 14,
+    "order_ref": "PO-5008",
+    "currency": "EUR",
+    "seller": {
+      "name": "Testiranta Ruokapalvelu Oy",
+      "business_id": "8258217-0",
+      "vat_id": "FI82582170",
+      "address": [
+        "Harjoituspolku 62",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@testirantaruokapalveluoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kahvitarjoilu",
+        "qty": "8",
+        "unit": "kpl",
+        "unit_price": "5.65",
+        "vat_rate": "14",
+        "net": "45.20",
+        "vat_amount": "6.33",
+        "gross": null
+      },
+      {
+        "description": "Leivonnaiset",
+        "qty": "4",
+        "unit": "pak.",
+        "unit_price": "32.78",
+        "vat_rate": "14",
+        "net": "131.12",
+        "vat_amount": "18.36",
+        "gross": null
+      },
+      {
+        "description": "Leivonnaiset",
+        "qty": "23",
+        "unit": "pak.",
+        "unit_price": "24.82",
+        "vat_rate": "14",
+        "net": "570.86",
+        "vat_amount": "79.92",
+        "gross": null
+      },
+      {
+        "description": "Lounas",
+        "qty": "1",
+        "unit": "kpl",
+        "unit_price": "17.11",
+        "vat_rate": "14",
+        "net": "17.11",
+        "vat_amount": "2.40",
+        "gross": null
+      },
+      {
+        "description": "Kahvitarjoilu",
+        "qty": "21",
+        "unit": "kpl",
+        "unit_price": "4.93",
+        "vat_rate": "14",
+        "net": "103.53",
+        "vat_amount": "14.49",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Testiranta Ruokapalvelu Oy",
+      "iban": "FI88 9999 9926 7391 24",
+      "bic": "DEMOFIXX",
+      "reference": "232521468"
+    },
+    "vat_summary": [
+      {
+        "rate": "14",
+        "base": "867.82",
+        "vat": "121.49"
+      }
+    ],
+    "subtotal": "867.82",
+    "vat_total": "121.49",
+    "total": "989.31"
+  }
+}

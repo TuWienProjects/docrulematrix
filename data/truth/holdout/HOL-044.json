@@ -1,0 +1,138 @@
+{
+  "id": "HOL-044",
+  "set": "holdout",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "-0.01",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00586",
+    "invoice_date": "2025-03-23",
+    "due_date": "2025-04-22",
+    "delivery_date": "2025-03-18",
+    "payment_terms_days": 30,
+    "order_ref": "PO-7238",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513183-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pens / Kynät [3546]",
+        "qty": "26",
+        "unit": "pkg",
+        "unit_price": "7.41",
+        "vat_rate": "25.5",
+        "net": "192.66",
+        "vat_amount": "49.13",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [7091]",
+        "qty": "27",
+        "unit": "pkg",
+        "unit_price": "4.95",
+        "vat_rate": "25.5",
+        "net": "133.65",
+        "vat_amount": "34.08",
+        "gross": null
+      },
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [1456]",
+        "qty": "24",
+        "unit": "pcs",
+        "unit_price": "128.89",
+        "vat_rate": "25.5",
+        "net": "3093.36",
+        "vat_amount": "788.81",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [9485]",
+        "qty": "24",
+        "unit": "pkg",
+        "unit_price": "5.54",
+        "vat_rate": "25.5",
+        "net": "132.96",
+        "vat_amount": "33.90",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [9700]",
+        "qty": "16",
+        "unit": "pcs",
+        "unit_price": "2.18",
+        "vat_rate": "25.5",
+        "net": "34.88",
+        "vat_amount": "8.89",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [1542]",
+        "qty": "17",
+        "unit": "pkg",
+        "unit_price": "5.89",
+        "vat_rate": "25.5",
+        "net": "100.13",
+        "vat_amount": "25.53",
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "71.70",
+        "vat_rate": "25.5",
+        "net": "71.70",
+        "vat_amount": "18.28",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": "FI67 9999 9905 8719 89",
+      "bic": "DEMOFIXX",
+      "reference": "202559278"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "3759.34",
+        "vat": "958.63"
+      }
+    ],
+    "subtotal": "3759.34",
+    "vat_total": "958.63",
+    "total": "4717.97"
+  }
+}

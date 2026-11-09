@@ -1,0 +1,78 @@
+{
+  "id": "DEV-073",
+  "set": "dev",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S15",
+  "supplier_name": "Harjoitusmäki Huolto Ab",
+  "layout": "fi_only",
+  "language": "sv",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "sv",
+    "invoice_number": "202500636",
+    "invoice_date": "2025-04-12",
+    "due_date": "2025-05-03",
+    "delivery_date": "2025-04-10",
+    "payment_terms_days": 21,
+    "order_ref": "PO-7161",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoitusmäki Huolto Ab",
+      "business_id": "8640586-8",
+      "vat_id": "FI86405868",
+      "address": [
+        "Koekatu 77",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoitusmakihuoltoab.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Reservdelar",
+        "qty": "16",
+        "unit": "st",
+        "unit_price": "36.39",
+        "vat_rate": "25.5",
+        "net": "582.24",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoitusmäki Huolto Ab",
+      "iban": "FI16 9999 9954 6567 29",
+      "bic": "DEMOFIXX",
+      "reference": "202596859"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "582.24",
+        "vat": "148.47"
+      }
+    ],
+    "subtotal": "582.24",
+    "vat_total": "148.47",
+    "total": "730.71"
+  }
+}

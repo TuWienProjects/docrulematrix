@@ -1,0 +1,139 @@
+{
+  "id": "HOL-026",
+  "set": "holdout",
+  "group": 4,
+  "group_name": "other_language",
+  "supplier_id": "S15",
+  "supplier_name": "Harjoitusmäki Huolto Ab",
+  "layout": "fi_only",
+  "language": "sv",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "iban_changed",
+    "expected_failed_rules": [
+      "R_SUPPLIER_IBAN"
+    ],
+    "detail": {
+      "field": "payment.iban",
+      "original": "FI16 9999 9954 6567 29",
+      "changed_to": "FI15 9999 9977 8636 09",
+      "note": "checksum-valid but differs from supplier master data"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "sv",
+    "invoice_number": "202600656",
+    "invoice_date": "2026-03-19",
+    "due_date": "2026-04-02",
+    "delivery_date": "2026-03-15",
+    "payment_terms_days": 14,
+    "order_ref": "PO-6499",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoitusmäki Huolto Ab",
+      "business_id": "8640586-8",
+      "vat_id": "FI86405868",
+      "address": [
+        "Koekatu 77",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@harjoitusmakihuoltoab.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Underhållsarbete",
+        "qty": "6",
+        "unit": "h",
+        "unit_price": "92.48",
+        "vat_rate": "25.5",
+        "net": "554.88",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Periodiskt underhåll",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "446.12",
+        "vat_rate": "25.5",
+        "net": "446.12",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Reservdelar",
+        "qty": "23",
+        "unit": "st",
+        "unit_price": "54.64",
+        "vat_rate": "25.5",
+        "net": "1256.72",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Periodiskt underhåll",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "143.64",
+        "vat_rate": "25.5",
+        "net": "143.64",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Periodiskt underhåll",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "359.00",
+        "vat_rate": "25.5",
+        "net": "359.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Frakt",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "34.26",
+        "vat_rate": "25.5",
+        "net": "34.26",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoitusmäki Huolto Ab",
+      "iban": "FI15 9999 9977 8636 09",
+      "bic": "DEMOFIXX",
+      "reference": "202612487"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2794.62",
+        "vat": "712.63"
+      }
+    ],
+    "subtotal": "2794.62",
+    "vat_total": "712.63",
+    "total": "3507.25"
+  }
+}

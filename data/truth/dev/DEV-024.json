@@ -1,0 +1,243 @@
+{
+  "id": "DEV-024",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S12",
+  "supplier_name": "Esimerkkilaakso Painotalo Oy",
+  "layout": "variant",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.02",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000516",
+    "invoice_date": "2025-03-14",
+    "due_date": "2025-03-28",
+    "delivery_date": "2025-03-10",
+    "payment_terms_days": 14,
+    "order_ref": "PO-4521",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkilaakso Painotalo Oy",
+      "business_id": "1011152-1",
+      "vat_id": "FI10111521",
+      "address": [
+        "Koekatu 69",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@esimerkkilaaksopainotalooy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Julisteet [2136]",
+        "qty": "6",
+        "unit": "kpl",
+        "unit_price": "12.85",
+        "vat_rate": "25.5",
+        "net": "77.10",
+        "vat_amount": "19.66",
+        "gross": "96.76"
+      },
+      {
+        "description": "Esitteet [5104]",
+        "qty": "21",
+        "unit": "kpl",
+        "unit_price": "1.82",
+        "vat_rate": "25.5",
+        "net": "38.22",
+        "vat_amount": "9.75",
+        "gross": "47.97"
+      },
+      {
+        "description": "Kirjat [6619]",
+        "qty": "20",
+        "unit": "kpl",
+        "unit_price": "19.90",
+        "vat_rate": "10",
+        "net": "398.00",
+        "vat_amount": "39.80",
+        "gross": "437.80"
+      },
+      {
+        "description": "Esitteet [8139]",
+        "qty": "21",
+        "unit": "kpl",
+        "unit_price": "1.24",
+        "vat_rate": "25.5",
+        "net": "26.04",
+        "vat_amount": "6.64",
+        "gross": "32.68"
+      },
+      {
+        "description": "Kirjat [5340]",
+        "qty": "25",
+        "unit": "kpl",
+        "unit_price": "23.55",
+        "vat_rate": "10",
+        "net": "588.75",
+        "vat_amount": "58.88",
+        "gross": "647.63"
+      },
+      {
+        "description": "Käyntikortit [4904]",
+        "qty": "11",
+        "unit": "pak.",
+        "unit_price": "28.93",
+        "vat_rate": "25.5",
+        "net": "318.23",
+        "vat_amount": "81.15",
+        "gross": "399.38"
+      },
+      {
+        "description": "Kirjat [6783]",
+        "qty": "23",
+        "unit": "kpl",
+        "unit_price": "28.52",
+        "vat_rate": "10",
+        "net": "655.96",
+        "vat_amount": "65.60",
+        "gross": "721.56"
+      },
+      {
+        "description": "Julisteet [3556]",
+        "qty": "12",
+        "unit": "kpl",
+        "unit_price": "7.42",
+        "vat_rate": "25.5",
+        "net": "89.04",
+        "vat_amount": "22.71",
+        "gross": "111.75"
+      },
+      {
+        "description": "Kirjat [6644]",
+        "qty": "16",
+        "unit": "kpl",
+        "unit_price": "24.93",
+        "vat_rate": "10",
+        "net": "398.88",
+        "vat_amount": "39.89",
+        "gross": "438.77"
+      },
+      {
+        "description": "Käyntikortit [3573]",
+        "qty": "18",
+        "unit": "pak.",
+        "unit_price": "20.05",
+        "vat_rate": "25.5",
+        "net": "360.90",
+        "vat_amount": "92.03",
+        "gross": "452.93"
+      },
+      {
+        "description": "Käyntikortit [7594]",
+        "qty": "15",
+        "unit": "pak.",
+        "unit_price": "28.21",
+        "vat_rate": "25.5",
+        "net": "423.15",
+        "vat_amount": "107.90",
+        "gross": "531.05"
+      },
+      {
+        "description": "Esitteet [8618]",
+        "qty": "17",
+        "unit": "kpl",
+        "unit_price": "2.12",
+        "vat_rate": "25.5",
+        "net": "36.04",
+        "vat_amount": "9.19",
+        "gross": "45.23"
+      },
+      {
+        "description": "Julisteet [8004]",
+        "qty": "2",
+        "unit": "kpl",
+        "unit_price": "13.34",
+        "vat_rate": "25.5",
+        "net": "26.68",
+        "vat_amount": "6.80",
+        "gross": "33.48"
+      },
+      {
+        "description": "Esitteet [1190]",
+        "qty": "23",
+        "unit": "kpl",
+        "unit_price": "0.97",
+        "vat_rate": "25.5",
+        "net": "22.31",
+        "vat_amount": "5.69",
+        "gross": "28.00"
+      },
+      {
+        "description": "Esitteet [7371]",
+        "qty": "13",
+        "unit": "kpl",
+        "unit_price": "1.83",
+        "vat_rate": "25.5",
+        "net": "23.79",
+        "vat_amount": "6.07",
+        "gross": "29.86"
+      },
+      {
+        "description": "Esitteet [8929]",
+        "qty": "12",
+        "unit": "kpl",
+        "unit_price": "2.14",
+        "vat_rate": "25.5",
+        "net": "25.68",
+        "vat_amount": "6.55",
+        "gross": "32.23"
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "15.15",
+        "vat_rate": "25.5",
+        "net": "15.15",
+        "vat_amount": "3.86",
+        "gross": "19.01"
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkilaakso Painotalo Oy",
+      "iban": "FI88 9999 9993 9165 71",
+      "bic": "DEMOFIXX",
+      "reference": "202564357"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1482.33",
+        "vat": "377.99"
+      },
+      {
+        "rate": "10",
+        "base": "2041.59",
+        "vat": "204.16"
+      }
+    ],
+    "subtotal": "3523.92",
+    "vat_total": "582.15",
+    "total": "4106.07"
+  }
+}

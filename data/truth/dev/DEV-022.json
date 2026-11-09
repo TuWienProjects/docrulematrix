@@ -1,0 +1,128 @@
+{
+  "id": "DEV-022",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S04",
+  "supplier_name": "Kuvituskallio IT-palvelut Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "LA-2025-222",
+    "invoice_date": "2025-03-01",
+    "due_date": "2025-03-15",
+    "delivery_date": "2025-02-27",
+    "payment_terms_days": 14,
+    "order_ref": "PO-6813",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvituskallio IT-palvelut Oy",
+      "business_id": "8017964-4",
+      "vat_id": "FI80179644",
+      "address": [
+        "Näytekatu 63",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@kuvituskallioitpalvelutoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Support agreement / Ylläpitosopimus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "193.49",
+        "vat_rate": "25.5",
+        "net": "193.49",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Consulting work / Asiantuntijatyö",
+        "qty": "2",
+        "unit": "h",
+        "unit_price": "79.17",
+        "vat_rate": "25.5",
+        "net": "158.34",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Support agreement / Ylläpitosopimus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "841.73",
+        "vat_rate": "25.5",
+        "net": "841.73",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Consulting work / Asiantuntijatyö",
+        "qty": "1",
+        "unit": "h",
+        "unit_price": "134.69",
+        "vat_rate": "25.5",
+        "net": "134.69",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "User licence / Käyttäjälisenssi",
+        "qty": "17",
+        "unit": "pcs",
+        "unit_price": "49.75",
+        "vat_rate": "25.5",
+        "net": "845.75",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "67.51",
+        "vat_rate": "25.5",
+        "net": "67.51",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvituskallio IT-palvelut Oy",
+      "iban": "FI56 9999 9956 2699 92",
+      "bic": "DEMOFIXX",
+      "reference": "202563277"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2241.51",
+        "vat": "571.59"
+      }
+    ],
+    "subtotal": "2241.51",
+    "vat_total": "571.59",
+    "total": "2813.10"
+  }
+}

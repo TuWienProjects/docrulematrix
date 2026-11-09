@@ -1,0 +1,98 @@
+{
+  "id": "HOL-011",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S05",
+  "supplier_name": "Demokallio Huolto Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Human review",
+  "fault": {
+    "type": "reference_digit",
+    "expected_failed_rules": [
+      "R_REF_CHECKSUM"
+    ],
+    "detail": {
+      "field": "payment.reference",
+      "original": "202692067",
+      "changed_to": "202992067"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "202600266",
+    "invoice_date": "2026-09-30",
+    "due_date": "2026-10-14",
+    "delivery_date": "2026-09-25",
+    "payment_terms_days": 14,
+    "order_ref": "PO-5710",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demokallio Huolto Oy",
+      "business_id": "6446976-4",
+      "vat_id": "FI64469764",
+      "address": [
+        "Näytekatu 95",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@demokalliohuoltooy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Spare parts / Varaosat",
+        "qty": "17",
+        "unit": "pcs",
+        "unit_price": "143.38",
+        "vat_rate": "25.5",
+        "net": "2437.46",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Scheduled service / Määräaikaishuolto",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "121.84",
+        "vat_rate": "25.5",
+        "net": "121.84",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demokallio Huolto Oy",
+      "iban": "FI65 9999 9994 8188 91",
+      "bic": "DEMOFIXX",
+      "reference": "202992067"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2559.30",
+        "vat": "652.62"
+      }
+    ],
+    "subtotal": "2559.30",
+    "vat_total": "652.62",
+    "total": "3211.92"
+  }
+}

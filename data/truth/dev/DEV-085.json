@@ -1,0 +1,129 @@
+{
+  "id": "DEV-085",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S07",
+  "supplier_name": "Kuvitusmäki Puhdistus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "line_net_off",
+    "expected_failed_rules": [
+      "R_LINE_ARITH",
+      "R_SUBTOTAL"
+    ],
+    "detail": {
+      "field": "lines[1].net",
+      "original": "797.30",
+      "delta": "10.00"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "INV000352",
+    "invoice_date": "2025-03-11",
+    "due_date": "2025-03-25",
+    "delivery_date": "2025-03-09",
+    "payment_terms_days": 14,
+    "order_ref": "PO-8681",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvitusmäki Puhdistus Oy",
+      "business_id": "0130621-2",
+      "vat_id": "FI01306212",
+      "address": [
+        "Näytekatu 7",
+        "65100 Vaasa, Finland"
+      ],
+      "email": "laskutus@kuvitusmakipuhdistusoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kertakäyttöhanskat",
+        "qty": "20",
+        "unit": "pak.",
+        "unit_price": "8.25",
+        "vat_rate": "25.5",
+        "net": "165.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Lattianpesuaine",
+        "qty": "70",
+        "unit": "l",
+        "unit_price": "11.39",
+        "vat_rate": "25.5",
+        "net": "807.30",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Yleispuhdistusaine",
+        "qty": "69",
+        "unit": "l",
+        "unit_price": "5.83",
+        "vat_rate": "25.5",
+        "net": "402.27",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Desinfiointiaine",
+        "qty": "38",
+        "unit": "l",
+        "unit_price": "25.20",
+        "vat_rate": "25.5",
+        "net": "957.60",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Mikrokuitupyyhe",
+        "qty": "8",
+        "unit": "kpl",
+        "unit_price": "4.40",
+        "vat_rate": "25.5",
+        "net": "35.20",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvitusmäki Puhdistus Oy",
+      "iban": "FI67 9999 9909 1431 20",
+      "bic": "DEMOFIXX",
+      "reference": "202532101"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "2357.37",
+        "vat": "601.13"
+      }
+    ],
+    "subtotal": "2357.37",
+    "vat_total": "601.13",
+    "total": "2958.50"
+  }
+}

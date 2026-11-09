@@ -1,0 +1,88 @@
+{
+  "id": "DEV-008",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S10",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "202500437",
+    "invoice_date": "2025-12-31",
+    "due_date": "2026-01-30",
+    "delivery_date": "2025-12-31",
+    "payment_terms_days": 30,
+    "order_ref": "PO-9836",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "3329654-9",
+      "vat_id": "FI33296549",
+      "address": [
+        "Testitie 16",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Kopiopaperi A4",
+        "qty": "14",
+        "unit": "pak.",
+        "unit_price": "5.71",
+        "vat_rate": "25.5",
+        "net": "79.94",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "64.40",
+        "vat_rate": "25.5",
+        "net": "64.40",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI41 9999 9967 2588 10",
+      "bic": "DEMOFIXX",
+      "reference": "202585080"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "144.34",
+        "vat": "36.81"
+      }
+    ],
+    "subtotal": "144.34",
+    "vat_total": "36.81",
+    "total": "181.15"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "DEV-055",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S03",
+  "supplier_name": "Koeniemi Toimistotarvikkeet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00185",
+    "invoice_date": "2025-07-10",
+    "due_date": "2025-07-24",
+    "delivery_date": "2025-07-10",
+    "payment_terms_days": 14,
+    "order_ref": "PO-7493",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koeniemi Toimistotarvikkeet Oy",
+      "business_id": "5389529-0",
+      "vat_id": "FI53895290",
+      "address": [
+        "Esimerkkikuja 96",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@koeniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4",
+        "qty": "25",
+        "unit": "pkg",
+        "unit_price": "4.23",
+        "vat_rate": "25.5",
+        "net": "105.75",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot",
+        "qty": "2",
+        "unit": "pcs",
+        "unit_price": "3.98",
+        "vat_rate": "25.5",
+        "net": "7.96",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja",
+        "qty": "14",
+        "unit": "pcs",
+        "unit_price": "6.91",
+        "vat_rate": "25.5",
+        "net": "96.74",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Stapler / Nitoja",
+        "qty": "3",
+        "unit": "pcs",
+        "unit_price": "6.97",
+        "vat_rate": "25.5",
+        "net": "20.91",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät",
+        "qty": "13",
+        "unit": "pkg",
+        "unit_price": "6.68",
+        "vat_rate": "25.5",
+        "net": "86.84",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koeniemi Toimistotarvikkeet Oy",
+      "iban": "FI64 9999 9963 2654 88",
+      "bic": "DEMOFIXX",
+      "reference": "202536893"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "318.20",
+        "vat": "81.14"
+      }
+    ],
+    "subtotal": "318.20",
+    "vat_total": "81.14",
+    "total": "399.34"
+  }
+}

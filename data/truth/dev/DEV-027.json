@@ -1,0 +1,78 @@
+{
+  "id": "DEV-027",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S05",
+  "supplier_name": "Demokallio Huolto Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "202500252",
+    "invoice_date": "2025-07-03",
+    "due_date": "2025-07-17",
+    "delivery_date": "2025-07-02",
+    "payment_terms_days": 14,
+    "order_ref": "PO-4697",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demokallio Huolto Oy",
+      "business_id": "6446976-4",
+      "vat_id": "FI64469764",
+      "address": [
+        "Näytekatu 95",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@demokalliohuoltooy.example"
+    },
+    "buyer": {
+      "name": "Harjoituspolku Palvelut Oy",
+      "business_id": "4485107-7",
+      "customer_id": "ASK-1017",
+      "address": [
+        "Näytekatu 5",
+        "33100 Tampere, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Scheduled service / Määräaikaishuolto",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "135.15",
+        "vat_rate": "25.5",
+        "net": "135.15",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demokallio Huolto Oy",
+      "iban": "FI65 9999 9994 8188 91",
+      "bic": "DEMOFIXX",
+      "reference": "202570299"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "135.15",
+        "vat": "34.46"
+      }
+    ],
+    "subtotal": "135.15",
+    "vat_total": "34.46",
+    "total": "169.61"
+  }
+}

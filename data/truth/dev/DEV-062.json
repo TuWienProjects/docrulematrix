@@ -1,0 +1,98 @@
+{
+  "id": "DEV-062",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S10",
+  "supplier_name": "Harjoituskulma Toimistotarvikkeet Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "202600452",
+    "invoice_date": "2026-04-12",
+    "due_date": "2026-05-12",
+    "delivery_date": "2026-04-09",
+    "payment_terms_days": 30,
+    "order_ref": "PO-9456",
+    "currency": "EUR",
+    "seller": {
+      "name": "Harjoituskulma Toimistotarvikkeet Oy",
+      "business_id": "3329654-9",
+      "vat_id": "FI33296549",
+      "address": [
+        "Testitie 16",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@harjoituskulmatoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Testikatu Konsultointi Oy",
+      "business_id": "0576702-4",
+      "customer_id": "ASK-1034",
+      "address": [
+        "Demotie 32",
+        "40100 Jyväskylä, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Nitoja",
+        "qty": "12",
+        "unit": "kpl",
+        "unit_price": "10.06",
+        "vat_rate": "25.5",
+        "net": "120.72",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Muistilaput",
+        "qty": "28",
+        "unit": "pak.",
+        "unit_price": "7.63",
+        "vat_rate": "25.5",
+        "net": "213.64",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "44.81",
+        "vat_rate": "25.5",
+        "net": "44.81",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Harjoituskulma Toimistotarvikkeet Oy",
+      "iban": "FI41 9999 9967 2588 10",
+      "bic": "DEMOFIXX",
+      "reference": "202604550"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "379.17",
+        "vat": "96.69"
+      }
+    ],
+    "subtotal": "379.17",
+    "vat_total": "96.69",
+    "total": "475.86"
+  }
+}

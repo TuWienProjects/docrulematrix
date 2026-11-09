@@ -1,0 +1,157 @@
+{
+  "id": "DEV-004",
+  "set": "dev",
+  "group": 3,
+  "group_name": "structural_variant",
+  "supplier_id": "S13",
+  "supplier_name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+  "layout": "variant",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "missing_field",
+    "expected_failed_rules": [
+      "R_SCHEMA"
+    ],
+    "detail": {
+      "field": "payment.iban",
+      "original": "FI67 9999 9905 8719 89"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": "0.01",
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "00551",
+    "invoice_date": "2026-09-20",
+    "due_date": "2026-10-20",
+    "delivery_date": "2026-09-20",
+    "payment_terms_days": 30,
+    "order_ref": "PO-4409",
+    "currency": "EUR",
+    "seller": {
+      "name": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "business_id": "2513183-2",
+      "vat_id": "FI25131832",
+      "address": [
+        "Näytekatu 24",
+        "33100 Tampere, Finland"
+      ],
+      "email": "laskutus@esimerkkiniemitoimistotarvikkeetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Toner cartridge / Tulostinvärikasetti [8853]",
+        "qty": "10",
+        "unit": "pcs",
+        "unit_price": "98.45",
+        "vat_rate": "25.5",
+        "net": "984.50",
+        "vat_amount": "251.05",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [2403]",
+        "qty": "19",
+        "unit": "pkg",
+        "unit_price": "2.61",
+        "vat_rate": "25.5",
+        "net": "49.59",
+        "vat_amount": "12.65",
+        "gross": null
+      },
+      {
+        "description": "Binders / Kansiot [7692]",
+        "qty": "19",
+        "unit": "pcs",
+        "unit_price": "2.92",
+        "vat_rate": "25.5",
+        "net": "55.48",
+        "vat_amount": "14.15",
+        "gross": null
+      },
+      {
+        "description": "Sticky notes / Muistilaput [5061]",
+        "qty": "6",
+        "unit": "pkg",
+        "unit_price": "7.79",
+        "vat_rate": "25.5",
+        "net": "46.74",
+        "vat_amount": "11.92",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [8992]",
+        "qty": "29",
+        "unit": "pkg",
+        "unit_price": "5.49",
+        "vat_rate": "25.5",
+        "net": "159.21",
+        "vat_amount": "40.60",
+        "gross": null
+      },
+      {
+        "description": "Pens / Kynät [6508]",
+        "qty": "22",
+        "unit": "pkg",
+        "unit_price": "5.59",
+        "vat_rate": "25.5",
+        "net": "122.98",
+        "vat_amount": "31.36",
+        "gross": null
+      },
+      {
+        "description": "Copy paper A4 / Kopiopaperi A4 [4015]",
+        "qty": "24",
+        "unit": "pkg",
+        "unit_price": "5.51",
+        "vat_rate": "25.5",
+        "net": "132.24",
+        "vat_amount": "33.72",
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "55.79",
+        "vat_rate": "25.5",
+        "net": "55.79",
+        "vat_amount": "14.23",
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Esimerkkiniemi Toimistotarvikkeet Oy",
+      "iban": null,
+      "bic": "DEMOFIXX",
+      "reference": "202699332"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1606.53",
+        "vat": "409.67"
+      }
+    ],
+    "subtotal": "1606.53",
+    "vat_total": "409.67",
+    "total": "2016.20"
+  }
+}

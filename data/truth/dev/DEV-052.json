@@ -1,0 +1,87 @@
+{
+  "id": "DEV-052",
+  "set": "dev",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S01",
+  "supplier_name": "Koemäki Kalusteet Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Invalid",
+  "fault": {
+    "type": "missing_field",
+    "expected_failed_rules": [
+      "R_SCHEMA"
+    ],
+    "detail": {
+      "field": "invoice_number",
+      "original": "2026-0119"
+    }
+  },
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": null,
+    "invoice_date": "2026-03-13",
+    "due_date": "2026-04-03",
+    "delivery_date": "2026-03-13",
+    "payment_terms_days": 21,
+    "order_ref": "PO-3959",
+    "currency": "EUR",
+    "seller": {
+      "name": "Koemäki Kalusteet Oy",
+      "business_id": "3691671-5",
+      "vat_id": "FI36916715",
+      "address": [
+        "Esimerkkikuja 59",
+        "70100 Kuopio, Finland"
+      ],
+      "email": "laskutus@koemakikalusteetoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Storage cabinet / Säilytyskaappi",
+        "qty": "25",
+        "unit": "pcs",
+        "unit_price": "351.67",
+        "vat_rate": "25.5",
+        "net": "8791.75",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Koemäki Kalusteet Oy",
+      "iban": "FI47 9999 9905 5473 99",
+      "bic": "DEMOFIXX",
+      "reference": "202662819"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "8791.75",
+        "vat": "2241.90"
+      }
+    ],
+    "subtotal": "8791.75",
+    "vat_total": "2241.90",
+    "total": "11033.65"
+  }
+}

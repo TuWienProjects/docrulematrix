@@ -1,0 +1,98 @@
+{
+  "id": "HOL-040",
+  "set": "holdout",
+  "group": 1,
+  "group_name": "sample_clone",
+  "supplier_id": "S04",
+  "supplier_name": "Kuvituskallio IT-palvelut Oy",
+  "layout": "sample_clone",
+  "language": "fi_en",
+  "document_type": "invoice",
+  "degraded": true,
+  "text_layer": false,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi_en",
+    "invoice_number": "LA-2026-238",
+    "invoice_date": "2026-02-03",
+    "due_date": "2026-02-17",
+    "delivery_date": "2026-02-03",
+    "payment_terms_days": 14,
+    "order_ref": "PO-9987",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kuvituskallio IT-palvelut Oy",
+      "business_id": "8017964-4",
+      "vat_id": "FI80179644",
+      "address": [
+        "Näytekatu 63",
+        "90100 Oulu, Finland"
+      ],
+      "email": "laskutus@kuvituskallioitpalvelutoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Backup service / Varmuuskopiointipalvelu",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "173.46",
+        "vat_rate": "25.5",
+        "net": "173.46",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "User licence / Käyttäjälisenssi",
+        "qty": "24",
+        "unit": "pcs",
+        "unit_price": "38.16",
+        "vat_rate": "25.5",
+        "net": "915.84",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Delivery / Toimitus",
+        "qty": "1",
+        "unit": "",
+        "unit_price": "19.30",
+        "vat_rate": "25.5",
+        "net": "19.30",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Kuvituskallio IT-palvelut Oy",
+      "iban": "FI56 9999 9956 2699 92",
+      "bic": "DEMOFIXX",
+      "reference": "202652324"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "1108.60",
+        "vat": "282.69"
+      }
+    ],
+    "subtotal": "1108.60",
+    "vat_total": "282.69",
+    "total": "1391.29"
+  }
+}

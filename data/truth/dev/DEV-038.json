@@ -1,0 +1,88 @@
+{
+  "id": "DEV-038",
+  "set": "dev",
+  "group": 2,
+  "group_name": "fi_only",
+  "supplier_id": "S08",
+  "supplier_name": "Demomäki Pakkaus Oy",
+  "layout": "fi_only",
+  "language": "fi",
+  "document_type": "invoice",
+  "degraded": false,
+  "text_layer": true,
+  "generator_version": "1.0.0",
+  "seed": 20261102,
+  "expected_route": "Pass",
+  "fault": null,
+  "duplicate_of": null,
+  "line_vat_rounding_diff": null,
+  "note": "'invoice' = content as PRINTED in the PDF (what a perfect extraction would return). For faulty invoices the fault is part of the printed document.",
+  "invoice": {
+    "document_type": "invoice",
+    "language": "fi",
+    "invoice_number": "00372",
+    "invoice_date": "2025-01-31",
+    "due_date": "2025-03-02",
+    "delivery_date": "2025-01-27",
+    "payment_terms_days": 30,
+    "order_ref": "PO-3308",
+    "currency": "EUR",
+    "seller": {
+      "name": "Demomäki Pakkaus Oy",
+      "business_id": "4192779-3",
+      "vat_id": "FI41927793",
+      "address": [
+        "Esimerkkikuja 92",
+        "00100 Helsinki, Finland"
+      ],
+      "email": "laskutus@demomakipakkausoy.example"
+    },
+    "buyer": {
+      "name": "Esimerkkisatama Oy",
+      "business_id": "1583116-5",
+      "customer_id": "ASK-1000",
+      "address": [
+        "Esimerkkikuja 91",
+        "00100 Helsinki, Finland"
+      ]
+    },
+    "lines": [
+      {
+        "description": "Pakkausteippi",
+        "qty": "10",
+        "unit": "kpl",
+        "unit_price": "2.50",
+        "vat_rate": "25.5",
+        "net": "25.00",
+        "vat_amount": null,
+        "gross": null
+      },
+      {
+        "description": "Kuplamuovi",
+        "qty": "18",
+        "unit": "pak.",
+        "unit_price": "36.15",
+        "vat_rate": "25.5",
+        "net": "650.70",
+        "vat_amount": null,
+        "gross": null
+      }
+    ],
+    "payment": {
+      "recipient": "Demomäki Pakkaus Oy",
+      "iban": "FI80 9999 9921 5534 54",
+      "bic": "DEMOFIXX",
+      "reference": "202541862"
+    },
+    "vat_summary": [
+      {
+        "rate": "25.5",
+        "base": "675.70",
+        "vat": "172.30"
+      }
+    ],
+    "subtotal": "675.70",
+    "vat_total": "172.30",
+    "total": "848.00"
+  }
+}
