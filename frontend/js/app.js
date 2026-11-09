@@ -33,10 +33,42 @@ class DocRuleMatrixApp {
 
   async init() {
     console.log("[DocRuleMatrix] Initializing application...");
+    this.parseUrlParams();
     this.initCanvas();
     this.bindEvents();
     await this.loadSuppliers();
     await this.refreshAll();
+    
+    // Apply initial state from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    if (this.state.rule) {
+      this.updateRuleSelection(this.state.rule);
+      this.updateFilterBadge();
+    }
+    if (urlParams.get("inspect")) {
+      await this.openInspectionModal(urlParams.get("inspect"));
+    }
+  }
+
+  parseUrlParams() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("split")) this.state.split = urlParams.get("split");
+    if (urlParams.get("route")) this.state.route = urlParams.get("route");
+    if (urlParams.get("rule")) this.state.rule = urlParams.get("rule");
+    if (urlParams.get("supplier")) this.state.supplier = urlParams.get("supplier");
+    if (urlParams.get("search")) this.state.search = urlParams.get("search");
+
+    // Sync button states
+    if (this.state.split !== "all") {
+      document.querySelectorAll(".split-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.split === this.state.split);
+      });
+    }
+    if (this.state.route !== "all") {
+      document.querySelectorAll(".triage-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.route === this.state.route);
+      });
+    }
   }
 
   initCanvas() {

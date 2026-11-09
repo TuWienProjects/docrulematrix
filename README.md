@@ -1,100 +1,110 @@
 # DocRuleMatrix: Visual Verification of AI-Extracted Invoice Data with Deterministic Rule Matrices
 
-**TU Wien — Visualization VU (193.166) 2026W**  
+[![TU Wien](https://img.shields.io/badge/TU%20Wien-Visualization%20VU%20(193.166)-0284c7.svg)](https://www.tuwien.at/)
+[![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
+[![D3.js](https://img.shields.io/badge/D3.js-v7.9.0-f97316.svg)](https://d3js.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Deterministic Engine](https://img.shields.io/badge/Validation-100%25%20Verified%20(2%2C050%2F2%2C050)-success.svg)](scripts/validate_rules.py)
+
+**Institute of Visual Computing & Human-Centered Technology — TU Wien**  
+**Course:** Visualization VU (193.166) 2026W  
 **Author:** Muhammad Sajid Bashir  
-**Solo Project:** Group OtherTopic 02  
+**Group:** OtherTopic 02 (Solo Project)  
+**Repository:** [https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-](https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-)
+
+---
+
+## Interactive Dashboard Preview
+
+![DocRuleMatrix Animated Demo](docrulematrix-demo.gif)
+
+*Figure: DocRuleMatrix interface in action showing the 4 linked visual views: (A) Executive KPI summary, (B1) Discrete Sankey Data Flow splitting at rule violations, (B2) Multi-Attribute Rule Matrix with interactive condition clauses, (B3) Traffic-Light Triage stacked support bars, (C) Filter toolbar, and (D) Details-on-Demand data table with the 13-rule validation audit drawer.*
 
 ---
 
 ## 1. Project Overview & Motivation
 
-Modern Large Language Models (LLMs) and Optical Character Recognition (OCR) systems extract semi-structured financial records from raw invoice PDFs with impressive speed. However, in enterprise document automation, these models frequently introduce critical errors: hallucinatory line items, misread decimal places, check-digit violations, corrupted Finnish Business IDs (Y-tunnus), and mismatched supplier IBANs.
+Modern Large Language Models (LLMs) and Optical Character Recognition (OCR) document processing systems extract semi-structured financial records from unstructured invoice PDFs with high efficiency. However, in enterprise accounts payable workflows, these models introduce critical failure modes: hallucinatory line items, floating-point rounding errors, corrupted check digits, invalid Finnish Business IDs (Y-tunnus), and mismatched supplier IBANs.
 
-**DocRuleMatrix** adapts and extends the visual architecture of the IEEE TVCG 2018 paper *"RuleMatrix: Visualizing and Understanding Classifiers with Rules"* (Ming et al.). Instead of using probabilistic rule induction (SBRL) and black-box sampling to approximate an ML model, DocRuleMatrix implements a **deterministic, human-in-the-loop visual verification system**:
+**DocRuleMatrix** reimplements and extends the visual architecture of the seminal IEEE TVCG 2018 paper:
+> **"RuleMatrix: Visualizing and Understanding Classifiers with Rules"**  
+> *Yao Ming, Huamin Qu, and Enrico Bertini (IEEE Transactions on Visualization and Computer Graphics, 2018)*
 
-1. **Deterministic Rule Engine (No ML Training / No SBRL):** Replaces ML surrogate induction with 13 deterministic accounting, format, and checksum rules.
-2. **Three-Tier Traffic-Light Triage:** Replaces model fidelity confidence circles with a discrete triage system:
-   * **Pass (Green `#2ECC40`):** Clean invoices satisfying all 13 financial and structural rules.
-   * **Human Review (Yellow `#FFDC00`):** Invoices triggering soft verification warnings (e.g., checksum mismatch, ungrounded text layer, registry drift, duplicate submission).
-   * **Invalid (Red `#FF4136`):** Invoices with hard financial arithmetic or schema violations.
-3. **Discrete Data Flow (Sankey View):** Renders a sequential stream of invoices entering at Rule 1, physically splitting into branching paths for warnings and failures, with surviving clean documents emerging as Green Pass.
-4. **Multi-Attribute Rule Matrix:** Renders 13 rule rows aligned against 13 feature columns, displaying interactive condition clauses with discrete failure volumes.
-5. **Traffic-Light Triage Support View:** Renders stacked bar glyphs (Red, Yellow, Green) for every rule row, displaying exact invoice counts caught or passed.
-6. **Interactive Details-on-Demand:** Clicking any rule row, Sankey stream branch, or support bar filters the bottom Data Table to display the specific failed invoices, raw OCR metadata, and a comprehensive 13-rule validation audit trace.
+### Deterministic Human-in-the-Loop Transformation:
+* **No ML Training / No SBRL:** Replaces probabilistic machine learning surrogate models (Scalable Bayesian Rule Lists) with **13 authored deterministic financial and structural rules**.
+* **Zero Approximation Error:** Omits density estimation, random sampling, and black-box surrogate training. Every rule evaluation is mathematically exact using 2-decimal currency arithmetic (`Decimal` with `ROUND_HALF_UP`).
+* **Traffic-Light Triage Support View:** Replaces the paper's model fidelity circular glyphs with a **3-tier discrete triage system**:
+  * **Pass (Green `#2ECC40`):** Invoices meeting all 13 financial and structural rules (290 / 2,050 invoices).
+  * **Human Review (Yellow `#FFDC00`):** Invoices triggering soft verification warnings (835 / 2,050 invoices), such as ungrounded text, format checksum discrepancies, or duplicate submissions.
+  * **Invalid (Red `#FF4136`):** Invoices with hard arithmetic, tax, or schema violations (925 / 2,050 invoices).
+* **Discrete Data Flow (Sankey View):** Renders incoming invoice volume entering at Rule 1, physically splitting into branching paths for warnings and failures, with surviving clean documents emerging as Green Pass.
+* **Details-on-Demand:** Clicking any rule row, Sankey stream branch, or support bar filters the bottom Data Table to display the specific failed invoices, raw OCR metadata, and a comprehensive 13-rule validation audit trace.
 
 ---
 
-## 2. Directory Structure
+## 2. Visual Idiom Architecture
 
-The project has been organized at the root workspace level into clean, modular components:
+The interface is structured into four linked visual views matching Figure 1 and Figure 4 of Ming et al. (TVCG 2018):
 
 ```
-visvu-2026-OtherTopic02-Bashir-Solo/
-├── data/                          # Benchmark & synthetic datasets
-│   ├── manifest.csv               # Ground-truth manifest (2,050 invoices, expected routes & rules)
-│   ├── suppliers.json             # Master data registry for 15 Finnish suppliers
-│   ├── invoices_all.json          # Consolidated JSON dataset of all 2,050 invoices
-│   ├── truth/
-│   │   ├── dev/                   # 100 dev benchmark invoice JSONs (DEV-001 .. DEV-100)
-│   │   └── holdout/               # 50 holdout validation invoice JSONs (HOL-001 .. HOL-050)
-│   └── fixtures/
-│       └── fixtures.jsonl         # 1,900 synthetic fixture invoices (FX-*) across 20 fault modes
-├── documents/                     # Project proposal, presentation slides, rubric, and reference paper
-├── backend/                       # Clean Python deterministic backend
-│   ├── engine.py                  # 13 deterministic financial and format validation rules
-│   ├── data_loader.py             # Invoice data loader, evaluation cache, and aggregator
-│   └── app.py                     # Flask web server and REST API
-├── frontend/                      # Interactive D3.js + HTML5 / SVG web interface
-│   ├── index.html                 # Main UI layout (Header, Visual Canvas, Filters, Data Table)
-│   ├── css/
-│   │   └── style.css              # Modern responsive styling and RuleMatrix paper color palette
-│   ├── js/
-│   │   ├── app.js                 # Application state controller and linked view event bus
-│   │   ├── sankey_view.js         # D3 Sankey Data Flow view (curved discrete streams)
-│   │   ├── matrix_view.js         # D3 Rule Matrix grid view (13 rules x 13 features)
-│   │   ├── support_view.js        # D3 Traffic-Light Triage stacked bar glyphs
-│   │   └── table_view.js          # Interactive Details-on-Demand table and audit drawer
-│   └── vendor/
-│       └── d3.min.js              # Standalone D3.js v7 bundle (works 100% offline)
-├── scripts/
-│   ├── generate_fixtures.py       # Deterministic generator for 1,900 fixture invoices
-│   └── validate_rules.py          # Automated verification script (100% agreement test)
-├── .gitignore                     # Git ignore rules for environments and local caches
-├── run.py                         # Single-command launcher for DocRuleMatrix
-└── README.md                      # Comprehensive project documentation
++----------------------------------------------------------------------------------------------------+
+|  VIEW A: HEADER & CONTROL PANEL (Title, Executive KPI Cards, Dataset Split Selector: All/Dev/Holdout)  |
++----------------------------------------------------------------------------------------------------+
+|  VIEW B: RULE MATRIX VISUALIZATION                                                                 |
+|  +--------------------+-----------------------------------------------------+--------------------+ |
+|  | VIEW B1:           | VIEW B2:                                            | VIEW B3:           | |
+|  | SANKEY DATA FLOW   | MULTI-ATTRIBUTE RULE MATRIX                         | TRAFFIC-LIGHT      | |
+|  | (Discrete streams  | (Rows = 13 Rules, Columns = 13 Features)           | TRIAGE VIEW        | |
+|  |  splitting at each |  Active Condition Cards with Clause Abbreviations:  | (Stacked Bars:     | |
+|  |  rule violation)   |  [Schema], [MOD-11], [Registry], [Qty*Price], etc.  |  Red/Yellow/Green) | |
+|  +--------------------+-----------------------------------------------------+--------------------+ |
++----------------------------------------------------------------------------------------------------+
+|  VIEW C: FILTER TOOLBAR (Triage Pills: All/Pass/Review/Invalid, Rule & Supplier Dropdowns, Search)  |
++----------------------------------------------------------------------------------------------------+
+|  VIEW D: DETAILS-ON-DEMAND DATA TABLE (Sortable, Searchable Invoices, Route Badges, Inspect Drawer)  |
+|  [Expand Drawer: Tab 1 = 13-Rule Validation Audit Trace with Diffs | Tab 2 = Raw Extracted JSON]   |
++----------------------------------------------------------------------------------------------------+
 ```
 
 ---
 
 ## 3. The 13 Deterministic Financial & Structural Rules
 
-| Index | Rule ID | Feature Column | Rule Logic | Severity & Route |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | `R_SCHEMA` | Document Schema | Checks presence of mandatory fields (`invoice_number`, `invoice_date`, `due_date`, `currency`, `seller`, `buyer`, `lines`, `payment`, totals). | **Invalid (Red)** |
-| 2 | `R_BID_CHECKSUM` | Seller Business ID | Validates Finnish Business ID (Y-tunnus) using MOD-11 with weights `[7, 9, 10, 5, 8, 4, 2]`. | **Human review (Yellow)** |
-| 3 | `R_SUPPLIER_IBAN` | Supplier Registry IBAN | Verifies payment IBAN matches the supplier registry master record (`suppliers.json`). | **Human review (Yellow)** |
-| 4 | `R_IBAN_CHECKSUM` | Payment IBAN Format | Validates ISO 7064 MOD-97-10 checksum on payment IBAN. | **Human review (Yellow)** |
-| 5 | `R_REF_CHECKSUM` | Payment Reference | Validates Finnish creditor reference number (viitenumero) with 7-3-1 weighting. | **Human review (Yellow)** |
-| 6 | `R_DUE_DATE` | Payment Due Date | Checks `due_date == invoice_date + payment_terms_days`. | **Human review (Yellow)** |
-| 7 | `R_LINE_ARITH` | Line Item Arithmetic | Recalculates `quantity * unit_price == net` on each invoice line. | **Invalid (Red)** |
-| 8 | `R_SUBTOTAL` | Subtotal Net Sum | Recalculates `sum(line_nets) == invoice_subtotal`. | **Invalid (Red)** |
-| 9 | `R_VAT_RATE` | VAT Rate Specification | Verifies line VAT rates belong to Finnish statutory rates (`0%`, `10%`, `14%`, `24%`, `25.5%`). | **Human review (Yellow)** |
-| 10 | `R_VAT_CALC` | VAT Calculation | Recalculates `vat_base * (rate / 100) == vat_amount` and checks reconciliation with `vat_total`. | **Invalid (Red)** |
-| 11 | `R_TOTAL` | Total Balance | Verifies `subtotal + vat_total == grand_total`. | **Invalid (Red)** |
-| 12 | `R_DUPLICATE` | Duplicate Invoice | Flags re-issued duplicate invoices with identical content or marked `duplicate_of`. | **Human review (Yellow)** |
-| 13 | `R_GROUNDING` | OCR Text Grounding | Verifies extracted invoice fields are grounded in the document PDF text layer. | **Human review (Yellow)** |
+Every document is evaluated sequentially through 13 deterministic accounting, format, and schema rules:
+
+| # | Rule ID | Feature Column | Rule Logic & Formula | Finnish / ISO Standard | Severity & Route |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| 1 | `R_SCHEMA` | Document Schema | Mandatory fields present & valid line items array | Structural integrity | **Invalid (Red)** |
+| 2 | `R_BID_CHECKSUM` | Seller Business ID | Validates Y-tunnus format `XXXXXXX-Y` with position weights `[7, 9, 10, 5, 8, 4, 2]` | Finnish Tax MOD-11 | **Human review (Yellow)** |
+| 3 | `R_SUPPLIER_IBAN` | Supplier Registry IBAN | Invoice payment IBAN must match registered supplier master record | Master data cross-ref | **Human review (Yellow)** |
+| 4 | `R_IBAN_CHECKSUM` | Payment IBAN Format | Rearranges first 4 chars to end, converts letters, checks `int % 97 == 1` | ISO 7064 MOD-97-10 | **Human review (Yellow)** |
+| 5 | `R_REF_CHECKSUM` | Payment Reference | Finnish creditor reference (viitenumero) weighted right-to-left `[7, 3, 1]` | Finnish Reference 7-3-1 | **Human review (Yellow)** |
+| 6 | `R_DUE_DATE` | Payment Due Date | `due_date == invoice_date + timedelta(days=terms_days)` | Temporal reconciliation | **Human review (Yellow)** |
+| 7 | `R_LINE_ARITH` | Line Item Arithmetic | Recalculates $\text{round}(q \times p, 2) == \text{stated\_net}$ for every line item | Line arithmetic | **Invalid (Red)** |
+| 8 | `R_SUBTOTAL` | Subtotal Net Sum | $\sum \text{line\_nets} == \text{subtotal}$ | Net sum balance | **Invalid (Red)** |
+| 9 | `R_VAT_RATE` | VAT Rate Specification | Confirms $\text{rate} \in \{0\%, 10\%, 14\%, 24\%, 25.5\%\}$ | Finnish VAT brackets | **Human review (Yellow)** |
+| 10 | `R_VAT_CALC` | VAT Calculation | Recalculates $\text{round}(\text{base} \times \frac{\text{rate}}{100}, 2) == \text{vat}$ and matches `vat_total` | VAT reconciliation | **Invalid (Red)** |
+| 11 | `R_TOTAL` | Total Balance | $\text{subtotal} + \text{vat\_total} == \text{grand\_total}$ | Financial balance | **Invalid (Red)** |
+| 12 | `R_DUPLICATE` | Duplicate Invoice | Detects re-issued duplicate invoices with matching `(supplier_id, invoice_number)` | Audit deduplication | **Human review (Yellow)** |
+| 13 | `R_GROUNDING` | OCR Text Grounding | Flags invoices where extracted values diverge from underlying PDF text layer | Bounding box / OCR grounding | **Human review (Yellow)** |
 
 ---
 
-## 4. Verification & Validation Results
+## 4. Benchmark Dataset & Verification Results
 
-To run the automated verification script across all 2,050 invoices:
+The benchmark dataset comprises **2,050 Nordic B2B invoices**:
+* **100 Dev benchmark invoices** (`data/truth/dev/*.json`): manually curated ground-truth invoices.
+* **50 Holdout validation invoices** (`data/truth/holdout/*.json`): blind validation set.
+* **1,900 Fixture invoices** (`data/fixtures/fixtures.jsonl`): systematically generated test cases covering 20 injected fault modes (arithmetic drift, VAT rounding, OCR hallucination, checksum errors, supplier spoofing, duplicate submissions).
+* **15 Approved Finnish Suppliers** (`data/suppliers.json`): supplier master data registry.
+
+### Automated Verification:
+Run the comprehensive verification script to evaluate all 2,050 invoices against `manifest.csv`:
 
 ```bash
 python scripts/validate_rules.py
 ```
 
-### Verification Output:
 ```text
 =================================================================
 DocRuleMatrix: Comprehensive 13-Rule Deterministic Evaluation
@@ -130,53 +140,133 @@ Rule Failure Frequency:
 
 ---
 
-## 5. How to Run the Application
+## 5. Quickstart & Installation
 
-### Prerequisites:
-* Python 3.9+ with standard packages: `flask`, `pandas`, `numpy`, `jinja2`.
+### Prerequisites
+* Python 3.9 or higher
+* Any modern web browser (Edge, Chrome, Firefox, Safari)
 
-### Launching DocRuleMatrix:
-Simply execute the launcher from the project root:
+### 1. Clone the Repository
+```bash
+git clone https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-.git
+cd visvu-2026-OtherTopic02-Bashir-Solo-
+```
 
+### 2. Create and Activate a Virtual Environment
+```bash
+# On Windows (PowerShell):
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+# On Linux / macOS:
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch DocRuleMatrix
 ```bash
 python run.py
 ```
 
-Then open your browser and navigate to:
+Open your browser and navigate to:
 ```
 http://localhost:5000
 ```
 
 ---
 
-## 6. Interactive Features & Visual Idioms
+## 6. Project Directory Layout
 
-1. **Executive KPI Cards & Dataset Split Filter (View A):**
-   * Displays instant metrics for Total Invoices, Pass, Review, and Invalid.
-   * Toggle between `All (2,050)`, `Dev (100)`, `Holdout (50)`, and `Fixtures (1,900)`.
-2. **Sankey Data Flow (View B - Left):**
-   * Shows discrete streams flowing through the 13 rule stages.
-   * Failure streams branch off with exact count badges.
-   * Clean surviving documents exit at the bottom as Green Pass.
-   * Hover to inspect volumes; click any stream to filter the Data Table.
-3. **Multi-Attribute Rule Matrix (View B - Center):**
-   * Rows represent the 13 rules; columns represent the 13 invoice features.
-   * Interactive condition cards show rule logic and failure volume.
-   * Hover over rows to view tooltips; click to filter.
-4. **Traffic-Light Triage Support View (View B - Right):**
-   * Stacked horizontal bar glyphs with Red, Yellow, and Green proportions.
-   * Exact failure counts and percentages displayed next to each rule.
-   * Triage action badges (`INVALID: REJECT` vs `REVIEW: MANUAL`).
-5. **Interactive Details-on-Demand Data Table (View D):**
-   * Real-time search by Invoice ID, Supplier name, or Buyer.
-   * Filter pills for `Pass`, `Human Review`, and `Invalid`.
-   * Click any row or the **Inspect** button to open the audit drawer:
-     * **Validation Audit Trace:** Step-by-step pass/fail confirmation for all 13 rules with mathematical diffs.
-     * **Raw JSON & OCR Metadata:** Syntax-highlighted viewer of the raw extracted data.
+```
+visvu-2026-OtherTopic02-Bashir-Solo/
+├── backend/                       # Python deterministic backend service
+│   ├── engine.py                  # 13 deterministic financial & formatting validation rules
+│   ├── data_loader.py             # Invoice data loader, evaluation cache, and aggregator
+│   └── app.py                     # Flask web server and REST API
+├── frontend/                      # Interactive D3.js + HTML5 / SVG web interface
+│   ├── index.html                 # Semantic 4-view layout with complete OpenGraph metadata
+│   ├── css/
+│   │   └── style.css              # Responsive styling matching RuleMatrix paper palette
+│   ├── js/
+│   │   ├── app.js                 # Global application state controller & linked view bus
+│   │   ├── sankey_view.js         # D3 Sankey Data Flow view (curved discrete streams)
+│   │   ├── matrix_view.js         # D3 Rule Matrix grid view (13 rules x 13 features)
+│   │   ├── support_view.js        # D3 Traffic-Light Triage stacked bar glyphs
+│   │   └── table_view.js          # Details-on-Demand data table & audit drawer
+│   └── vendor/
+│       └── d3.min.js              # Standalone D3.js v7 bundle (offline-capable)
+├── data/                          # Benchmark datasets
+│   ├── manifest.csv               # Ground-truth manifest (2,050 invoices with expected routes)
+│   ├── suppliers.json             # Master data registry for 15 Finnish suppliers
+│   ├── invoices_all.json          # Consolidated JSON dataset of all 2,050 invoices
+│   ├── truth/                     # 100 dev and 50 holdout JSON invoices
+│   └── fixtures/                  # 1,900 synthetic fixture invoices
+├── documents/                     # Project proposal, presentation slides, and paper references
+├── scripts/
+│   ├── generate_fixtures.py       # Fixture generator across 20 fault modes
+│   ├── generate_demo_gif.py       # Headless screenshot generator for demo GIF
+│   └── validate_rules.py          # Automated verification script (100% agreement test)
+├── docrulematrix-demo.gif         # Animated dashboard walkthrough GIF
+├── requirements.txt               # Production Python dependencies
+├── run.py                         # Single-command launcher
+├── .gitignore                     # Git ignore rules for environments and local caches
+└── README.md                      # Comprehensive project documentation
+```
 
 ---
 
-## 7. Paper References & Attribution
+## 7. REST API Documentation
 
-* **Base Paper:** Yao Ming, Huamin Qu, Enrico Bertini. *"RuleMatrix: Visualizing and Understanding Classifiers with Rules"*, IEEE Transactions on Visualization and Computer Graphics (TVCG), 2018 / TVCG 25(1).
-* **Adaptation:** TU Wien Visualization VU (193.166) 2026W solo project: *"DocRuleMatrix: Visual Verification of AI-Extracted Invoice Data with Rule Matrices"*.
+| Endpoint | Method | Parameters | Description |
+| :--- | :---: | :--- | :--- |
+| `/` | `GET` | — | Serves the interactive DocRuleMatrix frontend interface |
+| `/api/summary` | `GET` | `split` (`all`, `dev`, `holdout`, `fixtures`) | Executive KPI metrics (total, pass, review, invalid counts & %) |
+| `/api/matrix` | `GET` | `split` | Rule rows and feature columns for the Rule Matrix grid |
+| `/api/sankey` | `GET` | `split` | Sequential stream flow volume per rule stage |
+| `/api/support` | `GET` | `split` | Traffic-Light Triage stacked bar glyph distributions |
+| `/api/invoices` | `GET` | `route`, `rule`, `supplier`, `search`, `split`, `page`, `page_size` | Paginated, filterable invoices for Details-on-Demand table |
+| `/api/invoice/<id>` | `GET` | `invoice_id` | Full invoice details, raw JSON, OCR metadata, and 13-rule audit trace |
+| `/api/suppliers` | `GET` | — | List of registered supplier master records |
+| `/api/rules` | `GET` | — | Definitions and metadata for all 13 deterministic rules |
+
+---
+
+## 8. Academic References & Citations
+
+### Base Paper
+```bibtex
+@article{ming2018rulematrix,
+  author    = {Yao Ming and Huamin Qu and Enrico Bertini},
+  title     = {RuleMatrix: Visualizing and Understanding Classifiers with Rules},
+  journal   = {IEEE Transactions on Visualization and Computer Graphics (TVCG)},
+  volume    = {25},
+  number    = {1},
+  pages     = {632--642},
+  year      = {2019},
+  publisher = {IEEE},
+  doi       = {10.1109/TVCG.2018.2864812}
+}
+```
+
+### Project Citation
+```bibtex
+@misc{bashir2026docrulematrix,
+  author    = {Muhammad Sajid Bashir},
+  title     = {DocRuleMatrix: Visual Verification of AI-Extracted Invoice Data with Deterministic Rule Matrices},
+  howpublished = {TU Wien Visualization VU (193.166) Course Project},
+  year      = {2026},
+  institution = {Institute of Visual Computing and Human-Centered Technology, TU Wien, Austria},
+  url       = {https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-}
+}
+```
+
+---
+
+## 9. License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details. Built for educational and academic research purposes within the **Visualization VU (193.166)** course at **TU Wien**.
