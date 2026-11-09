@@ -10,7 +10,7 @@
 **Course:** Visualization VU (193.166) 2026W  
 **Author:** Muhammad Sajid Bashir  
 **Group:** OtherTopic 02 (Solo Project)  
-**Repository:** [https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-](https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo)
+**Repository:** [https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo](https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo)
 
 ---
 
@@ -148,8 +148,8 @@ Rule Failure Frequency:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-.git
-cd visvu-2026-OtherTopic02-Bashir-Solo-
+git clone https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo.git
+cd visvu-2026-OtherTopic02-Bashir-Solo
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -261,7 +261,7 @@ visvu-2026-OtherTopic02-Bashir-Solo/
   howpublished = {TU Wien Visualization VU (193.166) Course Project},
   year      = {2026},
   institution = {Institute of Visual Computing and Human-Centered Technology, TU Wien, Austria},
-  url       = {https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo-}
+  url       = {https://github.com/TuWienProjects/visvu-2026-OtherTopic02-Bashir-Solo}
 }
 ```
 
