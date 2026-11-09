@@ -20,6 +20,9 @@
 
 *Figure: DocRuleMatrix interface in action showing the 4 linked visual views: (A) Executive KPI summary, (B1) Discrete Sankey Data Flow splitting at rule violations, (B2) Multi-Attribute Rule Matrix with interactive condition clauses, (B3) Traffic-Light Triage stacked support bars, (C) Filter toolbar, and (D) Details-on-Demand data table with the 13-rule validation audit drawer.*
 
+> [!TIP]
+> **Comprehensive Workshop & Tutorial Book:** For an exhaustive, step-by-step educational guide explaining every algorithm, mathematical formula, visual idiom, and code implementation from beginner to advanced, see [documents/WORKSHOP_TUTORIAL.md](documents/WORKSHOP_TUTORIAL.md).
+
 ---
 
 ## 1. Project Overview & Motivation
