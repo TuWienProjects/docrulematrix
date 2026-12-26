@@ -14,6 +14,8 @@
 
 > **Watch 13 rules sort a pile of invoices, and see which rules find the same mistakes.**
 
+### [Website](https://e193-02-visvu-students.git-pages.tuwien.ac.at/visvu-2026-OtherTopic02-Bashir-Solo/index.html) · [Live demo](https://e193-02-visvu-students.git-pages.tuwien.ac.at/visvu-2026-OtherTopic02-Bashir-Solo/demo/index.html) · [Documentation](https://e193-02-visvu-students.git-pages.tuwien.ac.at/visvu-2026-OtherTopic02-Bashir-Solo/documentation.html)
+
 ![Invoices fall through 13 rules and are sorted into Invalid, Human review and Pass](docs/assets/docrulematrix-demo.gif)
 
 | 🧾 Invoices | 📏 Rules | 🟥 Invalid | 🟨 Human review | 🟩 Pass |
@@ -23,7 +25,7 @@
 **[Overview](#1-overview-and-motivation)** · **[Architecture](#2-architecture)** · **[Visualization](#3-visualization-techniques)** · **[Rules](#4-the-13-rules)** · **[Data](#5-data-and-verification)** · **[Quickstart](#6-quickstart)** · **[User guide](#7-user-guide)** · **[Code](#8-project-structure)** · **[API](#9-rest-api)** · **[References](#11-references)**
 
 > [!TIP]
-> New to the project? The [tutorial](documents/WORKSHOP_TUTORIAL.md) explains the rules and views step by step. The website adds a [case study](docs/documentation.html#case); [Quickstart](#6-quickstart) shows how to open it.
+> New to the project? The [tutorial](documents/WORKSHOP_TUTORIAL.md) explains the rules and views step by step. The documentation adds a [case study](https://e193-02-visvu-students.git-pages.tuwien.ac.at/visvu-2026-OtherTopic02-Bashir-Solo/documentation.html#case).
 
 ---
 
@@ -305,6 +307,8 @@ OK: every invoice matches the manifest.
 ---
 
 ## 6. Quickstart
+
+The website and the demo are [online](https://e193-02-visvu-students.git-pages.tuwien.ac.at/visvu-2026-OtherTopic02-Bashir-Solo/index.html) and need no installation. To run everything on your own computer, follow these steps.
 
 The project has two parts that start separately: the website and the app. You need Python 3.9 or newer.
 
