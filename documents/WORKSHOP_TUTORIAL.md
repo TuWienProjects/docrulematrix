@@ -6,7 +6,7 @@ Muhammad Sajid Bashir · TU Wien 193.166 Visualisierung (2026W)
 
 **Contents:** [1. The problem](#1-the-problem) · [2. The paper](#2-the-paper) · [3. The rules](#3-the-rules) · [4. The data](#4-the-data) · [5. From data to views](#5-from-data-to-views) · [6. Exercises](#6-exercises)
 
-To follow along, start the app with `python run.py` and open <http://localhost:5000>. The [README](../README.md#run-it) explains the installation and how to open the website.
+To follow along, start the app with `python run.py` and open <http://localhost:5000>. The [README](../README.md#6-quickstart) explains the installation and how to open the website.
 
 ## 1. The problem
 
@@ -96,7 +96,7 @@ data/
   example_invoice.json    the invoice for "Break an invoice"
 ```
 
-When the server starts, `load_datasets()` in `data_loader.py` loads `benchmark` first and then every other folder that contains an `invoices_all.json`. To add your own dataset, put a folder beside them and restart the app. The [README](../README.md#add-your-own-dataset) lists the optional files.
+When the server starts, `load_datasets()` in `data_loader.py` loads `benchmark` first and then every other folder that contains an `invoices_all.json`. To add your own dataset, put a folder beside them and restart the app. The [README](../README.md#53-add-your-own-dataset) lists the optional files.
 
 ### Benchmark
 
