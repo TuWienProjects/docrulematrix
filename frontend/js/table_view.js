@@ -4,11 +4,8 @@
  * Course: Visualization VU (193.166) 2026W
  * Author: Muhammad Sajid Bashir
  *
- * Implements the interactive Details-on-Demand table (TVCG Fig. 1D):
- * - Displays filtered invoices with live triage routes and failed rules.
- * - Supports pagination, searching, and sorting.
- * - Opens an inspection drawer showing the 13-rule validation audit trace
- *   and raw extracted JSON/OCR metadata.
+ * Paginated table of the invoices in the current selection. A row opens the
+ * inspector.
  */
 
 class TableView {
@@ -16,7 +13,9 @@ class TableView {
     this.container = document.querySelector(tableContainerId);
     this.options = Object.assign({
       onPageChange: () => {},
-      onInspectInvoice: () => {}
+      onInspectInvoice: () => {},
+      getRule: () => null,
+      describeSelection: () => ""
     }, options);
     this.data = null;
   }
@@ -34,10 +33,17 @@ class TableView {
     // Header count
     const countLabel = document.getElementById("table-count-label");
     if (countLabel) {
-      const startItem = total === 0 ? 0 : (page - 1) * page_size + 1;
-      const endItem = Math.min(page * page_size, total);
-      countLabel.textContent = `Showing ${startItem.toLocaleString()} - ${endItem.toLocaleString()} of ${total.toLocaleString()} invoices`;
+      countLabel.textContent = `${total.toLocaleString()} ${total === 1 ? "invoice" : "invoices"}${this.options.describeSelection()}`;
     }
+
+    // Update pagination controls
+    const prevBtn = document.getElementById("btn-prev-page");
+    const nextBtn = document.getElementById("btn-next-page");
+    const pageIndicator = document.getElementById("page-indicator");
+
+    if (prevBtn) prevBtn.disabled = page <= 1;
+    if (nextBtn) nextBtn.disabled = page >= total_pages;
+    if (pageIndicator) pageIndicator.textContent = `Page ${page} of ${Math.max(1, total_pages)}`;
 
     // Table body
     const tbody = this.container.querySelector("tbody");
@@ -47,8 +53,8 @@ class TableView {
     if (items.length === 0) {
       const emptyRow = document.createElement("tr");
       emptyRow.innerHTML = `
-        <td colspan="11" style="text-align: center; padding: 30px; color: #64748b;">
-          No invoices match the current filter criteria.
+        <td colspan="6" class="table-empty">
+          No invoice matches these filters.
         </td>
       `;
       tbody.appendChild(emptyRow);
@@ -60,41 +66,29 @@ class TableView {
       tr.className = "table-row";
       tr.dataset.id = item.id;
 
-      // Format currency
-      const subtotalFmt = parseFloat(item.subtotal || 0).toLocaleString("fi-FI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const vatFmt = parseFloat(item.vat_total || 0).toLocaleString("fi-FI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const totalFmt = parseFloat(item.total || 0).toLocaleString("fi-FI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const text = (value) => value === null || value === undefined || value === "" ? "–" : value;
+      const euro = (value) => value === null || value === undefined ? "–" : `€${Number(value).toLocaleString("en-GB", {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      })}`;
 
       // Route badge class
       let routeClass = "route-pass";
       if (item.route === "Invalid") routeClass = "route-invalid";
       else if (item.route === "Human review") routeClass = "route-review";
 
-      // Failed rule chips
-      let chipsHtml = "";
-      if (!item.failed_rules || item.failed_rules.length === 0) {
-        chipsHtml = `<span style="color: #15803d; font-size: 11px;">✓ None (Clean)</span>`;
-      } else {
-        chipsHtml = item.failed_rules.map(r => {
-          const isInv = ["R_SCHEMA", "R_LINE_ARITH", "R_SUBTOTAL", "R_VAT_CALC", "R_TOTAL"].includes(r);
-          return `<span class="rule-chip ${isInv ? 'chip-invalid' : 'chip-review'}">${r}</span>`;
-        }).join("");
-      }
-
-      // Agreement checkmark
-      const agreeHtml = item.agreed 
-        ? `<span style="color: #15803d; font-weight: 700;" title="100% agreement with ground truth">✓ Pass</span>`
-        : `<span style="color: #dc2626; font-weight: 700;" title="Discrepancy with ground truth">✗ Diff</span>`;
+      const chipsHtml = item.failed_rules.map((rule) => {
+        const definition = this.options.getRule(rule);
+        const tier = definition?.route === "Invalid" ? "chip-invalid" : "chip-review";
+        const labelled = item.annotation_rules.includes(rule);
+        return `<span class="rule-chip ${tier}${labelled ? " chip-label" : ""}"${
+          labelled ? ' title="This result relies on a dataset label"' : ""
+        }>${definition?.short_name || rule}${labelled ? " (label)" : ""}</span>`;
+      }).join("") || "–";
 
       tr.innerHTML = `
         <td><strong style="font-family: monospace;">${item.id}</strong></td>
-        <td>${item.invoice_number}</td>
-        <td>${item.supplier_name}</td>
-        <td>${item.invoice_date}</td>
-        <td>${item.due_date}</td>
-        <td style="text-align: right;">€${subtotalFmt}</td>
-        <td style="text-align: right;">€${vatFmt}</td>
-        <td style="text-align: right;"><strong>€${totalFmt}</strong></td>
+        <td>${text(item.supplier_name)}</td>
+        <td class="num">${euro(item.total)}</td>
         <td><span class="badge-route ${routeClass}">${item.route}</span></td>
         <td>${chipsHtml}</td>
         <td style="text-align: center;">
@@ -118,14 +112,5 @@ class TableView {
 
       tbody.appendChild(tr);
     });
-
-    // Update pagination controls
-    const prevBtn = document.getElementById("btn-prev-page");
-    const nextBtn = document.getElementById("btn-next-page");
-    const pageIndicator = document.getElementById("page-indicator");
-
-    if (prevBtn) prevBtn.disabled = page <= 1;
-    if (nextBtn) nextBtn.disabled = page >= total_pages;
-    if (pageIndicator) pageIndicator.textContent = `Page ${page} of ${Math.max(1, total_pages)}`;
   }
 }

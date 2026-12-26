@@ -1,0 +1,163 @@
+{
+ "invoice": {
+  "document_type": "invoice",
+  "language": "fi",
+  "invoice_number": "202500437",
+  "invoice_date": "2025-12-31",
+  "due_date": "2026-01-30",
+  "delivery_date": "2025-12-31",
+  "payment_terms_days": 30,
+  "order_ref": "PO-9836",
+  "currency": "EUR",
+  "seller": {
+   "name": "Example Business XYZ",
+   "business_id": "3329654-9",
+   "vat_id": "FI33296549",
+   "address": [
+    "Testitie 16",
+    "00100 Helsinki, Finland"
+   ],
+   "email": "billing@business-xyz.example"
+  },
+  "buyer": {
+   "name": "Harjoituspolku Palvelut Oy",
+   "business_id": "4485107-7",
+   "customer_id": "ASK-1017",
+   "address": [
+    "Näytekatu 5",
+    "33100 Tampere, Finland"
+   ]
+  },
+  "lines": [
+   {
+    "description": "Kopiopaperi A4",
+    "qty": "14",
+    "unit": "pak.",
+    "unit_price": "5.71",
+    "vat_rate": "25.5",
+    "net": "79.94",
+    "vat_amount": null,
+    "gross": null
+   },
+   {
+    "description": "Toimitus",
+    "qty": "1",
+    "unit": "",
+    "unit_price": "64.40",
+    "vat_rate": "25.5",
+    "net": "64.40",
+    "vat_amount": null,
+    "gross": null
+   }
+  ],
+  "payment": {
+   "recipient": "Example Business XYZ",
+   "iban": "FI41 9999 9967 2588 10",
+   "bic": "DEMOFIXX",
+   "reference": "202585080"
+  },
+  "vat_summary": [
+   {
+    "rate": "25.5",
+    "base": "144.34",
+    "vat": "36.81"
+   }
+  ],
+  "subtotal": "144.34",
+  "vat_total": "36.81",
+  "total": "181.15"
+ },
+ "supplier": {
+  "supplier_id": "S10",
+  "name": "Example Business XYZ",
+  "business_id": "3329654-9",
+  "vat_id": "FI33296549",
+  "iban": "FI41 9999 9967 2588 10",
+  "bic": "DEMOFIXX",
+  "industry": "Toimistotarvikkeet",
+  "group": "fi_only",
+  "layout": "fi_only",
+  "language": "fi"
+ },
+ "errors": [
+  {
+   "label": "Business ID",
+   "field": "business_id",
+   "path": [
+    "seller",
+    "business_id"
+   ],
+   "wrong": "3329654-4"
+  },
+  {
+   "label": "Quantity",
+   "field": "qty_price",
+   "path": [
+    "lines",
+    0,
+    "qty"
+   ],
+   "wrong": "74"
+  },
+  {
+   "label": "Line net",
+   "field": "line_net",
+   "path": [
+    "lines",
+    0,
+    "net"
+   ],
+   "wrong": "79.64"
+  },
+  {
+   "label": "Subtotal",
+   "field": "subtotal",
+   "path": [
+    "subtotal"
+   ],
+   "wrong": "144.84"
+  },
+  {
+   "label": "VAT",
+   "field": "vat_total",
+   "path": [
+    "vat_total"
+   ],
+   "wrong": "38.81"
+  },
+  {
+   "label": "Total",
+   "field": "total",
+   "path": [
+    "total"
+   ],
+   "wrong": "187.15"
+  },
+  {
+   "label": "IBAN",
+   "field": "iban",
+   "path": [
+    "payment",
+    "iban"
+   ],
+   "wrong": "FI41 9999 9967 2588 16"
+  },
+  {
+   "label": "Reference",
+   "field": "reference",
+   "path": [
+    "payment",
+    "reference"
+   ],
+   "wrong": "202585086"
+  },
+  {
+   "label": "Due date",
+   "field": "due_date",
+   "path": [
+    "due_date"
+   ],
+   "wrong": "2026-01-20"
+  }
+ ]
+}

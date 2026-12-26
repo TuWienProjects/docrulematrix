@@ -1,0 +1,4 @@
+{
+  "name": "Benchmark",
+  "description": "Dev and Holdout have PDFs. Fixtures are generated test cases, 100 per type."
+}

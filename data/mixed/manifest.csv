@@ -1,0 +1,1001 @@
+id,set,fault_type,expected_route,expected_failed_rules
+MIX-0001,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0002,mixed,none,Pass,
+MIX-0003,mixed,business_id+payment_terms+subtotal+total+same_number,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_DUPLICATE|R_SUBTOTAL|R_TOTAL
+MIX-0004,mixed,none,Pass,
+MIX-0005,mixed,line_net+subtotal+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0006,mixed,line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0007,mixed,none,Pass,
+MIX-0008,mixed,currency_missing+reference_digit+same_number,Invalid,R_DUPLICATE|R_REF_CHECKSUM|R_SCHEMA
+MIX-0009,mixed,line_net+payment_terms+same_number,Invalid,R_DUE_DATE|R_DUPLICATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0010,mixed,none,Pass,
+MIX-0011,mixed,vat_total+same_number,Invalid,R_DUPLICATE|R_TOTAL|R_VAT_CALC
+MIX-0012,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0013,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0014,mixed,quantity+subtotal,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0015,mixed,iban_other_supplier+subtotal,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0016,mixed,none,Pass,
+MIX-0017,mixed,none,Pass,
+MIX-0018,mixed,subtotal+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0019,mixed,none,Pass,
+MIX-0020,mixed,none,Pass,
+MIX-0021,mixed,total+vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0022,mixed,none,Pass,
+MIX-0023,mixed,iban_digit+payment_terms+subtotal,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0024,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0025,mixed,none,Pass,
+MIX-0026,mixed,payment_terms+vat_rate,Human review,R_DUE_DATE|R_VAT_RATE
+MIX-0027,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0028,mixed,payment_terms+quantity+subtotal,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0029,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0030,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0031,mixed,iban_other_supplier+subtotal,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0032,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0033,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0034,mixed,business_id+line_net,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL
+MIX-0035,mixed,none,Pass,
+MIX-0036,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0037,mixed,payment_terms+same_number,Human review,R_DUE_DATE|R_DUPLICATE
+MIX-0038,mixed,currency_missing+reference_digit,Invalid,R_REF_CHECKSUM|R_SCHEMA
+MIX-0039,mixed,business_id+total,Invalid,R_BID_CHECKSUM|R_TOTAL
+MIX-0040,mixed,business_id+iban_other_supplier,Human review,R_BID_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0041,mixed,currency_missing+iban_other_supplier+subtotal,Invalid,R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0042,mixed,currency_missing+line_net+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0043,mixed,none,Pass,
+MIX-0044,mixed,none,Pass,
+MIX-0045,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0046,mixed,iban_digit+subtotal,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0047,mixed,same_number,Human review,R_DUPLICATE
+MIX-0048,mixed,currency_missing+subtotal,Invalid,R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0049,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0050,mixed,iban_other_supplier+line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0051,mixed,subtotal+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0052,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0053,mixed,business_id+iban_other_supplier+payment_terms+subtotal,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0054,mixed,business_id+subtotal+vat_rate,Invalid,R_BID_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0055,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0056,mixed,business_id+vat_total,Invalid,R_BID_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0057,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0058,mixed,none,Pass,
+MIX-0059,mixed,currency_missing+payment_terms+vat_total,Invalid,R_DUE_DATE|R_SCHEMA|R_TOTAL|R_VAT_CALC
+MIX-0060,mixed,quantity+vat_rate,Invalid,R_LINE_ARITH|R_VAT_RATE
+MIX-0061,mixed,business_id+subtotal+vat_rate,Invalid,R_BID_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0062,mixed,none,Pass,
+MIX-0063,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0064,mixed,none,Pass,
+MIX-0065,mixed,iban_other_supplier+vat_total,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0066,mixed,none,Pass,
+MIX-0067,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0068,mixed,iban_other_supplier+vat_total,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0069,mixed,none,Pass,
+MIX-0070,mixed,reference_digit+vat_rate,Human review,R_REF_CHECKSUM|R_VAT_RATE
+MIX-0071,mixed,business_id+iban_digit+payment_terms+quantity,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0072,mixed,line_net+payment_terms,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0073,mixed,currency_missing+total,Invalid,R_SCHEMA|R_TOTAL
+MIX-0074,mixed,subtotal+vat_rate,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0075,mixed,iban_digit+subtotal+vat_total,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0076,mixed,iban_digit+same_number,Human review,R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0077,mixed,none,Pass,
+MIX-0078,mixed,none,Pass,
+MIX-0079,mixed,iban_other_supplier+quantity+subtotal,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0080,mixed,business_id+iban_other_supplier+quantity+vat_rate,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0081,mixed,business_id+quantity,Invalid,R_BID_CHECKSUM|R_LINE_ARITH
+MIX-0082,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0083,mixed,reference_digit+vat_rate,Human review,R_REF_CHECKSUM|R_VAT_RATE
+MIX-0084,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0085,mixed,line_net+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0086,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0087,mixed,subtotal+total,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0088,mixed,none,Pass,
+MIX-0089,mixed,none,Pass,
+MIX-0090,mixed,same_number,Human review,R_DUPLICATE
+MIX-0091,mixed,same_number,Human review,R_DUPLICATE
+MIX-0092,mixed,none,Pass,
+MIX-0093,mixed,none,Pass,
+MIX-0094,mixed,total,Invalid,R_TOTAL
+MIX-0095,mixed,vat_rate+same_number,Human review,R_DUPLICATE|R_VAT_RATE
+MIX-0096,mixed,business_id+currency_missing+reference_digit+vat_rate,Invalid,R_BID_CHECKSUM|R_REF_CHECKSUM|R_SCHEMA|R_VAT_RATE
+MIX-0097,mixed,subtotal+same_number,Invalid,R_DUPLICATE|R_SUBTOTAL|R_TOTAL
+MIX-0098,mixed,iban_digit+payment_terms+same_number,Human review,R_DUE_DATE|R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0099,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0100,mixed,none,Pass,
+MIX-0101,mixed,iban_other_supplier+reference_digit,Human review,R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0102,mixed,subtotal+vat_rate+vat_total+same_number,Invalid,R_DUPLICATE|R_SUBTOTAL|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0103,mixed,none,Pass,
+MIX-0104,mixed,none,Pass,
+MIX-0105,mixed,none,Pass,
+MIX-0106,mixed,line_net+reference_digit+vat_rate,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_VAT_RATE
+MIX-0107,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0108,mixed,same_number,Human review,R_DUPLICATE
+MIX-0109,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0110,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0111,mixed,none,Pass,
+MIX-0112,mixed,none,Pass,
+MIX-0113,mixed,iban_other_supplier+line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0114,mixed,none,Pass,
+MIX-0115,mixed,currency_missing+quantity+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_TOTAL
+MIX-0116,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0117,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0118,mixed,none,Pass,
+MIX-0119,mixed,none,Pass,
+MIX-0120,mixed,none,Pass,
+MIX-0121,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0122,mixed,currency_missing+quantity+subtotal+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0123,mixed,none,Pass,
+MIX-0124,mixed,business_id+line_net+vat_rate,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_VAT_RATE
+MIX-0125,mixed,none,Pass,
+MIX-0126,mixed,none,Pass,
+MIX-0127,mixed,none,Pass,
+MIX-0128,mixed,business_id+iban_digit+quantity+total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0129,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0130,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0131,mixed,none,Pass,
+MIX-0132,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0133,mixed,quantity+vat_total,Invalid,R_LINE_ARITH|R_TOTAL|R_VAT_CALC
+MIX-0134,mixed,none,Pass,
+MIX-0135,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0136,mixed,line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0137,mixed,currency_missing+iban_other_supplier,Invalid,R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0138,mixed,none,Pass,
+MIX-0139,mixed,quantity+reference_digit+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_REF_CHECKSUM
+MIX-0140,mixed,none,Pass,
+MIX-0141,mixed,same_number,Human review,R_DUPLICATE
+MIX-0142,mixed,none,Pass,
+MIX-0143,mixed,iban_other_supplier+total,Invalid,R_SUPPLIER_IBAN|R_TOTAL
+MIX-0144,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0145,mixed,none,Pass,
+MIX-0146,mixed,currency_missing+vat_rate,Invalid,R_SCHEMA|R_VAT_RATE
+MIX-0147,mixed,payment_terms+quantity,Invalid,R_DUE_DATE|R_LINE_ARITH
+MIX-0148,mixed,none,Pass,
+MIX-0149,mixed,iban_digit+vat_total,Invalid,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0150,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0151,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0152,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0153,mixed,none,Pass,
+MIX-0154,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0155,mixed,business_id+reference_digit,Human review,R_BID_CHECKSUM|R_REF_CHECKSUM
+MIX-0156,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0157,mixed,none,Pass,
+MIX-0158,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0159,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0160,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0161,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0162,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0163,mixed,none,Pass,
+MIX-0164,mixed,same_number,Human review,R_DUPLICATE
+MIX-0165,mixed,iban_other_supplier+quantity+total+vat_total,Invalid,R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0166,mixed,none,Pass,
+MIX-0167,mixed,business_id+line_net+reference_digit+vat_rate,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_VAT_RATE
+MIX-0168,mixed,reference_digit+vat_rate,Human review,R_REF_CHECKSUM|R_VAT_RATE
+MIX-0169,mixed,business_id+iban_digit+payment_terms+vat_rate,Human review,R_BID_CHECKSUM|R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0170,mixed,none,Pass,
+MIX-0171,mixed,business_id+quantity+total,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_TOTAL
+MIX-0172,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0173,mixed,none,Pass,
+MIX-0174,mixed,none,Pass,
+MIX-0175,mixed,currency_missing+quantity+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_SCHEMA
+MIX-0176,mixed,none,Pass,
+MIX-0177,mixed,none,Pass,
+MIX-0178,mixed,none,Pass,
+MIX-0179,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0180,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0181,mixed,iban_other_supplier+line_net+payment_terms,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0182,mixed,none,Pass,
+MIX-0183,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0184,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0185,mixed,none,Pass,
+MIX-0186,mixed,total,Invalid,R_TOTAL
+MIX-0187,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0188,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0189,mixed,currency_missing+reference_digit+total,Invalid,R_REF_CHECKSUM|R_SCHEMA|R_TOTAL
+MIX-0190,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0191,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0192,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0193,mixed,none,Pass,
+MIX-0194,mixed,business_id+line_net+vat_total,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0195,mixed,line_net+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0196,mixed,currency_missing+line_net+subtotal,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0197,mixed,business_id+iban_other_supplier+payment_terms+quantity,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0198,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0199,mixed,reference_digit+vat_total,Invalid,R_REF_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0200,mixed,iban_other_supplier+subtotal,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0201,mixed,currency_missing+line_net+vat_total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0202,mixed,payment_terms+quantity,Invalid,R_DUE_DATE|R_LINE_ARITH
+MIX-0203,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0204,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0205,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0206,mixed,none,Pass,
+MIX-0207,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0208,mixed,payment_terms+total+vat_rate,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_RATE
+MIX-0209,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0210,mixed,none,Pass,
+MIX-0211,mixed,none,Pass,
+MIX-0212,mixed,business_id+iban_digit+vat_rate,Human review,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0213,mixed,currency_missing+iban_digit+payment_terms,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0214,mixed,currency_missing+reference_digit,Invalid,R_REF_CHECKSUM|R_SCHEMA
+MIX-0215,mixed,none,Pass,
+MIX-0216,mixed,iban_digit+same_number,Human review,R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0217,mixed,none,Pass,
+MIX-0218,mixed,business_id+subtotal,Invalid,R_BID_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0219,mixed,none,Pass,
+MIX-0220,mixed,none,Pass,
+MIX-0221,mixed,business_id+currency_missing+total+vat_rate,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_TOTAL|R_VAT_RATE
+MIX-0222,mixed,line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0223,mixed,currency_missing+payment_terms+reference_digit,Invalid,R_DUE_DATE|R_REF_CHECKSUM|R_SCHEMA
+MIX-0224,mixed,currency_missing+total,Invalid,R_SCHEMA|R_TOTAL
+MIX-0225,mixed,none,Pass,
+MIX-0226,mixed,none,Pass,
+MIX-0227,mixed,none,Pass,
+MIX-0228,mixed,line_net+payment_terms,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0229,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0230,mixed,currency_missing+subtotal+total,Invalid,R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0231,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0232,mixed,total,Invalid,R_TOTAL
+MIX-0233,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0234,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0235,mixed,none,Pass,
+MIX-0236,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0237,mixed,none,Pass,
+MIX-0238,mixed,business_id+iban_digit+same_number,Human review,R_BID_CHECKSUM|R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0239,mixed,none,Pass,
+MIX-0240,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0241,mixed,none,Pass,
+MIX-0242,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0243,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0244,mixed,none,Pass,
+MIX-0245,mixed,none,Pass,
+MIX-0246,mixed,iban_other_supplier+reference_digit,Human review,R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0247,mixed,none,Pass,
+MIX-0248,mixed,business_id+vat_rate,Human review,R_BID_CHECKSUM|R_VAT_RATE
+MIX-0249,mixed,currency_missing+reference_digit,Invalid,R_REF_CHECKSUM|R_SCHEMA
+MIX-0250,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0251,mixed,none,Pass,
+MIX-0252,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0253,mixed,none,Pass,
+MIX-0254,mixed,business_id+subtotal,Invalid,R_BID_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0255,mixed,quantity+subtotal,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0256,mixed,line_net+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0257,mixed,business_id+iban_other_supplier+line_net,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0258,mixed,none,Pass,
+MIX-0259,mixed,none,Pass,
+MIX-0260,mixed,line_net+reference_digit+total,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0261,mixed,none,Pass,
+MIX-0262,mixed,none,Pass,
+MIX-0263,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0264,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0265,mixed,payment_terms+reference_digit+same_number,Human review,R_DUE_DATE|R_DUPLICATE|R_REF_CHECKSUM
+MIX-0266,mixed,none,Pass,
+MIX-0267,mixed,currency_missing+iban_other_supplier,Invalid,R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0268,mixed,iban_digit+payment_terms,Human review,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0269,mixed,iban_other_supplier+subtotal+vat_rate,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0270,mixed,none,Pass,
+MIX-0271,mixed,same_number,Human review,R_DUPLICATE
+MIX-0272,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0273,mixed,quantity+reference_digit+vat_total+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_REF_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0274,mixed,line_net+payment_terms+same_number,Invalid,R_DUE_DATE|R_DUPLICATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0275,mixed,none,Pass,
+MIX-0276,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0277,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0278,mixed,none,Pass,
+MIX-0279,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0280,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0281,mixed,quantity+total+vat_total,Invalid,R_LINE_ARITH|R_TOTAL|R_VAT_CALC
+MIX-0282,mixed,subtotal+total+same_number,Invalid,R_DUPLICATE|R_SUBTOTAL|R_TOTAL
+MIX-0283,mixed,same_number,Human review,R_DUPLICATE
+MIX-0284,mixed,business_id+currency_missing+vat_rate,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_VAT_RATE
+MIX-0285,mixed,business_id+payment_terms,Human review,R_BID_CHECKSUM|R_DUE_DATE
+MIX-0286,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0287,mixed,currency_missing+iban_other_supplier+subtotal+total,Invalid,R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0288,mixed,reference_digit+total,Invalid,R_REF_CHECKSUM|R_TOTAL
+MIX-0289,mixed,same_number,Human review,R_DUPLICATE
+MIX-0290,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0291,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0292,mixed,iban_other_supplier+quantity,Invalid,R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0293,mixed,iban_digit+payment_terms+subtotal,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0294,mixed,reference_digit+subtotal+vat_total,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0295,mixed,none,Pass,
+MIX-0296,mixed,none,Pass,
+MIX-0297,mixed,business_id+currency_missing+line_net+total,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0298,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0299,mixed,payment_terms+reference_digit,Human review,R_DUE_DATE|R_REF_CHECKSUM
+MIX-0300,mixed,iban_digit+quantity+reference_digit,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0301,mixed,iban_digit+vat_rate,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0302,mixed,none,Pass,
+MIX-0303,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0304,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0305,mixed,none,Pass,
+MIX-0306,mixed,none,Pass,
+MIX-0307,mixed,quantity+total,Invalid,R_LINE_ARITH|R_TOTAL
+MIX-0308,mixed,iban_other_supplier+line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0309,mixed,none,Pass,
+MIX-0310,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0311,mixed,payment_terms+quantity+vat_total,Invalid,R_DUE_DATE|R_LINE_ARITH|R_TOTAL|R_VAT_CALC
+MIX-0312,mixed,payment_terms+total+vat_rate,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_RATE
+MIX-0313,mixed,line_net+total+vat_rate+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0314,mixed,same_number,Human review,R_DUPLICATE
+MIX-0315,mixed,none,Pass,
+MIX-0316,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0317,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0318,mixed,total,Invalid,R_TOTAL
+MIX-0319,mixed,iban_other_supplier+line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0320,mixed,none,Pass,
+MIX-0321,mixed,none,Pass,
+MIX-0322,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0323,mixed,business_id+reference_digit,Human review,R_BID_CHECKSUM|R_REF_CHECKSUM
+MIX-0324,mixed,none,Pass,
+MIX-0325,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0326,mixed,none,Pass,
+MIX-0327,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0328,mixed,reference_digit+vat_rate,Human review,R_REF_CHECKSUM|R_VAT_RATE
+MIX-0329,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0330,mixed,none,Pass,
+MIX-0331,mixed,none,Pass,
+MIX-0332,mixed,none,Pass,
+MIX-0333,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0334,mixed,business_id+total+vat_rate,Invalid,R_BID_CHECKSUM|R_TOTAL|R_VAT_RATE
+MIX-0335,mixed,payment_terms+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0336,mixed,none,Pass,
+MIX-0337,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0338,mixed,none,Pass,
+MIX-0339,mixed,line_net+payment_terms+subtotal+vat_rate,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0340,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0341,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0342,mixed,none,Pass,
+MIX-0343,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0344,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0345,mixed,iban_other_supplier+subtotal,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0346,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0347,mixed,total+vat_rate,Invalid,R_TOTAL|R_VAT_RATE
+MIX-0348,mixed,none,Pass,
+MIX-0349,mixed,business_id+reference_digit+vat_rate,Human review,R_BID_CHECKSUM|R_REF_CHECKSUM|R_VAT_RATE
+MIX-0350,mixed,iban_other_supplier+payment_terms+quantity+total,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0351,mixed,none,Pass,
+MIX-0352,mixed,iban_digit+line_net+vat_total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0353,mixed,business_id+currency_missing+iban_other_supplier,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0354,mixed,business_id+quantity,Invalid,R_BID_CHECKSUM|R_LINE_ARITH
+MIX-0355,mixed,none,Pass,
+MIX-0356,mixed,total,Invalid,R_TOTAL
+MIX-0357,mixed,payment_terms+quantity,Invalid,R_DUE_DATE|R_LINE_ARITH
+MIX-0358,mixed,subtotal+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0359,mixed,iban_other_supplier+total+vat_total,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0360,mixed,none,Pass,
+MIX-0361,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0362,mixed,iban_digit+payment_terms+vat_rate,Human review,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0363,mixed,none,Pass,
+MIX-0364,mixed,quantity+total,Invalid,R_LINE_ARITH|R_TOTAL
+MIX-0365,mixed,currency_missing+iban_other_supplier,Invalid,R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0366,mixed,iban_digit+vat_rate,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0367,mixed,none,Pass,
+MIX-0368,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0369,mixed,total,Invalid,R_TOTAL
+MIX-0370,mixed,none,Pass,
+MIX-0371,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0372,mixed,business_id+payment_terms,Human review,R_BID_CHECKSUM|R_DUE_DATE
+MIX-0373,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0374,mixed,business_id+total+vat_rate,Invalid,R_BID_CHECKSUM|R_TOTAL|R_VAT_RATE
+MIX-0375,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0376,mixed,line_net+vat_rate,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_VAT_RATE
+MIX-0377,mixed,none,Pass,
+MIX-0378,mixed,same_number,Human review,R_DUPLICATE
+MIX-0379,mixed,business_id+vat_rate,Human review,R_BID_CHECKSUM|R_VAT_RATE
+MIX-0380,mixed,currency_missing+line_net,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL
+MIX-0381,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0382,mixed,iban_other_supplier+payment_terms+quantity,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0383,mixed,same_number,Human review,R_DUPLICATE
+MIX-0384,mixed,none,Pass,
+MIX-0385,mixed,iban_digit+quantity+subtotal+total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0386,mixed,none,Pass,
+MIX-0387,mixed,iban_other_supplier+vat_rate,Human review,R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0388,mixed,payment_terms+reference_digit,Human review,R_DUE_DATE|R_REF_CHECKSUM
+MIX-0389,mixed,none,Pass,
+MIX-0390,mixed,business_id+currency_missing+vat_rate,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_VAT_RATE
+MIX-0391,mixed,business_id+currency_missing+iban_other_supplier+total,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0392,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0393,mixed,none,Pass,
+MIX-0394,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0395,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0396,mixed,none,Pass,
+MIX-0397,mixed,none,Pass,
+MIX-0398,mixed,none,Pass,
+MIX-0399,mixed,business_id+currency_missing+iban_digit,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0400,mixed,line_net+subtotal,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0401,mixed,none,Pass,
+MIX-0402,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0403,mixed,none,Pass,
+MIX-0404,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0405,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0406,mixed,payment_terms+total+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0407,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0408,mixed,none,Pass,
+MIX-0409,mixed,none,Pass,
+MIX-0410,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0411,mixed,business_id+same_number,Human review,R_BID_CHECKSUM|R_DUPLICATE
+MIX-0412,mixed,iban_other_supplier+reference_digit,Human review,R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0413,mixed,none,Pass,
+MIX-0414,mixed,none,Pass,
+MIX-0415,mixed,currency_missing+payment_terms+vat_rate,Invalid,R_DUE_DATE|R_SCHEMA|R_VAT_RATE
+MIX-0416,mixed,none,Pass,
+MIX-0417,mixed,currency_missing+iban_other_supplier+payment_terms+total,Invalid,R_DUE_DATE|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0418,mixed,same_number,Human review,R_DUPLICATE
+MIX-0419,mixed,iban_digit+line_net+payment_terms+vat_total,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0420,mixed,total,Invalid,R_TOTAL
+MIX-0421,mixed,none,Pass,
+MIX-0422,mixed,subtotal+vat_rate,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0423,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0424,mixed,none,Pass,
+MIX-0425,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0426,mixed,none,Pass,
+MIX-0427,mixed,none,Pass,
+MIX-0428,mixed,iban_digit+subtotal+vat_total,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0429,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0430,mixed,business_id+payment_terms+total,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_TOTAL
+MIX-0431,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0432,mixed,none,Pass,
+MIX-0433,mixed,business_id+subtotal+vat_rate,Invalid,R_BID_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0434,mixed,iban_digit+payment_terms+vat_rate,Human review,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0435,mixed,iban_digit+subtotal+vat_rate+vat_total,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0436,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0437,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0438,mixed,currency_missing+line_net+subtotal+vat_total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0439,mixed,currency_missing+iban_other_supplier+quantity,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0440,mixed,quantity+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM
+MIX-0441,mixed,payment_terms+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0442,mixed,none,Pass,
+MIX-0443,mixed,iban_digit+line_net,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0444,mixed,business_id+currency_missing+iban_other_supplier+reference_digit,Invalid,R_BID_CHECKSUM|R_REF_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0445,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0446,mixed,none,Pass,
+MIX-0447,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0448,mixed,none,Pass,
+MIX-0449,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0450,mixed,total,Invalid,R_TOTAL
+MIX-0451,mixed,none,Pass,
+MIX-0452,mixed,none,Pass,
+MIX-0453,mixed,iban_digit+payment_terms+reference_digit,Human review,R_DUE_DATE|R_IBAN_CHECKSUM|R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0454,mixed,business_id+iban_digit+line_net,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0455,mixed,quantity+vat_total,Invalid,R_LINE_ARITH|R_TOTAL|R_VAT_CALC
+MIX-0456,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0457,mixed,iban_digit+total,Invalid,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0458,mixed,none,Pass,
+MIX-0459,mixed,line_net+subtotal+total+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0460,mixed,none,Pass,
+MIX-0461,mixed,none,Pass,
+MIX-0462,mixed,payment_terms+total,Invalid,R_DUE_DATE|R_TOTAL
+MIX-0463,mixed,same_number,Human review,R_DUPLICATE
+MIX-0464,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0465,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0466,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0467,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0468,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0469,mixed,none,Pass,
+MIX-0470,mixed,line_net+total+vat_rate,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0471,mixed,none,Pass,
+MIX-0472,mixed,none,Pass,
+MIX-0473,mixed,same_number,Human review,R_DUPLICATE
+MIX-0474,mixed,iban_other_supplier+quantity+total,Invalid,R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0475,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0476,mixed,iban_digit+same_number,Human review,R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0477,mixed,same_number,Human review,R_DUPLICATE
+MIX-0478,mixed,none,Pass,
+MIX-0479,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0480,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0481,mixed,none,Pass,
+MIX-0482,mixed,vat_rate+vat_total,Invalid,R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0483,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0484,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0485,mixed,none,Pass,
+MIX-0486,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0487,mixed,iban_other_supplier+same_number,Human review,R_DUPLICATE|R_SUPPLIER_IBAN
+MIX-0488,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0489,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0490,mixed,line_net+reference_digit+subtotal+vat_total,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0491,mixed,currency_missing+payment_terms,Invalid,R_DUE_DATE|R_SCHEMA
+MIX-0492,mixed,currency_missing+iban_other_supplier+vat_rate,Invalid,R_SCHEMA|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0493,mixed,none,Pass,
+MIX-0494,mixed,currency_missing+iban_digit+total,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0495,mixed,none,Pass,
+MIX-0496,mixed,none,Pass,
+MIX-0497,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0498,mixed,line_net+reference_digit+total+vat_total,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0499,mixed,business_id+currency_missing+reference_digit+vat_rate,Invalid,R_BID_CHECKSUM|R_REF_CHECKSUM|R_SCHEMA|R_VAT_RATE
+MIX-0500,mixed,none,Pass,
+MIX-0501,mixed,none,Pass,
+MIX-0502,mixed,none,Pass,
+MIX-0503,mixed,none,Pass,
+MIX-0504,mixed,none,Pass,
+MIX-0505,mixed,currency_missing+iban_other_supplier+line_net+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0506,mixed,currency_missing+iban_digit+quantity+vat_rate,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SCHEMA|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0507,mixed,total,Invalid,R_TOTAL
+MIX-0508,mixed,total,Invalid,R_TOTAL
+MIX-0509,mixed,line_net+subtotal+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0510,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0511,mixed,iban_other_supplier+reference_digit,Human review,R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0512,mixed,same_number,Human review,R_DUPLICATE
+MIX-0513,mixed,currency_missing+line_net+subtotal,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0514,mixed,business_id+subtotal+same_number,Invalid,R_BID_CHECKSUM|R_DUPLICATE|R_SUBTOTAL|R_TOTAL
+MIX-0515,mixed,iban_digit+vat_rate,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0516,mixed,none,Pass,
+MIX-0517,mixed,currency_missing+line_net+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0518,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0519,mixed,none,Pass,
+MIX-0520,mixed,none,Pass,
+MIX-0521,mixed,none,Pass,
+MIX-0522,mixed,same_number,Human review,R_DUPLICATE
+MIX-0523,mixed,currency_missing+reference_digit+same_number,Invalid,R_DUPLICATE|R_REF_CHECKSUM|R_SCHEMA
+MIX-0524,mixed,none,Pass,
+MIX-0525,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0526,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0527,mixed,currency_missing+quantity+vat_total,Invalid,R_LINE_ARITH|R_SCHEMA|R_TOTAL|R_VAT_CALC
+MIX-0528,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0529,mixed,iban_digit+total+same_number,Invalid,R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0530,mixed,none,Pass,
+MIX-0531,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0532,mixed,iban_digit+vat_rate+same_number,Human review,R_DUPLICATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0533,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0534,mixed,none,Pass,
+MIX-0535,mixed,reference_digit+total+same_number,Invalid,R_DUPLICATE|R_REF_CHECKSUM|R_TOTAL
+MIX-0536,mixed,none,Pass,
+MIX-0537,mixed,business_id+currency_missing,Invalid,R_BID_CHECKSUM|R_SCHEMA
+MIX-0538,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0539,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0540,mixed,business_id+vat_rate,Human review,R_BID_CHECKSUM|R_VAT_RATE
+MIX-0541,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0542,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0543,mixed,none,Pass,
+MIX-0544,mixed,none,Pass,
+MIX-0545,mixed,total+vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0546,mixed,same_number,Human review,R_DUPLICATE
+MIX-0547,mixed,none,Pass,
+MIX-0548,mixed,none,Pass,
+MIX-0549,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0550,mixed,none,Pass,
+MIX-0551,mixed,total,Invalid,R_TOTAL
+MIX-0552,mixed,none,Pass,
+MIX-0553,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0554,mixed,currency_missing+payment_terms+quantity+same_number,Invalid,R_DUE_DATE|R_DUPLICATE|R_LINE_ARITH|R_SCHEMA
+MIX-0555,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0556,mixed,none,Pass,
+MIX-0557,mixed,line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0558,mixed,none,Pass,
+MIX-0559,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0560,mixed,same_number,Human review,R_DUPLICATE
+MIX-0561,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0562,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0563,mixed,same_number,Human review,R_DUPLICATE
+MIX-0564,mixed,iban_other_supplier+subtotal,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0565,mixed,none,Pass,
+MIX-0566,mixed,none,Pass,
+MIX-0567,mixed,none,Pass,
+MIX-0568,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0569,mixed,currency_missing+quantity+subtotal,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0570,mixed,payment_terms+total,Invalid,R_DUE_DATE|R_TOTAL
+MIX-0571,mixed,business_id+iban_digit+total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0572,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0573,mixed,none,Pass,
+MIX-0574,mixed,none,Pass,
+MIX-0575,mixed,iban_digit+vat_rate,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0576,mixed,none,Pass,
+MIX-0577,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0578,mixed,currency_missing+iban_digit+subtotal+vat_total,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0579,mixed,none,Pass,
+MIX-0580,mixed,none,Pass,
+MIX-0581,mixed,business_id+currency_missing,Invalid,R_BID_CHECKSUM|R_SCHEMA
+MIX-0582,mixed,total,Invalid,R_TOTAL
+MIX-0583,mixed,none,Pass,
+MIX-0584,mixed,iban_other_supplier+payment_terms+subtotal,Invalid,R_DUE_DATE|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0585,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0586,mixed,iban_digit+payment_terms+total,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0587,mixed,none,Pass,
+MIX-0588,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0589,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0590,mixed,payment_terms+total,Invalid,R_DUE_DATE|R_TOTAL
+MIX-0591,mixed,same_number,Human review,R_DUPLICATE
+MIX-0592,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0593,mixed,iban_other_supplier+line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0594,mixed,subtotal+vat_rate,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0595,mixed,iban_other_supplier+subtotal+total+vat_rate,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0596,mixed,none,Pass,
+MIX-0597,mixed,line_net+subtotal,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0598,mixed,currency_missing+iban_other_supplier+line_net,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0599,mixed,reference_digit+subtotal,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0600,mixed,none,Pass,
+MIX-0601,mixed,total,Invalid,R_TOTAL
+MIX-0602,mixed,iban_other_supplier+vat_total,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0603,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0604,mixed,none,Pass,
+MIX-0605,mixed,currency_missing+subtotal,Invalid,R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0606,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0607,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0608,mixed,currency_missing+iban_other_supplier+subtotal,Invalid,R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0609,mixed,currency_missing+iban_digit+quantity+subtotal,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0610,mixed,subtotal+total,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0611,mixed,business_id+iban_digit+vat_total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0612,mixed,currency_missing+line_net,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL
+MIX-0613,mixed,none,Pass,
+MIX-0614,mixed,quantity+reference_digit+subtotal,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0615,mixed,business_id+currency_missing,Invalid,R_BID_CHECKSUM|R_SCHEMA
+MIX-0616,mixed,none,Pass,
+MIX-0617,mixed,subtotal+vat_rate,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0618,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0619,mixed,business_id+same_number,Human review,R_BID_CHECKSUM|R_DUPLICATE
+MIX-0620,mixed,none,Pass,
+MIX-0621,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0622,mixed,none,Pass,
+MIX-0623,mixed,none,Pass,
+MIX-0624,mixed,iban_other_supplier+line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0625,mixed,iban_other_supplier+same_number,Human review,R_DUPLICATE|R_SUPPLIER_IBAN
+MIX-0626,mixed,none,Pass,
+MIX-0627,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0628,mixed,same_number,Human review,R_DUPLICATE
+MIX-0629,mixed,none,Pass,
+MIX-0630,mixed,iban_digit+quantity+subtotal+total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0631,mixed,payment_terms+vat_rate,Human review,R_DUE_DATE|R_VAT_RATE
+MIX-0632,mixed,line_net+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0633,mixed,none,Pass,
+MIX-0634,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0635,mixed,business_id+quantity,Invalid,R_BID_CHECKSUM|R_LINE_ARITH
+MIX-0636,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0637,mixed,subtotal+total+vat_rate,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0638,mixed,business_id+iban_digit+payment_terms+vat_rate,Human review,R_BID_CHECKSUM|R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0639,mixed,line_net+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0640,mixed,currency_missing+iban_other_supplier+reference_digit+vat_rate,Invalid,R_REF_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0641,mixed,none,Pass,
+MIX-0642,mixed,line_net+vat_rate,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_VAT_RATE
+MIX-0643,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0644,mixed,none,Pass,
+MIX-0645,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0646,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0647,mixed,none,Pass,
+MIX-0648,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0649,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0650,mixed,business_id+payment_terms,Human review,R_BID_CHECKSUM|R_DUE_DATE
+MIX-0651,mixed,line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0652,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0653,mixed,none,Pass,
+MIX-0654,mixed,none,Pass,
+MIX-0655,mixed,business_id+iban_other_supplier,Human review,R_BID_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0656,mixed,payment_terms+subtotal+vat_rate,Invalid,R_DUE_DATE|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0657,mixed,none,Pass,
+MIX-0658,mixed,none,Pass,
+MIX-0659,mixed,none,Pass,
+MIX-0660,mixed,none,Pass,
+MIX-0661,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0662,mixed,none,Pass,
+MIX-0663,mixed,none,Pass,
+MIX-0664,mixed,subtotal+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0665,mixed,quantity+reference_digit+subtotal,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0666,mixed,business_id+payment_terms,Human review,R_BID_CHECKSUM|R_DUE_DATE
+MIX-0667,mixed,line_net+total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0668,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0669,mixed,iban_other_supplier+vat_rate,Human review,R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0670,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0671,mixed,reference_digit+total,Invalid,R_REF_CHECKSUM|R_TOTAL
+MIX-0672,mixed,payment_terms+quantity,Invalid,R_DUE_DATE|R_LINE_ARITH
+MIX-0673,mixed,none,Pass,
+MIX-0674,mixed,business_id+same_number,Human review,R_BID_CHECKSUM|R_DUPLICATE
+MIX-0675,mixed,none,Pass,
+MIX-0676,mixed,line_net+subtotal+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0677,mixed,none,Pass,
+MIX-0678,mixed,same_number,Human review,R_DUPLICATE
+MIX-0679,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0680,mixed,business_id+iban_other_supplier+payment_terms,Human review,R_BID_CHECKSUM|R_DUE_DATE|R_SUPPLIER_IBAN
+MIX-0681,mixed,none,Pass,
+MIX-0682,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0683,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0684,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0685,mixed,iban_other_supplier+total+vat_rate,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0686,mixed,iban_other_supplier+subtotal+vat_total,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0687,mixed,none,Pass,
+MIX-0688,mixed,same_number,Human review,R_DUPLICATE
+MIX-0689,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0690,mixed,business_id+iban_digit+quantity+subtotal,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0691,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0692,mixed,payment_terms+same_number,Human review,R_DUE_DATE|R_DUPLICATE
+MIX-0693,mixed,none,Pass,
+MIX-0694,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0695,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0696,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0697,mixed,line_net+payment_terms,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0698,mixed,reference_digit+vat_total,Invalid,R_REF_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0699,mixed,reference_digit+subtotal,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0700,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0701,mixed,none,Pass,
+MIX-0702,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0703,mixed,currency_missing+reference_digit+total,Invalid,R_REF_CHECKSUM|R_SCHEMA|R_TOTAL
+MIX-0704,mixed,same_number,Human review,R_DUPLICATE
+MIX-0705,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0706,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0707,mixed,none,Pass,
+MIX-0708,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0709,mixed,currency_missing+iban_other_supplier+line_net+total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0710,mixed,none,Pass,
+MIX-0711,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0712,mixed,business_id+quantity,Invalid,R_BID_CHECKSUM|R_LINE_ARITH
+MIX-0713,mixed,none,Pass,
+MIX-0714,mixed,none,Pass,
+MIX-0715,mixed,none,Pass,
+MIX-0716,mixed,payment_terms+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0717,mixed,none,Pass,
+MIX-0718,mixed,iban_digit+quantity+total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0719,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0720,mixed,line_net+payment_terms+reference_digit,Invalid,R_DUE_DATE|R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL
+MIX-0721,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0722,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0723,mixed,none,Pass,
+MIX-0724,mixed,quantity+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM
+MIX-0725,mixed,none,Pass,
+MIX-0726,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0727,mixed,total+vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0728,mixed,none,Pass,
+MIX-0729,mixed,none,Pass,
+MIX-0730,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0731,mixed,business_id+total,Invalid,R_BID_CHECKSUM|R_TOTAL
+MIX-0732,mixed,none,Pass,
+MIX-0733,mixed,iban_digit+line_net,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0734,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0735,mixed,line_net+vat_rate,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_VAT_RATE
+MIX-0736,mixed,currency_missing+subtotal+vat_total,Invalid,R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0737,mixed,business_id+iban_other_supplier+vat_total,Invalid,R_BID_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0738,mixed,none,Pass,
+MIX-0739,mixed,iban_other_supplier+reference_digit+vat_total,Invalid,R_REF_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0740,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0741,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0742,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0743,mixed,iban_other_supplier+line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0744,mixed,iban_other_supplier+line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0745,mixed,iban_other_supplier+payment_terms,Human review,R_DUE_DATE|R_SUPPLIER_IBAN
+MIX-0746,mixed,payment_terms+vat_rate+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0747,mixed,none,Pass,
+MIX-0748,mixed,currency_missing+quantity+vat_rate,Invalid,R_LINE_ARITH|R_SCHEMA|R_VAT_RATE
+MIX-0749,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0750,mixed,business_id+iban_other_supplier+line_net+vat_total,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0751,mixed,subtotal+total+vat_rate+same_number,Invalid,R_DUPLICATE|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0752,mixed,reference_digit+vat_rate,Human review,R_REF_CHECKSUM|R_VAT_RATE
+MIX-0753,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0754,mixed,same_number,Human review,R_DUPLICATE
+MIX-0755,mixed,line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0756,mixed,none,Pass,
+MIX-0757,mixed,iban_other_supplier+same_number,Human review,R_DUPLICATE|R_SUPPLIER_IBAN
+MIX-0758,mixed,none,Pass,
+MIX-0759,mixed,iban_other_supplier+payment_terms+reference_digit,Human review,R_DUE_DATE|R_REF_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0760,mixed,none,Pass,
+MIX-0761,mixed,iban_other_supplier+total,Invalid,R_SUPPLIER_IBAN|R_TOTAL
+MIX-0762,mixed,business_id+payment_terms+reference_digit,Human review,R_BID_CHECKSUM|R_DUE_DATE|R_REF_CHECKSUM
+MIX-0763,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0764,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0765,mixed,none,Pass,
+MIX-0766,mixed,reference_digit+subtotal+total,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0767,mixed,same_number,Human review,R_DUPLICATE
+MIX-0768,mixed,none,Pass,
+MIX-0769,mixed,none,Pass,
+MIX-0770,mixed,vat_rate+same_number,Human review,R_DUPLICATE|R_VAT_RATE
+MIX-0771,mixed,none,Pass,
+MIX-0772,mixed,same_number,Human review,R_DUPLICATE
+MIX-0773,mixed,payment_terms+reference_digit+same_number,Human review,R_DUE_DATE|R_DUPLICATE|R_REF_CHECKSUM
+MIX-0774,mixed,same_number,Human review,R_DUPLICATE
+MIX-0775,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0776,mixed,iban_digit+quantity+same_number,Invalid,R_DUPLICATE|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0777,mixed,payment_terms+quantity+reference_digit+vat_total,Invalid,R_DUE_DATE|R_LINE_ARITH|R_REF_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0778,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0779,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0780,mixed,none,Pass,
+MIX-0781,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0782,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0783,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0784,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0785,mixed,payment_terms+reference_digit,Human review,R_DUE_DATE|R_REF_CHECKSUM
+MIX-0786,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0787,mixed,currency_missing+payment_terms,Invalid,R_DUE_DATE|R_SCHEMA
+MIX-0788,mixed,reference_digit+vat_total,Invalid,R_REF_CHECKSUM|R_TOTAL|R_VAT_CALC
+MIX-0789,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0790,mixed,none,Pass,
+MIX-0791,mixed,none,Pass,
+MIX-0792,mixed,none,Pass,
+MIX-0793,mixed,currency_missing+line_net+vat_total+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0794,mixed,vat_rate+same_number,Human review,R_DUPLICATE|R_VAT_RATE
+MIX-0795,mixed,currency_missing+subtotal+same_number,Invalid,R_DUPLICATE|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0796,mixed,iban_digit+reference_digit+total,Invalid,R_IBAN_CHECKSUM|R_REF_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0797,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0798,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0799,mixed,none,Pass,
+MIX-0800,mixed,line_net+reference_digit+subtotal,Invalid,R_LINE_ARITH|R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0801,mixed,total,Invalid,R_TOTAL
+MIX-0802,mixed,payment_terms+vat_rate,Human review,R_DUE_DATE|R_VAT_RATE
+MIX-0803,mixed,currency_missing+vat_rate,Invalid,R_SCHEMA|R_VAT_RATE
+MIX-0804,mixed,none,Pass,
+MIX-0805,mixed,none,Pass,
+MIX-0806,mixed,none,Pass,
+MIX-0807,mixed,iban_other_supplier+line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN
+MIX-0808,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0809,mixed,none,Pass,
+MIX-0810,mixed,none,Pass,
+MIX-0811,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0812,mixed,iban_digit+subtotal,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0813,mixed,currency_missing+line_net+total+vat_total,Invalid,R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0814,mixed,none,Pass,
+MIX-0815,mixed,business_id+iban_other_supplier,Human review,R_BID_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0816,mixed,total,Invalid,R_TOTAL
+MIX-0817,mixed,payment_terms+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0818,mixed,total,Invalid,R_TOTAL
+MIX-0819,mixed,iban_digit+payment_terms,Human review,R_DUE_DATE|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0820,mixed,total,Invalid,R_TOTAL
+MIX-0821,mixed,none,Pass,
+MIX-0822,mixed,business_id+vat_rate,Human review,R_BID_CHECKSUM|R_VAT_RATE
+MIX-0823,mixed,subtotal+vat_rate+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0824,mixed,none,Pass,
+MIX-0825,mixed,same_number,Human review,R_DUPLICATE
+MIX-0826,mixed,none,Pass,
+MIX-0827,mixed,business_id+reference_digit+total,Invalid,R_BID_CHECKSUM|R_REF_CHECKSUM|R_TOTAL
+MIX-0828,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0829,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0830,mixed,line_net+payment_terms+total+same_number,Invalid,R_DUE_DATE|R_DUPLICATE|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL
+MIX-0831,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0832,mixed,none,Pass,
+MIX-0833,mixed,currency_missing+iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0834,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0835,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0836,mixed,none,Pass,
+MIX-0837,mixed,business_id+iban_digit+vat_total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0838,mixed,currency_missing+iban_digit+subtotal,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0839,mixed,none,Pass,
+MIX-0840,mixed,iban_digit+line_net+vat_total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0841,mixed,none,Pass,
+MIX-0842,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0843,mixed,none,Pass,
+MIX-0844,mixed,none,Pass,
+MIX-0845,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0846,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0847,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0848,mixed,business_id+iban_digit+subtotal,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0849,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0850,mixed,none,Pass,
+MIX-0851,mixed,iban_other_supplier+vat_rate,Human review,R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0852,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0853,mixed,business_id+quantity,Invalid,R_BID_CHECKSUM|R_LINE_ARITH
+MIX-0854,mixed,currency_missing+iban_digit+payment_terms+total,Invalid,R_DUE_DATE|R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0855,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0856,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0857,mixed,none,Pass,
+MIX-0858,mixed,iban_digit+line_net+vat_total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0859,mixed,iban_digit+quantity+total+vat_total,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0860,mixed,none,Pass,
+MIX-0861,mixed,total+vat_rate,Invalid,R_TOTAL|R_VAT_RATE
+MIX-0862,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0863,mixed,currency_missing+quantity,Invalid,R_LINE_ARITH|R_SCHEMA
+MIX-0864,mixed,none,Pass,
+MIX-0865,mixed,none,Pass,
+MIX-0866,mixed,none,Pass,
+MIX-0867,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0868,mixed,none,Pass,
+MIX-0869,mixed,none,Pass,
+MIX-0870,mixed,none,Pass,
+MIX-0871,mixed,iban_other_supplier+payment_terms+quantity+vat_total,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0872,mixed,none,Pass,
+MIX-0873,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0874,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0875,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0876,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0877,mixed,vat_rate+vat_total,Invalid,R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0878,mixed,line_net+vat_total+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0879,mixed,payment_terms+reference_digit+vat_rate+same_number,Human review,R_DUE_DATE|R_DUPLICATE|R_REF_CHECKSUM|R_VAT_RATE
+MIX-0880,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0881,mixed,business_id+currency_missing+iban_digit+vat_total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0882,mixed,same_number,Human review,R_DUPLICATE
+MIX-0883,mixed,none,Pass,
+MIX-0884,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0885,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0886,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0887,mixed,business_id+currency_missing+subtotal+vat_rate,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_RATE
+MIX-0888,mixed,business_id+currency_missing,Invalid,R_BID_CHECKSUM|R_SCHEMA
+MIX-0889,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0890,mixed,subtotal+same_number,Invalid,R_DUPLICATE|R_SUBTOTAL|R_TOTAL
+MIX-0891,mixed,currency_missing+total+vat_total,Invalid,R_SCHEMA|R_TOTAL|R_VAT_CALC
+MIX-0892,mixed,iban_digit+vat_total,Invalid,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0893,mixed,total,Invalid,R_TOTAL
+MIX-0894,mixed,iban_other_supplier+payment_terms+total,Invalid,R_DUE_DATE|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0895,mixed,none,Pass,
+MIX-0896,mixed,none,Pass,
+MIX-0897,mixed,none,Pass,
+MIX-0898,mixed,business_id+currency_missing+vat_rate,Invalid,R_BID_CHECKSUM|R_SCHEMA|R_VAT_RATE
+MIX-0899,mixed,currency_missing+line_net+total+same_number,Invalid,R_DUPLICATE|R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL
+MIX-0900,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0901,mixed,currency_missing+iban_digit+total+same_number,Invalid,R_DUPLICATE|R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0902,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0903,mixed,none,Pass,
+MIX-0904,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0905,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0906,mixed,none,Pass,
+MIX-0907,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0908,mixed,business_id+iban_digit+payment_terms+quantity,Invalid,R_BID_CHECKSUM|R_DUE_DATE|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0909,mixed,currency_missing+reference_digit,Invalid,R_REF_CHECKSUM|R_SCHEMA
+MIX-0910,mixed,total+vat_rate,Invalid,R_TOTAL|R_VAT_RATE
+MIX-0911,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0912,mixed,vat_rate,Human review,R_VAT_RATE
+MIX-0913,mixed,reference_digit+subtotal,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0914,mixed,quantity+subtotal+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0915,mixed,iban_other_supplier+total+vat_rate,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0916,mixed,none,Pass,
+MIX-0917,mixed,none,Pass,
+MIX-0918,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0919,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0920,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0921,mixed,none,Pass,
+MIX-0922,mixed,none,Pass,
+MIX-0923,mixed,vat_rate+vat_total,Invalid,R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0924,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0925,mixed,iban_other_supplier+payment_terms,Human review,R_DUE_DATE|R_SUPPLIER_IBAN
+MIX-0926,mixed,business_id+iban_other_supplier,Human review,R_BID_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0927,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0928,mixed,payment_terms+total+vat_total,Invalid,R_DUE_DATE|R_TOTAL|R_VAT_CALC
+MIX-0929,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0930,mixed,currency_missing+iban_other_supplier,Invalid,R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0931,mixed,currency_missing+total,Invalid,R_SCHEMA|R_TOTAL
+MIX-0932,mixed,iban_other_supplier,Human review,R_SUPPLIER_IBAN
+MIX-0933,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0934,mixed,none,Pass,
+MIX-0935,mixed,iban_digit,Human review,R_IBAN_CHECKSUM|R_SUPPLIER_IBAN
+MIX-0936,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0937,mixed,total,Invalid,R_TOTAL
+MIX-0938,mixed,vat_total,Invalid,R_TOTAL|R_VAT_CALC
+MIX-0939,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0940,mixed,none,Pass,
+MIX-0941,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0942,mixed,none,Pass,
+MIX-0943,mixed,none,Pass,
+MIX-0944,mixed,line_net+payment_terms,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUBTOTAL
+MIX-0945,mixed,none,Pass,
+MIX-0946,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0947,mixed,none,Pass,
+MIX-0948,mixed,reference_digit+subtotal+vat_rate+vat_total,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0949,mixed,iban_other_supplier+payment_terms+quantity+vat_rate,Invalid,R_DUE_DATE|R_LINE_ARITH|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0950,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0951,mixed,subtotal,Invalid,R_SUBTOTAL|R_TOTAL
+MIX-0952,mixed,line_net+vat_rate,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_VAT_RATE
+MIX-0953,mixed,iban_other_supplier+total+vat_rate,Invalid,R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0954,mixed,business_id,Human review,R_BID_CHECKSUM
+MIX-0955,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0956,mixed,iban_other_supplier+subtotal+total+vat_rate,Invalid,R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_RATE
+MIX-0957,mixed,business_id+iban_digit+quantity+vat_total,Invalid,R_BID_CHECKSUM|R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN|R_TOTAL|R_VAT_CALC
+MIX-0958,mixed,none,Pass,
+MIX-0959,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0960,mixed,currency_missing+iban_digit,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN
+MIX-0961,mixed,payment_terms,Human review,R_DUE_DATE
+MIX-0962,mixed,iban_digit+quantity,Invalid,R_IBAN_CHECKSUM|R_LINE_ARITH|R_SUPPLIER_IBAN
+MIX-0963,mixed,reference_digit+subtotal,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0964,mixed,none,Pass,
+MIX-0965,mixed,none,Pass,
+MIX-0966,mixed,iban_other_supplier+quantity+vat_rate,Invalid,R_LINE_ARITH|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0967,mixed,none,Pass,
+MIX-0968,mixed,business_id+currency_missing,Invalid,R_BID_CHECKSUM|R_SCHEMA
+MIX-0969,mixed,currency_missing+total,Invalid,R_SCHEMA|R_TOTAL
+MIX-0970,mixed,same_number,Human review,R_DUPLICATE
+MIX-0971,mixed,quantity,Invalid,R_LINE_ARITH
+MIX-0972,mixed,same_number,Human review,R_DUPLICATE
+MIX-0973,mixed,line_net+vat_total,Invalid,R_LINE_ARITH|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0974,mixed,none,Pass,
+MIX-0975,mixed,none,Pass,
+MIX-0976,mixed,reference_digit,Human review,R_REF_CHECKSUM
+MIX-0977,mixed,iban_other_supplier+vat_rate,Human review,R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0978,mixed,none,Pass,
+MIX-0979,mixed,line_net,Invalid,R_LINE_ARITH|R_SUBTOTAL
+MIX-0980,mixed,reference_digit+subtotal,Invalid,R_REF_CHECKSUM|R_SUBTOTAL|R_TOTAL
+MIX-0981,mixed,iban_other_supplier+total,Invalid,R_SUPPLIER_IBAN|R_TOTAL
+MIX-0982,mixed,currency_missing,Invalid,R_SCHEMA
+MIX-0983,mixed,subtotal+vat_rate+vat_total,Invalid,R_SUBTOTAL|R_TOTAL|R_VAT_CALC|R_VAT_RATE
+MIX-0984,mixed,iban_digit+subtotal,Invalid,R_IBAN_CHECKSUM|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0985,mixed,none,Pass,
+MIX-0986,mixed,none,Pass,
+MIX-0987,mixed,business_id+line_net,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SUBTOTAL
+MIX-0988,mixed,quantity+reference_digit,Invalid,R_LINE_ARITH|R_REF_CHECKSUM
+MIX-0989,mixed,none,Pass,
+MIX-0990,mixed,none,Pass,
+MIX-0991,mixed,iban_other_supplier+payment_terms+subtotal,Invalid,R_DUE_DATE|R_SUBTOTAL|R_SUPPLIER_IBAN|R_TOTAL
+MIX-0992,mixed,none,Pass,
+MIX-0993,mixed,currency_missing+iban_digit+vat_rate,Invalid,R_IBAN_CHECKSUM|R_SCHEMA|R_SUPPLIER_IBAN|R_VAT_RATE
+MIX-0994,mixed,none,Pass,
+MIX-0995,mixed,none,Pass,
+MIX-0996,mixed,none,Pass,
+MIX-0997,mixed,none,Pass,
+MIX-0998,mixed,business_id+currency_missing+line_net+vat_total,Invalid,R_BID_CHECKSUM|R_LINE_ARITH|R_SCHEMA|R_SUBTOTAL|R_TOTAL|R_VAT_CALC
+MIX-0999,mixed,currency_missing+vat_rate,Invalid,R_SCHEMA|R_VAT_RATE
+MIX-1000,mixed,currency_missing+total,Invalid,R_SCHEMA|R_TOTAL

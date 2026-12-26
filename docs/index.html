@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visualization project at TU Wien. Watch 13 rules sort a pile of invoices, and see which rules find the same mistakes.">
+  <meta name="author" content="Muhammad Sajid Bashir">
+  <meta property="og:title" content="DocRuleMatrix: would you pay this invoice?">
+  <meta property="og:description" content="A visualization project at TU Wien. Watch 13 rules sort a pile of invoices, and see which rules find the same mistakes.">
+  <meta property="og:image" content="assets/screenshot.jpg">
+  <title>DocRuleMatrix: would you pay this invoice?</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="results.js" defer></script>
+  <script src="hero-viz.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" width="36" height="36" alt="">DocRuleMatrix</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="demo/index.html">Demo</a>
+        <a href="index.html#techniques">Techniques</a>
+        <a href="index.html#paper">Paper</a>
+        <a href="documentation.html">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="hero">
+      <div class="hero-text">
+        <h1>Would you pay this invoice?</h1>
+        <p>One number on it is wrong. It is easy to miss, and software that reads invoices makes mistakes like this too.</p>
+        <p>Small companies want to save time with AI, but they can't trust it blindly. DocRuleMatrix checks every invoice with 13 rules and draws what they find. <a href="documentation.html#case">Read the case study</a></p>
+        <div class="actions">
+          <button class="button is-plain" type="button" id="btn-solve" aria-controls="answer">Show me the mistake</button>
+          <a class="button" href="demo/index.html">Open the demo</a>
+        </div>
+        <p class="answer" id="answer" aria-live="polite"></p>
+      </div>
+      <figure class="paper">
+        <div class="paper-head">
+          <span><b>Example Business ABC</b><br>Example Street 12, Helsinki</span>
+          <span>INV000509<br>13 May 2025</span>
+        </div>
+        <table>
+          <tbody>
+            <tr><td>Posters</td><td>12 × 12.70</td><td>152.40</td></tr>
+            <tr><td>Business cards</td><td>11 × 19.01</td><td>209.11</td></tr>
+            <tr><td>Posters</td><td>6 × 14.13</td><td>84.78</td></tr>
+            <tr><td>Brochures</td><td>16 × 1.24</td><td>19.84</td></tr>
+            <tr><td>Brochures</td><td>24 × 2.28</td><td>54.72</td></tr>
+            <tr><td>Posters</td><td>5 × 13.89</td><td>69.45</td></tr>
+            <tr class="sum"><td>Subtotal</td><td></td><td>590.30</td></tr>
+            <tr><td>VAT 25.5 %</td><td></td><td><span class="vat">155.53<svg class="ring" viewBox="0 0 104 50" aria-hidden="true"><path d="M88 9C62-1 14 3 6 23c-7 20 38 26 66 21 27-5 33-24 12-34C71 4 50 4 38 8"/></svg></span></td></tr>
+            <tr class="total"><td>Total</td><td></td><td>€740.83</td></tr>
+          </tbody>
+        </table>
+        <span class="stamp" aria-hidden="true">INVALID</span>
+        <figcaption>The numbers come from test invoice DEV-003. The company is only an example.</figcaption>
+      </figure>
+    </section>
+
+    <div class="wrap streams">
+      <section class="stream is-first" id="flow">
+        <h2>The rules sort the pile</h2>
+        <p class="lead">Every invoice falls past the 13 rules. The first rule it breaks pulls it out of the stream. Red is invalid, yellow needs a person, and green passes.</p>
+        <figure class="graph">
+          <div class="graph-picture"><img id="graph" src="assets/technique-graph.png" data-src="assets/graph-flow.webp" width="1500" height="1126" alt="A stream of invoices runs down the left side. At each of the 13 rules, some branch off. A matrix in the middle shows which invoice fields each rule reads, and bars on the right show how often it fails."><b style="left:1%;top:0">A</b><b style="left:17%;top:9%">B</b><b style="left:77%;top:0">C</b></div>
+          <button class="replay" type="button" id="btn-replay" hidden>Play it again</button>
+        </figure>
+
+        <h3 id="techniques">Three techniques in one picture</h3>
+        <dl class="keys">
+          <div><dt><i>A</i> Flow diagram</dt><dd>Where do the invoices go? The width of the stream is the number of invoices.</dd></div>
+          <div><dt><i>B</i> Rule matrix</dt><dd>Which rule looks at what? Rules are rows, invoice fields are columns. Connected dots are rules that fail together.</dd></div>
+          <div><dt><i>C</i> Stacked bars</dt><dd>How often does a rule fail? Grey means it had nothing to check.</dd></div>
+        </dl>
+        <p>All three come from a paper called RuleMatrix, adapted to invoices. There is more in the demo: you can <strong>break an invoice</strong> and follow it, <strong>filter</strong> down to a single one, see <strong>pairs of rules</strong> that fail together, and try <strong>what happens without a rule</strong>. <a href="documentation.html#methods">All techniques explained</a></p>
+      </section>
+
+      <section class="stream is-second" id="rules">
+        <h2>Two of the rules never decide anything</h2>
+        <p class="lead">A mistyped IBAN fails its own check, but it also differs from the IBAN in the supplier list. One mistake, two rules. With the VAT it is the same. Try it:</p>
+        <div class="experiment">
+          <div class="switches" id="switches">
+            <fieldset><legend>Both read the IBAN</legend>
+              <button type="button" role="switch" aria-checked="true" data-rule="3">R3 Supplier list</button>
+              <button type="button" role="switch" aria-checked="true" data-rule="4">R4 IBAN check digits</button>
+            </fieldset>
+            <fieldset><legend>Both read the VAT</legend>
+              <button type="button" role="switch" aria-checked="true" data-rule="10">R10 VAT calculation</button>
+              <button type="button" role="switch" aria-checked="true" data-rule="11">R11 Total</button>
+            </fieldset>
+          </div>
+          <p class="readout" id="readout" aria-live="polite"></p>
+          <div class="route-bar" id="routes"><span class="is-invalid" data-route="Invalid"><b></b>Invalid</span><span class="is-review" data-route="Human review"><b></b>Human review</span><span class="is-pass" data-route="Pass"><b></b>Pass</span></div>
+        </div>
+        <p>I would still keep all 13. R4 and R10 don't change the result, but they tell you where to look.</p>
+      </section>
+
+      <section class="stream is-third" id="data">
+        <h2>None of these invoices are real</h2>
+        <p>Real invoices are private. The demo uses 2,050 synthetic invoices from made-up companies. Each mistake was put in on purpose. No AI software was run to read them; the data imitates what such software would return.</p>
+        <p>That is good for testing, because the right answer is always known. It also means the pairs above come from the way the mistakes were built in. With real invoices, other rules might overlap.</p>
+        <p>The demo has a second set with several random mistakes per invoice, and you can <a href="documentation.html#datasets">add your own invoices</a>.</p>
+        <p><a class="button" href="demo/index.html">Open the demo</a></p>
+      </section>
+    </div>
+
+    <section class="plain wrap">
+      <div class="columns">
+        <div id="paper">
+          <h2>The paper behind it</h2>
+          <p>The idea comes from RuleMatrix by Yao Ming, Huamin Qu and Enrico Bertini. They use a matrix of rules to explain what a trained model does. Here there is no model. The rules make the decision themselves, and the matrix shows how they do it.</p>
+          <p><a href="documentation.html#paper">What was kept, changed and left out</a></p>
+          <p class="credits">Y. Ming, H. Qu, and E. Bertini, "RuleMatrix: Visualizing and Understanding Classifiers with Rules," <em>IEEE TVCG</em>, vol. 25, no. 1, pp. 342–352, Jan. 2019. <a href="https://doi.org/10.1109/TVCG.2018.2864812">doi.org/10.1109/TVCG.2018.2864812</a></p>
+        </div>
+        <div class="credits" id="credits">
+          <h2>Tools</h2>
+          <p>The charts use <a href="https://d3js.org">D3</a>. The authors' <a href="https://github.com/rulematrix/rule-matrix-py">original code</a> (MIT) was a reference; none of it was copied.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Muhammad Sajid Bashir. Visualisierung (193.166), TU Wien, winter semester 2026.</p></div>
+  </footer>
+</body>
+</html>

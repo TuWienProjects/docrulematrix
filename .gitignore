@@ -1,28 +1,37 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-
-# Environments & Virtual Environments
-.env
-.venv
-env/
+.venv/
 venv/
-ENV/
+env/
+.env
+.env.*
 
-# IDE & Editor files
+# Editors and tools
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
 
-# Operating System files
+# Operating systems
 .DS_Store
 Thumbs.db
-ehthumbs.db
 [Dd]esktop.ini
 
-# Reference repositories (kept locally for reference)
-base-code/
-rule-matrix-py-modified/
+# Built by scripts/update_site.py, GitLab builds it again
+/public/
+
+# Reference code of the paper's authors, not part of this project
+/base-code/
+
+# Local notes: only the README belongs in the main folder
+/*.md
+!/README.md
+
+# Only these documents are part of the submission
+/documents/*
+!/documents/visvu-2026-groupOtherTopic02-Bashir-proposal.pdf
+!/documents/Proposal_Presentation_GroupOtherTopic02.pdf
+!/documents/WORKSHOP_TUTORIAL.md
+
+# Archives and logs
+*.zip
+*.log

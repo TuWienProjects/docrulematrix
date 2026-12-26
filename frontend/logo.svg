@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DocRuleMatrix">
+  <!-- Three streams of invoices. Each one bends off at a different rule, as in the graph. -->
+  <g fill="none" stroke-width="9">
+    <path stroke="#ff4136" d="M32.5 2v3q0 7.5 7.5 7.5H46"/>
+    <path stroke="#ffdc00" d="M21.5 2v13.5q0 12 12 12H46"/>
+    <path stroke="#2ad183" d="M10.5 2v24q0 16.5 16.5 16.5H46"/>
+  </g>
+</svg>

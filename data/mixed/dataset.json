@@ -1,0 +1,4 @@
+{
+  "name": "Mixed errors",
+  "description": "Generated invoices with zero to four random errors each. No PDFs and no labels."
+}

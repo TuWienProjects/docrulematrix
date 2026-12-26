@@ -3,172 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DocRuleMatrix: Visual Verification of AI-Extracted Invoice Data with Deterministic Rule Matrices. A human-in-the-loop visual validator adapting IEEE TVCG 2018 RuleMatrix for financial documents.">
-  <meta name="keywords" content="visualization, d3js, rule-matrix, invoice-validation, information-visualization, tu-wien, finnish-invoices, sankey, triage">
+  <meta name="description" content="Rule matrix, data flow and triage views for checking AI-extracted invoice data. Adapted from RuleMatrix (Ming, Qu and Bertini, 2019).">
   <meta name="author" content="Muhammad Sajid Bashir">
-  <meta property="og:title" content="DocRuleMatrix - Visual Verification of AI-Extracted Invoices">
-  <meta property="og:description" content="Interactive visual validator for enterprise financial document extraction combining Sankey data flow, multi-attribute rule matrix, and traffic-light triage.">
-  <meta property="og:image" content="docrulematrix-demo.gif">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DocRuleMatrix - Visual Verification of AI-Extracted Invoices">
-  <meta name="twitter:description" content="Deterministic, human-in-the-loop visual verification pipeline adapting IEEE TVCG 2018 RuleMatrix.">
-  <meta name="twitter:image" content="docrulematrix-demo.gif">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
-  <title>DocRuleMatrix - Visual Verification of AI-Extracted Invoices</title>
+  <title>DocRuleMatrix</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ======================================================================
-       HEADER AND CONTROL PANEL (View A)
-       ====================================================================== -->
   <header class="app-header">
     <div class="brand-section">
-      <h1>
-        DocRuleMatrix
-        <span class="badge-tuv">TU Wien 193.166</span>
-      </h1>
-      <p>Visual Verification of AI-Extracted Invoice Data with Deterministic Rule Matrices &bull; Muhammad Sajid Bashir</p>
+      <img src="logo.svg" width="42" height="42" alt="">
+      <h1>DocRuleMatrix</h1>
+      <p>by Muhammad Sajid Bashir</p>
     </div>
-
-    <!-- Executive KPI summary metrics -->
-    <div class="kpi-container">
-      <div class="kpi-card kpi-total">
-        <div class="kpi-value" id="kpi-total-val">-</div>
-        <div class="kpi-label">Total Invoices</div>
-      </div>
-      <div class="kpi-card kpi-pass">
-        <div class="kpi-value" id="kpi-pass-val" style="color: var(--color-pass);">-</div>
-        <div class="kpi-label">Pass (Green)</div>
-      </div>
-      <div class="kpi-card kpi-review">
-        <div class="kpi-value" id="kpi-review-val" style="color: #b45309;">-</div>
-        <div class="kpi-label">Review (Yellow)</div>
-      </div>
-      <div class="kpi-card kpi-invalid">
-        <div class="kpi-value" id="kpi-invalid-val" style="color: var(--color-invalid);">-</div>
-        <div class="kpi-label">Invalid (Red)</div>
-      </div>
-    </div>
-
-    <!-- Dataset Split Selector -->
-    <div class="split-selector">
-      <button class="split-btn active" data-split="all">All (2,050)</button>
-      <button class="split-btn" data-split="dev">Dev (100)</button>
-      <button class="split-btn" data-split="holdout">Holdout (50)</button>
-      <button class="split-btn" data-split="fixtures">Fixtures (1,900)</button>
+    <div class="header-tools">
+      <label class="dataset-field">Dataset <select id="select-dataset" class="filter-select"></select></label>
+      <button type="button" class="btn-plain" id="btn-settings" aria-expanded="false" aria-controls="settings">Filters and settings</button>
     </div>
   </header>
 
-  <!-- ======================================================================
-       MAIN CONTENT CONTAINER
-       ====================================================================== -->
+  <p class="load-error" id="load-error" role="alert" hidden></p>
   <main class="app-container">
 
-    <!-- VISUALIZATION PANEL (View B): 3 Linked Views -->
-    <section class="vis-panel">
-      <div class="vis-header">
-        <h2>
-          <span>Rule Matrix &amp; Data Flow Architecture</span>
-          <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">
-            (Adapted from IEEE TVCG 2018 "RuleMatrix", Ming et al.)
-          </span>
-        </h2>
-        
-        <!-- Legend -->
-        <div class="vis-legend">
-          <div class="legend-item">
-            <div class="legend-color color-stream"></div>
-            <span>Document Flow</span>
-          </div>
-          <div class="legend-item">
-            <div class="legend-color color-pass"></div>
-            <span>Pass (Clean)</span>
-          </div>
-          <div class="legend-item">
-            <div class="legend-color color-review"></div>
-            <span>Human Review</span>
-          </div>
-          <div class="legend-item">
-            <div class="legend-color color-invalid"></div>
-            <span>Invalid</span>
-          </div>
-        </div>
+    <!-- Overview: every invoice ends in one of three routes -->
+    <section class="overview" aria-label="Routes of the invoices">
+      <div class="overview-line">
+        <p><strong id="kpi-total-val">-</strong> <span id="kpi-total-label">invoices</span></p>
+        <span id="active-filter-badge" class="filter-badge" style="display: none;"></span>
+        <button id="btn-clear-filters" class="btn-plain" type="button" hidden>Show all</button>
+        <p class="pass-note" id="pass-note" hidden><i></i><span></span></p>
       </div>
+      <div class="route-overview" id="route-overview" role="group" aria-label="Filter by route"></div>
+    </section>
 
-      <!-- D3 Multi-View Canvas Wrapper -->
+    <!-- Data filters and view settings -->
+    <section class="settings" id="settings" aria-label="Filters and settings" hidden>
+      <section class="control-section" aria-labelledby="split-heading">
+        <h3 id="split-heading" class="control-label">Data</h3>
+        <div id="split-selector" class="split-selector" role="group" aria-label="Dataset split"></div>
+        <p id="dataset-note" class="control-help"></p>
+      </section>
+      <section class="control-section" aria-label="Filters">
+        <label class="filter-field" for="select-rule-filter">Rule
+          <select id="select-rule-filter" class="filter-select">
+            <option value="all">All 13 rules</option>
+          </select>
+        </label>
+        <label class="filter-field" for="select-supplier-filter">Supplier
+          <select id="select-supplier-filter" class="filter-select">
+            <option value="all">All suppliers</option>
+          </select>
+        </label>
+        <label class="filter-field" for="input-search">Search
+          <input type="text" id="input-search" class="filter-select" placeholder="ID, number, supplier, buyer">
+        </label>
+      </section>
+      <div class="control-section">
+      <section class="control-section" aria-labelledby="mode-heading">
+        <h3 id="mode-heading" class="control-label">Matrix cells</h3>
+        <div class="segmented-control matrix-mode-toggle" role="group" aria-label="Rule matrix display mode">
+          <button type="button" class="matrix-mode-btn" data-matrix-mode="single" aria-pressed="false">Fields read</button>
+          <button type="button" class="matrix-mode-btn active" data-matrix-mode="multi" aria-pressed="true">Shared errors</button>
+        </div>
+      </section>
+      <section class="control-section" aria-labelledby="sort-heading">
+        <h3 id="sort-heading" class="control-label">Sort rules</h3>
+        <div class="segmented-control rule-sort-toggle" role="group" aria-label="Rule row sort order">
+          <button type="button" class="sort-mode-btn active" data-rule-sort="default" aria-pressed="true">Check order</button>
+          <button type="button" class="sort-mode-btn" data-rule-sort="fail-count" aria-pressed="false">Failures</button>
+        </div>
+      </section>
+      </div>
+      <div class="control-section">
+      <section class="control-section" aria-labelledby="min-failures-heading">
+        <div class="range-heading">
+          <h3 id="min-failures-heading" class="control-label">Fade below</h3>
+          <output id="min-failures-value" for="min-failures-slider">0</output>
+        </div>
+        <input id="min-failures-slider" class="control-range" type="range" min="0" max="100" step="1" value="0">
+        <div class="range-limits"><span>0</span><span id="min-failures-max">-</span></div>
+      </section>
+      <section class="control-section" aria-labelledby="row-height-heading">
+        <div class="range-heading">
+          <h3 id="row-height-heading" class="control-label">Row height</h3>
+          <output id="row-height-value" for="row-height-slider">42 px</output>
+        </div>
+        <input id="row-height-slider" class="control-range" type="range" min="36" max="60" step="1" value="42">
+      </section>
+      <section class="control-section" aria-labelledby="flow-width-heading">
+        <div class="range-heading">
+          <h3 id="flow-width-heading" class="control-label">Flow width</h3>
+          <output id="flow-width-value" for="flow-width-slider">100 px</output>
+        </div>
+        <input id="flow-width-slider" class="control-range" type="range" min="30" max="120" step="1" value="100">
+      </section>
+      </div>
+      <section class="control-section" aria-labelledby="conformance-heading">
+        <h3 id="conformance-heading" class="control-label">Match with manifest</h3>
+        <dl class="conformance">
+          <dt>All results</dt><dd id="conformance-all">-</dd>
+          <dt>Without dataset labels</dt><dd id="conformance-own">-</dd>
+        </dl>
+        <p class="control-help">The code does what it should on the test data. Real invoices were not tested. <span id="label-only-note"></span></p>
+      </section>
+    </section>
+
+    <!-- One invoice to break -->
+    <section class="invoice-card is-untouched" id="invoice-card" aria-labelledby="invoice-heading">
+      <h2 id="invoice-heading">Break an invoice</h2>
+      <p class="invoice-hint"><strong>Click a number</strong> to read it wrong. Which rules notice?</p>
+      <div class="invoice-paper">
+        <p id="invoice-seller"></p>
+        <div id="invoice-values"></div>
+        <p class="invoice-result">Result <strong class="invoice-stamp stamp-pass" id="invoice-stamp">Pass</strong></p>
+      </div>
+      <p id="invoice-reasons" aria-live="polite"></p>
+      <button type="button" class="btn-plain" id="btn-repair" hidden>Undo the mistake</button>
+      <p class="invoice-note">Only an example. The other invoices stay as they are.</p>
+    </section>
+
+    <!-- Data flow, rule matrix and result bars -->
+    <section class="vis-panel" aria-labelledby="rules-heading">
+      <div class="vis-header">
+        <h2 id="rules-heading">The invoices and the 13 rules</h2>
+        <button type="button" class="btn-plain" id="btn-feed">Watch them flow</button>
+        <p class="vis-hint">Connected dots: these rules fail together.</p>
+      </div>
       <div class="matrix-container-wrapper">
         <svg id="vis-canvas"></svg>
       </div>
     </section>
 
-    <!-- FILTER AND CONTROL TOOLBAR (View C) -->
-    <section class="filter-toolbar">
-      <div class="filter-group-left">
-        <!-- Triage Quick Filter Pills -->
-        <div class="triage-pills">
-          <button class="triage-pill active" data-route="all">All Records</button>
-          <button class="triage-pill" data-route="Pass">● Pass (Green)</button>
-          <button class="triage-pill" data-route="Human review">● Review (Yellow)</button>
-          <button class="triage-pill" data-route="Invalid">● Invalid (Red)</button>
+    <!-- Rule overlap and what-if -->
+    <section class="overlap-panel" aria-labelledby="overlap-heading">
+      <div class="vis-header">
+        <h2 id="overlap-heading">Do we need all 13 rules?</h2>
+        <button type="button" class="btn-plain" id="btn-enable-rules" hidden>Switch all rules on</button>
+      </div>
+      <p class="overlap-intro">Some rules catch the same mistakes. Switch one off and see if anything changes.</p>
+      <div class="overlap-grid">
+        <div class="switch-panel">
+          <h3>Switch a rule off</h3>
+          <p class="switch-legend">
+            <span><i class="is-invalid"></i><i class="is-review"></i> Needs this rule</span>
+            <span><i></i> Caught by others too</span>
+          </p>
+          <p class="switch-example" id="switch-example"></p>
+          <ul id="rule-switches"></ul>
         </div>
-
-        <!-- Rule Filter -->
-        <select id="select-rule-filter" class="filter-select">
-          <option value="all">All 13 Rules</option>
-        </select>
-
-        <!-- Supplier Filter -->
-        <select id="select-supplier-filter" class="filter-select">
-          <option value="all">All Suppliers (15)</option>
-        </select>
-      </div>
-
-      <!-- Active Filter Badge & Reset -->
-      <div class="active-filter-indicator">
-        <span id="active-filter-badge" class="filter-badge" style="display: none;"></span>
-        <button id="btn-clear-filters" class="btn-clear-filter" style="display: none;">Reset Filters</button>
-      </div>
-
-      <!-- Search Box -->
-      <div class="search-box">
-        <span class="search-icon">&#128269;</span>
-        <input type="text" id="input-search" placeholder="Search by ID, invoice #, buyer, seller...">
+        <div class="impact-panel">
+          <h3>What changes</h3>
+          <p class="impact-number" aria-live="polite"><strong id="impact-moved">0</strong> <span id="impact-text">invoices get a different result</span></p>
+          <div id="impact-bars"></div>
+          <p class="impact-note" id="impact-note"></p>
+        </div>
+        <figure class="overlap-figure">
+          <h3>Who fails together</h3>
+          <figcaption>Each square is a pair of rules that fail on the same invoices. Click it to list them.</figcaption>
+          <div><svg id="overlap-canvas" role="group" aria-label="Rule overlap matrix"></svg></div>
+        </figure>
       </div>
     </section>
 
-    <!-- DETAILS-ON-DEMAND DATA TABLE (View D) -->
-    <section class="table-panel">
-      <div class="table-header">
-        <h3>Details-on-Demand: Filtered Invoices</h3>
-        <span class="table-count-label" id="table-count-label">Loading invoices...</span>
-      </div>
-
+    <!-- Details on demand -->
+    <details class="table-panel" id="invoice-list">
+      <summary><span id="table-count-label">Invoices</span></summary>
       <div class="table-responsive">
         <table class="data-table" id="invoices-table">
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>Invoice #</th>
-              <th>Supplier</th>
-              <th>Invoice Date</th>
-              <th>Due Date</th>
-              <th style="text-align: right;">Subtotal</th>
-              <th style="text-align: right;">VAT Total</th>
-              <th style="text-align: right;">Grand Total</th>
-              <th>Triage Route</th>
-              <th>Failed Rules</th>
-              <th style="text-align: center;">Action</th>
-            </tr>
+            <tr><th>Invoice</th><th>Supplier</th><th class="num">Total</th><th>Route</th><th>Failed rules</th><th><span class="sr-only">Inspect</span></th></tr>
           </thead>
-          <tbody>
-            <!-- Populated via TableView -->
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
-
-      <!-- Pagination -->
       <div class="pagination-container">
         <span id="page-indicator">Page 1 of 1</span>
         <div class="pagination-controls">
@@ -176,33 +185,59 @@
           <button class="pagination-btn" id="btn-next-page">Next &rarr;</button>
         </div>
       </div>
-    </section>
+    </details>
 
   </main>
 
   <!-- Interactive Floating Tooltip -->
   <div class="vis-tooltip" id="vis-tooltip"></div>
+  <div class="rule-info-tooltip" id="rule-info-tooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- DETAILS DRAWER MODAL (Details on Demand) -->
   <div class="drawer-overlay" id="inspection-modal">
-    <div class="drawer-modal">
+    <div class="drawer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-invoice-id">
       <div class="drawer-header">
         <div class="drawer-title-group">
           <h2>
-            <span>Invoice Inspection:</span>
+            <span>Invoice</span>
             <span id="modal-invoice-id" style="font-family: monospace; color: #0284c7;">-</span>
           </h2>
+          <span class="inspection-asset-badge" id="inspection-asset-badge" hidden></span>
         </div>
-        <button class="drawer-close" id="btn-close-modal">&times;</button>
+        <button class="drawer-close" id="btn-close-modal" aria-label="Close">&times;</button>
       </div>
 
-      <div class="drawer-tabs">
-        <button class="drawer-tab active" data-tab="trace">13-Rule Validation Audit Trace</button>
-        <button class="drawer-tab" data-tab="json">Raw Extracted JSON &amp; OCR Metadata</button>
-      </div>
-
-      <div class="drawer-body" id="modal-body-content">
-        <!-- Injected via DocRuleMatrixApp -->
+      <div class="inspection-workbench json-only" id="inspection-workbench">
+        <section class="inspection-pane audit-pane" aria-labelledby="inspection-trace-heading">
+          <header class="inspection-pane-header">
+            <h3 id="inspection-trace-heading">Rule results</h3>
+            <span>Failures first</span>
+          </header>
+          <div class="inspection-pane-content trace-list" id="inspection-trace-pane"></div>
+        </section>
+        <section class="inspection-pane json-pane" aria-labelledby="inspection-json-heading">
+          <header class="inspection-pane-header">
+            <h3 id="inspection-json-heading">Extracted JSON</h3>
+            <span>Click a rule to find its fields</span>
+          </header>
+          <div class="inspection-pane-content">
+            <div class="json-highlight-summary" id="json-highlight-summary"></div>
+            <div class="json-viewer" id="inspection-json-pane" role="region" aria-label="Formatted extracted invoice JSON" tabindex="0"></div>
+            <details class="ground-truth" id="ground-truth">
+              <summary>Known answer (test data only)</summary>
+              <p>The mistakes were put in on purpose, so the right answer is known. No rule reads it.</p>
+              <dl id="ground-truth-list"></dl>
+            </details>
+          </div>
+        </section>
+        <section class="inspection-pane pdf-pane" id="inspection-pdf-pane" aria-labelledby="inspection-pdf-heading" hidden>
+          <header class="inspection-pane-header">
+            <h3 id="inspection-pdf-heading">Source PDF</h3>
+            
+          </header>
+          <div class="pdf-verification-banner" id="pdf-verification-banner" aria-live="polite"></div>
+          <iframe id="invoice-pdf-frame" title="Source invoice PDF" loading="lazy"></iframe>
+        </section>
       </div>
     </div>
   </div>
@@ -216,10 +251,14 @@
   </script>
 
   <!-- View Components -->
+  <script src="js/motion.js"></script>
+  <script src="js/feed_view.js"></script>
+  <script src="js/playground_view.js"></script>
   <script src="js/sankey_view.js"></script>
   <script src="js/matrix_view.js"></script>
   <script src="js/support_view.js"></script>
   <script src="js/table_view.js"></script>
+  <script src="js/overlap_view.js"></script>
   <script src="js/app.js"></script>
 
 </body>

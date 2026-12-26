@@ -27,11 +27,13 @@ def main():
     print("  Institute of Visual Computing & Human-Centered Technology, TU Wien")
     print("  Author: Muhammad Sajid Bashir")
     print("=" * 70)
-    print(f"  Total Invoices Loaded: {summary['total_documents']:,}")
-    print(f"  Pass (Green):          {summary['pass_count']:,} ({summary['pass_percentage']}%)")
-    print(f"  Human Review (Yellow): {summary['review_count']:,} ({summary['review_percentage']}%)")
-    print(f"  Invalid (Red):         {summary['invalid_count']:,} ({summary['invalid_percentage']}%)")
-    print(f"  Ground Truth Agree:    {summary['agreement_rate']}%")
+    result = summary["validation"]
+    print(f"  Invoices:     {summary['total_documents']:,}")
+    print(f"  Pass:         {summary['pass_count']:,}")
+    print(f"  Human review: {summary['review_count']:,}")
+    print(f"  Invalid:      {summary['invalid_count']:,}")
+    print(f"  Match with manifest: {result['agreed']:,} ({result['agreement_rate']}%), "
+          f"without labels: {result['independent_agreed']:,} ({result['independent_rate']}%)")
     print("-" * 70)
     print("  Starting Web Server on: http://localhost:5000")
     print("  Press Ctrl+C to stop.")

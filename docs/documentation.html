@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to run DocRuleMatrix, how to read the graph, and what the 13 rules check.">
+  <meta name="author" content="Muhammad Sajid Bashir">
+  <meta property="og:title" content="DocRuleMatrix documentation">
+  <meta property="og:description" content="How to run DocRuleMatrix, how to read the graph, and what the 13 rules check.">
+  <meta property="og:image" content="assets/screenshot.jpg">
+  <title>DocRuleMatrix documentation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" width="36" height="36" alt="">DocRuleMatrix</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="demo/index.html">Demo</a>
+        <a href="index.html#techniques">Techniques</a>
+        <a href="index.html#paper">Paper</a>
+        <a href="documentation.html" aria-current="page">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="docs-head">
+      <h1>Documentation</h1>
+      <p>If you only want to try it, open the <a href="demo/index.html">demo</a>. This page explains the problem, the techniques, how to use the app and how the code works.</p>
+    </div>
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="On this page">
+        <a href="#case">Case study</a><a href="#goal">The goal</a><a href="#paper">From the paper</a><a href="#methods">Techniques</a><a href="#design">Design decisions</a><a href="#run">Install and run</a><a href="#use">A short tour</a><a href="#settings">Settings</a><a href="#rules">The 13 rules</a><a href="#data">The invoices</a><a href="#datasets">Your own invoices</a><a href="#proposal">The proposal</a><a href="#validation">Does it work?</a><a href="#performance">Speed</a><a href="#code">The code</a><a href="#hosting">Publishing</a><a href="#references">References</a>
+      </nav>
+      <div class="docs-content">
+        <svg class="docs-art" width="820" height="262" aria-hidden="true"><g class="branch"><path class="red" d="M87 8q0 16 16 16H140"/><path class="yellow" d="M47 40q0 16 16 16H140"/><path class="yellow" d="M41 72q0 16 16 16H140"/><path class="yellow" d="M35 104q0 16 16 16H140"/><path class="red" d="M63 136q0 16 16 16H140"/><path class="red" d="M57 168q0 16 16 16H140"/><path class="red" d="M51 200q0 16 16 16H140"/></g><path class="green" d="M0 0h16V8H0z"/><path class="yellow" d="M16 0h34V8H16z"/><path class="red" d="M50 0h40V8H50z"/><path class="green" d="M0 8h16V40H0z"/><path class="yellow" d="M16 8h34V40H16z"/><path class="red" d="M50 8h34V40H50z"/><path class="green" d="M0 40h16V72H0z"/><path class="yellow" d="M16 40h28V72H16z"/><path class="red" d="M44 40h34V72H44z"/><path class="green" d="M0 72h16V104H0z"/><path class="yellow" d="M16 72h22V104H16z"/><path class="red" d="M38 72h34V104H38z"/><path class="green" d="M0 104h16V136H0z"/><path class="yellow" d="M16 104h16V136H16z"/><path class="red" d="M32 104h34V136H32z"/><path class="green" d="M0 136h16V168H0z"/><path class="yellow" d="M16 136h16V168H16z"/><path class="red" d="M32 136h28V168H32z"/><path class="green" d="M0 168h16V200H0z"/><path class="yellow" d="M16 168h16V200H16z"/><path class="red" d="M32 168h22V200H32z"/><path class="green" d="M0 200h16V262H0z"/><path class="yellow" d="M16 200h16V262H16z"/><path class="red" d="M32 200h16V262H32z"/><rect class="joint" x="-3" y="5.5" width="96" height="5" rx="2.5"/><rect class="joint" x="-3" y="37.5" width="90" height="5" rx="2.5"/><rect class="joint" x="-3" y="69.5" width="84" height="5" rx="2.5"/><rect class="joint" x="-3" y="101.5" width="78" height="5" rx="2.5"/><rect class="joint" x="-3" y="133.5" width="72" height="5" rx="2.5"/><rect class="joint" x="-3" y="165.5" width="66" height="5" rx="2.5"/><rect class="joint" x="-3" y="197.5" width="60" height="5" rx="2.5"/><path class="grid" d="M150 24h510"/><rect class="cell red" x="154" y="13" width="26" height="22"/><rect class="cell red" x="188" y="13" width="26" height="22"/><rect class="cell red" x="222" y="13" width="26" height="22"/><rect class="cell red" x="256" y="13" width="26" height="22"/><rect class="cell red" x="290" y="13" width="26" height="22"/><rect class="cell red" x="358" y="13" width="26" height="22"/><rect class="cell red" x="392" y="13" width="26" height="22"/><rect class="cell red" x="426" y="13" width="26" height="22"/><rect class="cell red" x="460" y="13" width="26" height="22"/><rect class="cell red" x="494" y="13" width="26" height="22"/><rect class="cell red" x="528" y="13" width="26" height="22"/><rect class="cell red" x="596" y="13" width="26" height="22"/><rect class="cell red" x="630" y="13" width="26" height="22"/><rect class="red" x="682" y="18" width="14" height="12"/><rect class="green" x="696" y="18" width="96" height="12"/><path class="grid" d="M150 56h510"/><rect class="cell yellow" x="188" y="45" width="26" height="22"/><rect class="cell yellow" x="290" y="45" width="26" height="22"/><rect class="yellow" x="682" y="50" width="9" height="12"/><rect class="green" x="691" y="50" width="101" height="12"/><path class="grid" d="M150 88h510"/><rect class="cell yellow" x="290" y="77" width="26" height="22"/><rect class="yellow" x="682" y="82" width="9" height="12"/><rect class="green" x="691" y="82" width="101" height="12"/><path class="grid" d="M150 120h510"/><rect class="cell yellow" x="358" y="109" width="26" height="22"/><rect class="cell yellow" x="392" y="109" width="26" height="22"/><rect class="yellow" x="682" y="114" width="9" height="12"/><rect class="green" x="691" y="114" width="101" height="12"/><path class="grid" d="M150 152h510"/><rect class="cell red" x="426" y="141" width="26" height="22"/><rect class="cell red" x="460" y="141" width="26" height="22"/><rect class="red" x="682" y="146" width="14" height="12"/><rect class="green" x="696" y="146" width="96" height="12"/><path class="grid" d="M150 184h510"/><rect class="cell red" x="460" y="173" width="26" height="22"/><rect class="cell red" x="528" y="173" width="26" height="22"/><rect class="red" x="682" y="178" width="14" height="12"/><rect class="green" x="696" y="178" width="96" height="12"/><path class="grid" d="M150 216h510"/><rect class="cell red" x="528" y="205" width="26" height="22"/><rect class="cell red" x="596" y="205" width="26" height="22"/><rect class="cell red" x="630" y="205" width="26" height="22"/><rect class="red" x="682" y="210" width="14" height="12"/><rect class="green" x="696" y="210" width="96" height="12"/><path class="link" d="M303 56V88"/><circle cx="303" cy="56" r="6"/><circle cx="303" cy="88" r="6"/><path class="link" d="M473 152V184"/><circle cx="473" cy="152" r="6"/><circle cx="473" cy="184" r="6"/><path class="link" d="M541 184V216"/><circle cx="541" cy="184" r="6"/><circle cx="541" cy="216" r="6"/></svg>
+        <section id="case">
+          <h2>Case study: can a small company trust AI with its invoices?</h2>
+          <h3>The situation</h3>
+          <p>Imagine a small company that gets invoices from many suppliers. Someone types the numbers into the accounting software by hand. It is slow work, so the company wants AI to read the invoices instead.</p>
+          <p>AI is good at this, but not perfect. It can misread a digit, and the wrong number looks just as convincing as the right one. A wrong IBAN can send the money to a stranger. A wrong total means paying too much. A small company feels such a loss quickly.</p>
+          <p>So it seems to have two bad choices: trust the AI blindly, or check everything by hand and lose the time it wanted to save.</p>
+          <h3>The idea</h3>
+          <p>Let the AI read, but don't let it have the last word. Between reading and paying, DocRuleMatrix checks every invoice with 13 fixed rules. Does the VAT add up? Is this the IBAN we know from this supplier? Has this invoice been here before? The rules don't guess: the same invoice always gets the same answer, and every answer has a reason.</p>
+          <div class="table-wrap wide"><svg class="diagram workflow" viewBox="0 0 860 262" role="img" aria-label="An invoice is read by AI, which can misread it. 13 fixed rules check the data. The invoice then passes, goes to a person for review, or is invalid and must be corrected. The failures show where the AI often makes mistakes.">
+            <g class="box"><rect x="1" y="66" width="130" height="76"/><rect x="177" y="66" width="164" height="76" class="is-ai"/><rect x="387" y="66" width="168" height="76" class="is-rules"/></g>
+            <rect class="is-pass" x="621" y="1" width="238" height="60"/><rect class="is-review" x="621" y="74" width="238" height="60"/><rect class="is-invalid" x="621" y="147" width="238" height="60"/>
+            <g class="arrow"><path d="M131 104H171m-9-6 9 6-9 6M341 104H381m-9-6 9 6-9 6M555 104H615m-9-6 9 6-9 6M585 104V31H615m-9-6 9 6-9 6M585 104V177H615m-9-6 9 6-9 6"/><path class="is-back" d="M740 207V240H259V148"/><path d="M253 157l6-9 6 9"/></g>
+            <g class="name"><text x="14" y="98">Invoice</text><text x="190" y="98">AI reads it</text><text x="400" y="98" class="on-dark">13 fixed rules</text><text x="634" y="26">Pass</text><text x="634" y="99">Human review</text><text x="634" y="172">Invalid</text></g>
+            <g><text x="14" y="122">PDF or scan</text><text x="190" y="122">may misread a digit</text><text x="400" y="122" class="on-dark">same answer always</text><text x="634" y="48">no rule complains</text><text x="634" y="121">a person decides</text><text x="634" y="194">correct it before paying</text><text x="290" y="231">shows where the AI often gets it wrong</text></g>
+          </svg></div>
+          <p>The AI in this picture is not part of the project. The project starts with the data it would deliver.</p>
+          <h3>One invoice, step by step</h3>
+          <ol>
+            <li>Say the AI returns this for test invoice DEV-003: a subtotal of 590.30, VAT of 155.53 and a total of 740.83. Nothing looks wrong.</li>
+            <li>Rule 10 calculates the VAT again. 25.5 % of 590.30 is 150.53, so it doesn't match.</li>
+            <li>Rule 11 adds subtotal and VAT and gets 745.83 instead of 740.83. It doesn't match either.</li>
+            <li>The invoice is Invalid and leaves the stream. The inspector shows both rules, the numbers they compared and the original PDF.</li>
+            <li>A person looks at the VAT in the PDF, not at the whole invoice, and corrects one digit.</li>
+          </ol>
+          <h3>Finding the right amount of trust</h3>
+          <p>One invoice tells you about one mistake. The graph shows all 2,050 test invoices at once. If one rule fails again and again, the AI has a problem with that field, and a person should look there more closely. Where rules rarely fail, checking less may be fine. The hatched part of the green bar is a warning too: these invoices passed, but one of the rules had nothing to check.</p>
+          <h3>What other approaches do</h3>
+          <div class="table-wrap wide">
+            <table>
+              <thead><tr><th scope="col">Approach</th><th scope="col">What it tells you</th><th scope="col">What is missing here</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Check by hand</th><td>What is on the invoice</td><td>Time. A person has to read every field.</td></tr>
+            <tr><th scope="row">Confidence score of the AI</th><td>How sure the AI is</td><td>It can be sure and still be wrong. It doesn't check whether the amounts add up.</td></tr>
+            <tr><th scope="row">Explanations such as LIME [1] and SHAP [2]</th><td>Which inputs influenced one prediction</td><td>They explain the model. They don't say whether the invoice is correct.</td></tr>
+            <tr><th scope="row">RuleMatrix [3]</th><td>What a model has learned, drawn as a matrix of rules</td><td>The rules imitate a model, and each record follows only one of them.</td></tr>
+            <tr><th scope="row">A list of failed checks</th><td>What is wrong with one invoice</td><td>Which errors belong together, and which rules matter</td></tr>
+            <tr><th scope="row">DocRuleMatrix</th><td>Which invoices fail, why, and which rules find the same mistake</td><td>See the limits below</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The new part is the combination: the drawing from RuleMatrix, but with fixed rules that check the data itself, and invoices that can fail several of them.</p>
+          <h3>What it can't promise</h3>
+          <ul>
+            <li>A wrong value that still fits everything else gets through. Rules find contradictions, not the truth.</li>
+            <li>The company and all invoices are made up, and no AI was run. The mistakes were put into the data on purpose.</li>
+            <li>The time or money a real company would save was not measured. That would need real invoices and real users.</li>
+          </ul>
+          <p class="sources">[1] M. T. Ribeiro, S. Singh, and C. Guestrin, "'Why Should I Trust You?': Explaining the Predictions of Any Classifier," KDD 2016.<br>[2] S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," NIPS 2017.<br>[3] Y. Ming, H. Qu, and E. Bertini, see <a href="#references">References</a>.</p>
+
+        </section>
+
+        <section id="goal">
+          <h2>The goal</h2>
+          <p>DocRuleMatrix should show for many invoices at once which ones pass the checks, which ones need a person, and why.</p>
+          <p>It is made for people who check invoices, not for programmers. The technique is <strong>RuleMatrix</strong> by Ming, Qu and Bertini. Their paper asks four questions about a trained model. Here they become questions about invoices:</p>
+          <div class="table-wrap wide">
+            <table>
+              <thead><tr><th scope="col">In the paper</th><th scope="col">Here</th><th scope="col">Where to look</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">What has the model learned?</th><td>Which rules are there, and which fields do they read?</td><td>Rule matrix</td></tr>
+            <tr><th scope="row">How certain is it?</th><td>How often does a rule fail, and could it check the invoice at all?</td><td>Stacked bars</td></tr>
+            <tr><th scope="row">Why does it decide like this?</th><td>Why did this invoice get this result?</td><td>Break an invoice, inspector</td></tr>
+            <tr><th scope="row">Where is it likely to fail?</th><td>Which rules repeat each other, and what gets through without one?</td><td>Pairs of rules, switches</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="paper">
+          <h2>From the paper to this project</h2>
+          <h3>What the paper does</h3>
+          <p>RuleMatrix explains a trained model to people who are not machine learning experts. It works in three steps: learn a list of IF-THEN rules that imitates the model, filter that list, and draw it. In the drawing every rule is a row and every input feature a column. A Sankey diagram beside it shows how the data runs through the rules, and a support view shows how well each rule matches the model.</p>
+          <h3>What this project does instead</h3>
+          <p>Here the rules are written by hand, so nothing has to be learned. In the paper, each record belongs to the first rule that fits. An invoice can break several rules at once, and that is the main thing the drawing had to be changed for.</p>
+          <ol>
+            <li><strong>Check.</strong> All 13 rules run on every invoice. The program keeps the list of failed rules, and notes where a rule could not check anything.</li>
+            <li><strong>Decide.</strong> If a hard rule failed, the result is Invalid. If only audit rules failed, it is Human review. Otherwise the invoice passes.</li>
+            <li><strong>Draw the stream.</strong> An invoice leaves at the first rule it fails, so it is counted once and the widths add up.</li>
+            <li><strong>Draw the dots.</strong> A dot counts the invoices that fail this rule and also another rule reading the same field. Its area grows with that number. This is where the second and third mistake of an invoice stay visible.</li>
+            <li><strong>Compare.</strong> For every rule, the program works out the results again without it and counts how many invoices change.</li>
+          </ol>
+          <h3>Kept, changed and left out</h3>
+          <p>The layout follows Figures 1 and 4 of the paper.</p>
+            <div class="table-wrap wide">
+            <table>
+            <thead><tr><th scope="col">In the paper</th><th scope="col">Here</th><th scope="col">How and why</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Rule matrix: rules as rows, input features as columns</th><td>Kept</td><td>Same layout. The features are 15 invoice fields. A cell is filled when the rule reads the field.</td></tr>
+            <tr><th scope="row">Data distribution inside each cell</th><td>Adapted</td><td>The rules have no value ranges to draw. A cell instead shows a dot. Its size is the number of failures that also fail another rule reading the same field.</td></tr>
+            <tr><th scope="row">Data flow beside the matrix</th><td>Adapted</td><td>Invoices leave at the first rule they fail. As in the original, the streams split at joints and bend into the rows. All widths are linear and start at zero.</td></tr>
+            <tr><th scope="row">Support view with fidelity and evidence</th><td>Adapted</td><td>Bars show the route of the failures. Fidelity has no meaning here because there is no model to imitate.</td></tr>
+            <tr><th scope="row">Filtering and linked views</th><td>Adapted</td><td>Route, supplier, split and search change every view. Rules can also be switched off.</td></tr>
+            <tr><th scope="row">Enter your own input and see which rule applies</th><td>Adapted</td><td>You make reading mistakes in an example invoice. It moves down the flow, and the rules that notice the error stay visible.</td></tr>
+            <tr><th scope="row">Rule induction (SBRL), sampling, density estimation</th><td>Left out</td><td>The rules are written by hand, so there is nothing to learn or to estimate.</td></tr>
+            <tr><th scope="row">Click a cell to expand its density plot</th><td>Left out</td><td>Each result is a count, not a continuous distribution. Clicking a rule lists its invoices instead.</td></tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section id="methods">
+          <h2>The visualization techniques</h2>
+          <p>Red always means Invalid, yellow Human review and green Pass. The result is also written in words, so nobody has to rely on the colours.</p>
+            <div class="table-wrap wide">
+            <table>
+            <thead><tr><th scope="col">Question</th><th scope="col">Technique</th><th scope="col">Source</th><th scope="col">Visual encoding</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">How does the system sort invoices?</th><td>Animated flow from the invoice card through the rules into the result bar</td><td>Own extension</td><td>Movement shows the order of the steps. The rows appear when the first invoice reaches them. Each small page stands for the same number of invoices.</td></tr>
+            <tr><th scope="row">What does a single wrong value cause?</th><td>Interactive example: an animated invoice in the flow, brushed to the matrix</td><td>Paper, adapted from its custom input</td><td>Movement shows the path. The wrong field and the rules that notice it stay highlighted.</td></tr>
+            <tr><th scope="row">Which field does a rule read, and which rules share an error?</th><td>Matrix with linked dots inside the cells</td><td>Paper, adapted</td><td>Position shows rule and field. The size of a dot shows the number of shared failures. Lines connect the rules.</td></tr>
+            <tr><th scope="row">At which rule do invoices leave?</th><td>Flow diagram in the style of a Sankey diagram</td><td>Paper, adapted</td><td>Width shows the number of invoices, colour the route.</td></tr>
+            <tr><th scope="row">Where do the failures of a rule end up?</th><td>Normalized stacked bars</td><td>Paper, adapted</td><td>Length shows the share of invoices, colour the route.</td></tr>
+            <tr><th scope="row">Which rules fail together?</th><td>Co-occurrence matrix</td><td>Own extension</td><td>The area of a square shows the number of invoices.</td></tr>
+            <tr><th scope="row">What happens without a rule?</th><td>What-if analysis with two stacked bars, before and after</td><td>Own extension</td><td>Length shows the number of invoices, colour the route.</td></tr>
+            <tr><th scope="row">Which invoices are behind a number?</th><td>Coordinated views, filtering and details on demand</td><td>Paper, extended with an inspector</td><td>A selected rule is highlighted in the views and filters the table.</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <dl class="techniques">
+            <div><img src="assets/technique-example.png" width="760" height="609" alt="The example invoice with a wrong VAT amount and the result Invalid." loading="lazy"><dt>Break an invoice</dt><dd>The wrong value turns dark and the result changes.</dd></div>
+            <div><img src="assets/technique-inspector.png" width="760" height="609" alt="The inspector: failed rules on the left, the matching lines of the invoice data on the right." loading="lazy"><dt>Details on demand</dt><dd>The failed rule beside the lines of the invoice data it read.</dd></div>
+            <div><img src="assets/technique-pairs.png" width="760" height="608" alt="A triangular matrix with four dark squares." loading="lazy"><dt>Pairs of rules</dt><dd>The bigger the square, the more invoices fail both rules.</dd></div>
+            <div><img src="assets/technique-switches.png" width="760" height="608" alt="A switch and a bar for each rule." loading="lazy"><dt>Rules with a switch</dt><dd>The coloured part is what only this rule would catch.</dd></div>
+          </dl>
+          <p>When you filter, bars and streams move to their new size so you can follow the change. If your system asks for less motion, nothing moves.</p>
+          <p>The hatched part of the green bar shows invoices that passed although one of the rules could not check them.</p>
+        </section>
+
+        <section id="design">
+          <h2>Design decisions</h2>
+          <p>The project belongs to information visualization: the data is a table without a natural shape, so the layout had to be invented. These decisions shaped it.</p>
+          <div class="table-wrap wide">
+            <table>
+              <thead><tr><th scope="col">Topic</th><th scope="col">In this project</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Visualization pipeline</th><td>Invoices are read and checked, filtered and counted, turned into shapes, and drawn. A click starts again at the filter.</td></tr>
+            <tr><th scope="row">What, why, how (Munzner)</th><td><strong>What:</strong> a table with invoices as rows, the results of 13 rules, and one of three final results. <strong>Why:</strong> find frequent errors, compare rules, look up one invoice. <strong>How:</strong> the views in the section above.</td></tr>
+            <tr><th scope="row">Ranking of visual channels</th><td>Position shows the rule and the field. Length and width show the main counts. Area is harder to judge, so it is only used for overlaps, and the exact number appears when you point at it.</td></tr>
+            <tr><th scope="row">Colour</th><td>Three different hues for three results, no rainbow. In a simulation of red-green blindness the first green was almost the same as the red (colour difference 9). It is now 34, and an automatic test keeps it above 30.</td></tr>
+            <tr><th scope="row">Overview, zoom and filter, details on demand</th><td>Result bar, then filters and rules, then the list and the inspector.</td></tr>
+            <tr><th scope="row">SVG, Canvas or WebGL</th><td>SVG, because the page draws only about 700 elements. It stays sharp, and every element can be clicked.</td></tr>
+            <tr><th scope="row">Work on the server or in the browser</th><td>The server checks and counts, the browser draws. The number of shapes stays the same with more invoices.</td></tr>
+            <tr><th scope="row">Human in the loop</th><td>Software reads the invoice, the rules sort it, and a person decides the unclear ones.</td></tr>
+            <tr><th scope="row">Automation bias, trust</th><td>Pass only means that no rule complained. In the Benchmark, 220 of the 290 passed invoices have no PDF text to compare, so R13 could not check them. The bar marks them with hatching.</td></tr>
+            <tr><th scope="row">What-if scenarios, several views</th><td>Rules can be switched off, and all views show the same selection.</td></tr>
+            <tr><th scope="row">Matrix instead of node-link diagram</th><td>The pairs of rules are a small network. Drawn as a matrix it has no crossing lines. The order follows the checks, so rules that read the same fields are often close together.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="run" class="is-leaving two">
+          <h2>Install and run</h2>
+          <p>The project has two parts that start separately: the website and the app. You need Python 3.9 or newer.</p>
+          <div class="table-wrap wide">
+            <table>
+              <thead><tr><th scope="col">What you want to see</th><th scope="col">Start it with</th><th scope="col">Open</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Landing page</th><td>the website</td><td><a href="http://localhost:8000">localhost:8000</a></td></tr>
+            <tr><th scope="row">Documentation</th><td>the website</td><td><a href="http://localhost:8000/documentation.html">localhost:8000/documentation.html</a></td></tr>
+            <tr><th scope="row">Demo</th><td>the website</td><td><a href="http://localhost:8000/demo/index.html">localhost:8000/demo/index.html</a></td></tr>
+            <tr><th scope="row">App</th><td><code>python run.py</code></td><td><a href="http://localhost:5000">localhost:5000</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The demo and the app look the same and give the same answers. The app checks the invoices with Python while it runs. The demo uses results that were saved before, so it also works on GitLab Pages.</p>
+          <h3>Start the website</h3>
+          <p>Nothing has to be installed. Open the project folder in PowerShell:</p>
+          <pre><code>python scripts/update_site.py
+python -m http.server 8000 -d public</code></pre>
+          <h3>Start the app</h3>
+          <p>Use a second PowerShell window if the website is running:</p>
+          <pre><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python run.py</code></pre>
+          <p>On macOS and Linux the second line is <code>source .venv/bin/activate</code>. <code>run.py</code> only starts the app, not the landing page or this documentation. After the installation it also works offline. Press Ctrl+C to stop it.</p>
+        </section>
+
+        <section id="use" class="two">
+          <h2>A short tour</h2>
+          <h3>Watch</h3>
+          <p>When the page opens, invoices fall from the pile on the left through the rules and into the coloured bar at the top. <em>Skip</em> stops this and <em>Watch them flow</em> starts it again. Only a sample is drawn; the note beside the button says how many invoices one page stands for.</p>
+          <h3>Break an invoice</h3>
+          <p>Click a number on the example invoice and it is read wrong. The invoice drops down the stream, leaves at the first rule it breaks, and every rule that notices stays bright. R13 has nothing to say here, because the example has no PDF.</p>
+          <h3>Read the graph</h3>
+          <p>The letters are marked in the <a href="index.html#flow">picture on the home page</a>. In the stream (A), width is the number of invoices. The colour is the final result, so a yellow rule can have a red branch: those invoices also break a hard rule further down.</p>
+          <p>In the matrix (B), a filled square means the rule reads that field. A dot means that another rule fails on the same field for the same invoices, and a line shows which one. Bigger dots stand for more invoices.</p>
+          <p>In the bars (C), green only means that this one rule is satisfied. Grey means the rule had nothing to check.</p>
+          <h3>Switch rules off</h3>
+          <p>Below the graph you can switch rules off and see how many invoices get a different result. "104 of 209" means: 209 invoices fail this rule, and for 104 of them the result depends on it.</p>
+          <h3>Look at single invoices</h3>
+          <p>Filter with the coloured bar or under <em>Filters and settings</em>, then open the list at the bottom. For each invoice you see the rule results, the data and, for Dev and Holdout, the original PDF. A failed rule shows two values that don't fit together. It cannot know which of the two is wrong.</p>
+          <p>The box "Known answer (test data only)" holds the correct value. It exists because the mistakes were put in on purpose, and no rule reads it.</p>
+        </section>
+
+        <section id="settings" class="two">
+          <h2>What you can adjust</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Dataset</th><td>Benchmark, Mixed errors or your own folder</td></tr>
+            <tr><th scope="row">Data</th><td>All invoices, or only Dev, Holdout or Fixtures</td></tr>
+            <tr><th scope="row">Result, rule, supplier, search</th><td>Filter all views together. The rule is highlighted instead, and the list shows its failures.</td></tr>
+            <tr><th scope="row">Matrix cells</th><td>Only the fields a rule reads, or also the shared errors (dots)</td></tr>
+            <tr><th scope="row">Sort rules</th><td>In the order they are checked, or by number of failures</td></tr>
+            <tr><th scope="row">Fade below</th><td>Fades rules with fewer failures than this number</td></tr>
+            <tr><th scope="row">Row height, flow width</th><td>Size of the graph</td></tr>
+            <tr><th scope="row">Rule switches</th><td>Switch off any of the 13 rules and see what changes</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rules" class="is-leaving one">
+          <h2>The 13 rules</h2>
+          <p>Every invoice goes through all 13 rules. There are two groups, as in the proposal: if one of the 5 hard rules fails, the invoice is Invalid. If only some of the 8 audit rules fail, it goes to Human review. Amounts must match to the cent (<code>Decimal</code>, <code>ROUND_HALF_UP</code>).</p>
+            <div class="table-wrap wide">
+            <table>
+            <thead><tr><th scope="col">No.</th><th scope="col">Rule</th><th scope="col">Condition</th><th scope="col">If it fails</th><th scope="col" class="num">Failures</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">R1</th><td><code>R_SCHEMA</code></td><td>All mandatory fields and complete line items are present.</td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">105</td></tr>
+            <tr><th scope="row">R2</th><td><code>R_BID_CHECKSUM</code></td><td>The Finnish business ID (Y-tunnus) has a valid MOD-11 check digit.</td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><th scope="row">R3</th><td><code>R_SUPPLIER_IBAN</code></td><td>The payment IBAN equals the one in the supplier registry.</td><td><span class="tag tag-review">Human review</span></td><td class="num">209</td></tr>
+            <tr><th scope="row">R4</th><td><code>R_IBAN_CHECKSUM</code></td><td>The payment IBAN passes ISO 7064 MOD-97-10.</td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><th scope="row">R5</th><td><code>R_REF_CHECKSUM</code></td><td>The Finnish reference number has a valid 7-3-1 check digit.</td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><th scope="row">R6</th><td><code>R_DUE_DATE</code></td><td>Due date = invoice date + payment term.</td><td><span class="tag tag-review">Human review</span></td><td class="num">104</td></tr>
+            <tr><th scope="row">R7</th><td><code>R_LINE_ARITH</code></td><td>Quantity × unit price = net, for each line, rounded to cents.</td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">304</td></tr>
+            <tr><th scope="row">R8</th><td><code>R_SUBTOTAL</code></td><td>Sum of the line nets = subtotal.</td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">309</td></tr>
+            <tr><th scope="row">R9</th><td><code>R_VAT_RATE</code></td><td>Each rate is 0, 10, 13.5, 14, 24 or 25.5 %.</td><td><span class="tag tag-review">Human review</span></td><td class="num">106</td></tr>
+            <tr><th scope="row">R10</th><td><code>R_VAT_CALC</code></td><td>Base × rate = VAT for each rate, and the sum equals the VAT total.</td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">105</td></tr>
+            <tr><th scope="row">R11</th><td><code>R_TOTAL</code></td><td>Subtotal + VAT = total.</td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">416</td></tr>
+            <tr><th scope="row">R12</th><td><code>R_DUPLICATE</code></td><td>No other invoice has the same supplier and invoice number.</td><td><span class="tag tag-review">Human review</span></td><td class="num">106</td></tr>
+            <tr><th scope="row">R13</th><td><code>R_GROUNDING</code></td><td>Key values occur in the text layer of the source PDF.</td><td><span class="tag tag-review">Human review</span></td><td class="num">100</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <h3>Where the rules are weak</h3>
+          <p><strong>VAT rate.</strong> Finland lowered its 14 % rate to 13.5 % on 1 January 2026, but the test data still uses 14 % after that date. The rule ignores the invoice date and accepts both, and also the old 24 %.</p>
+          <p><strong>Duplicates.</strong> The app finds 6 pairs with the same supplier and invoice number. Both invoices of a pair are identical, so a label in the data says which one is the copy. Another 100 fixtures are copies of invoices that are not in the dataset, so only the label gives them away.</p>
+          <p><strong>PDF check.</strong> The rule can check 120 invoices, because their PDFs contain searchable text. The other 1,930 have no PDF or only a scan. The 100 failures come from labels.</p>
+        </section>
+
+        <section id="data" class="one">
+          <h2>The invoices and their mistakes</h2>
+          <p>The main dataset is called Benchmark. It is synthetic and imitates the output of invoice-reading software; no such software was run. In Dev and Holdout, the mistake is already printed in the PDF. The fixtures were generated by <code>scripts/generate_fixtures.py</code>.</p>
+          <p>There are 17 kinds of mistakes and 3 groups without any.</p>
+          <details>
+            <summary>Show all 20 with counts</summary>
+            <div class="table-wrap wide">
+            <table>
+            <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Failed rules</th><th scope="col">Route</th><th scope="col" class="num">Invoices</th></tr></thead>
+            <tbody>
+            <tr><td><code>total_off</code></td><td>Total changed</td><td><code>R_TOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">106</td></tr>
+            <tr><td><code>decimal_shift</code></td><td>Decimal point of the total moved</td><td><code>R_TOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">100</td></tr>
+            <tr><td><code>subtotal_off</code></td><td>Subtotal changed</td><td><code>R_SUBTOTAL</code>, <code>R_TOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">105</td></tr>
+            <tr><td><code>vat_total_off</code></td><td>VAT total changed</td><td><code>R_VAT_CALC</code>, <code>R_TOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">105</td></tr>
+            <tr><td><code>line_net_off</code></td><td>Net of one line changed</td><td><code>R_LINE_ARITH</code>, <code>R_SUBTOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">104</td></tr>
+            <tr><td><code>qty_misread</code></td><td>Quantity misread</td><td><code>R_LINE_ARITH</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">100</td></tr>
+            <tr><td><code>unit_price_misread</code></td><td>Unit price misread</td><td><code>R_LINE_ARITH</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">100</td></tr>
+            <tr><td><code>missed_line</code></td><td>One line missing</td><td><code>R_SUBTOTAL</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">100</td></tr>
+            <tr><td><code>missing_field</code></td><td>Mandatory field missing</td><td><code>R_SCHEMA</code></td><td><span class="tag tag-invalid">Invalid</span></td><td class="num">105</td></tr>
+            <tr><td><code>iban_digit</code></td><td>One IBAN digit changed</td><td><code>R_SUPPLIER_IBAN</code>, <code>R_IBAN_CHECKSUM</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><td><code>iban_changed</code></td><td>Valid IBAN of another account</td><td><code>R_SUPPLIER_IBAN</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">104</td></tr>
+            <tr><td><code>ytunnus_digit</code></td><td>Business ID digit changed</td><td><code>R_BID_CHECKSUM</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><td><code>reference_digit</code></td><td>Reference number digit changed</td><td><code>R_REF_CHECKSUM</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">105</td></tr>
+            <tr><td><code>due_date_mismatch</code></td><td>Due date does not match the term</td><td><code>R_DUE_DATE</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">104</td></tr>
+            <tr><td><code>vat_rate_unknown</code></td><td>VAT rate not used in Finland</td><td><code>R_VAT_RATE</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">106</td></tr>
+            <tr><td><code>duplicate</code></td><td>Copy of another invoice</td><td><code>R_DUPLICATE</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">106</td></tr>
+            <tr><td><code>ungrounded_consistent</code></td><td>Consistent values that are not in the document</td><td><code>R_GROUNDING</code></td><td><span class="tag tag-review">Human review</span></td><td class="num">100</td></tr>
+            <tr><td><code>none</code></td><td>No fault (Dev and Holdout)</td><td>–</td><td><span class="tag tag-pass">Pass</span></td><td class="num">90</td></tr>
+            <tr><td><code>clean_control</code></td><td>No fault (fixtures)</td><td>–</td><td><span class="tag tag-pass">Pass</span></td><td class="num">100</td></tr>
+            <tr><td><code>rounding_control</code></td><td>No fault, amounts that need careful rounding</td><td>–</td><td><span class="tag tag-pass">Pass</span></td><td class="num">100</td></tr>
+            </tbody>
+            </table>
+            </div>
+          </details>
+        </section>
+
+        <section id="datasets" class="one">
+          <h2>Use your own invoices</h2>
+          <p>You can switch datasets at the top of the app. Besides the Benchmark there is Mixed errors: 1,000 generated invoices with zero to four random mistakes each, so far more rules fail together.</p>
+          <p>To add your own:</p>
+          <ol>
+            <li>Create a folder in <code>data/</code>, for example <code>data/my-invoices</code>.</li>
+            <li>Put a file <code>invoices_all.json</code> into it. The one in <code>data/mixed</code> shows the format.</li>
+            <li>Restart the app and pick your folder under Dataset.</li>
+          </ol>
+          <p>These files are optional:</p>
+            <div class="table-wrap">
+            <table>
+            <thead><tr><th scope="col">Optional file</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+            <tr><td><code>suppliers.json</code></td><td>Your supplier registry. Without it, the app uses the one of the Benchmark.</td></tr>
+            <tr><td><code>manifest.csv</code></td><td>Expected results (<code>id</code>, <code>set</code>, <code>expected_route</code>, <code>expected_failed_rules</code>). Without it, the app shows "No expected results".</td></tr>
+            <tr><td><code>dataset.json</code></td><td>Name and description shown in the app</td></tr>
+            <tr><td><code>pdf/&lt;set&gt;/&lt;id&gt;.pdf</code>, <code>pdf_text.json</code></td><td>Source PDFs and their text layers</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <p>The rules stay the same for every dataset. <code>R_BID_CHECKSUM</code>, <code>R_REF_CHECKSUM</code> and <code>R_VAT_RATE</code> expect Finnish invoices.</p>
+        </section>
+
+        <section id="proposal" class="one">
+          <h2>What the proposal promised</h2>
+          <p>The <a href="https://github.com/rulematrix/rule-matrix-py">authors' code</a> and the proposal were the starting point. Not everything turned out as planned.</p>
+          <div class="table-wrap wide">
+            <table>
+              <thead><tr><th scope="col">Planned</th><th scope="col">Result</th><th scope="col">What happened</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Matrix with 13 rules, in two groups</th><td>Done</td><td>5 hard rules and 8 audit rules, 15 invoice fields</td></tr>
+            <tr><th scope="row">Sankey flow that shows several failures per invoice</th><td>Changed</td><td>If an invoice left at every rule it breaks, it would be counted twice and the widths would not add up. It now leaves once. The dots, the lines and the pairs of rules show its other failures.</td></tr>
+            <tr><th scope="row">Table with details on demand</th><td>Done</td><td>With an inspector for rule results, data and PDF</td></tr>
+            <tr><th scope="row">Filter by supplier (optional)</th><td>Done</td><td>As a list instead of sliders</td></tr>
+            <tr><th scope="row">Upload of new invoices (optional)</th><td>Changed</td><td>No upload in the browser. You add a folder with invoices instead.</td></tr>
+            <tr><th scope="row">Fork of the authors' code, React</th><td>Changed</td><td>Written new in plain JavaScript and D3. React and D3 would both have wanted to control the same SVG, which the proposal named as its main risk.</td></tr>
+            <tr><th scope="row">Pandas for the rules</th><td>Changed</td><td>Plain Python with exact decimal numbers, so amounts match to the cent</td></tr>
+            <tr><th scope="row">Falling invoices, pairs of rules, rule switches, second dataset, online demo</th><td>Extra</td><td>Not in the proposal</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="validation" class="one">
+          <h2>Does it work?</h2>
+          <p>The proposal named two tests.</p>
+          <p><strong>Do the results agree?</strong> Expected were 45 % Invalid, 41 % Human review and 14 % Pass. The app gives exactly the expected result for every invoice, as the table shows.</p>
+          <p><strong>Does each rule catch its own mistakes?</strong> The proposal used line arithmetic as the example: 304 invoices should fail it, and 304 do. These are 100 wrong quantities, 100 wrong unit prices and 104 wrong line amounts.</p>
+          <p>The expected result of every test invoice is stored in a file, the manifest. One command compares it with what the rules say:</p>
+          <pre><code>python scripts/validate_rules.py</code></pre>
+          <p>All 2,050 invoices match. This proves that the code does what it was written to do. It says nothing about how well the rules would do on real invoices.</p>
+          <p>For 206 invoices the rules need help from a label in the data. Without any labels, 1,844 match (90.0 %). The Mixed errors dataset needs no labels, and there every result is right (1,000 of 1,000).</p>
+            <div class="table-wrap">
+            <table>
+            <thead><tr><th scope="col">Split</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Human review</th><th scope="col" class="num">Invalid</th><th scope="col" class="num">Total</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Dev</th><td class="num">60</td><td class="num">23</td><td class="num">17</td><td class="num">100</td></tr>
+            <tr><th scope="row">Holdout</th><td class="num">30</td><td class="num">12</td><td class="num">8</td><td class="num">50</td></tr>
+            <tr><th scope="row">Fixtures</th><td class="num">200</td><td class="num">800</td><td class="num">900</td><td class="num">1,900</td></tr>
+            <tr><th scope="row">All</th><td class="num">290</td><td class="num">835</td><td class="num">925</td><td class="num">2,050</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <p>There are also tests for broken input, the PDF check and the API:</p>
+          <pre><code>python -m unittest discover tests</code></pre>
+        </section>
+
+        <section id="performance" class="one">
+          <h2>Speed</h2>
+          <p>This is how long the server needs after a filter change. The larger datasets are copies of the Benchmark, measured once on my laptop with <code>scripts/measure_performance.py</code>.</p>
+            <div class="table-wrap">
+            <table>
+            <thead><tr><th scope="col" class="num">Invoices</th><th scope="col" class="num">Time</th></tr></thead>
+            <tbody>
+            <tr><td class="num">2,050</td><td class="num">0.04 s</td></tr>
+            <tr><td class="num">20,500</td><td class="num">0.4 s</td></tr>
+            <tr><td class="num">51,250</td><td class="num">1.0 s</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <p>The drawing doesn't slow down with more invoices, because it always has 13 rules and 15 fields.</p>
+        </section>
+
+        <section id="code" class="one">
+          <h2>How the code is organized</h2>
+          <p>The server is a small Flask app, the views are plain JavaScript with D3 7.9.2, and there is no build step.</p>
+          <div class="table-wrap wide"><svg class="diagram" viewBox="0 0 900 190" role="img" aria-label="data_loader.py and engine.py read the data and check it. app.py sends the results to app.js in the browser, which passes them to the view files. For the demo, stored results take the place of the server.">
+            <g class="box"><rect x="1" y="1" width="150" height="92"/><rect x="189" y="1" width="150" height="92"/><rect x="377" y="1" width="104" height="92"/><rect x="519" y="1" width="160" height="92"/><rect x="717" y="1" width="182" height="92"/><rect x="189" y="130" width="292" height="58"/></g>
+            <g class="arrow"><path d="M151 47H183m-9-6 9 6-9 6M339 47H371m-9-6 9 6-9 6M481 47H513m-9-6 9 6-9 6M679 38H711m-9-6 9 6-9 6M717 60H685m9-6-9 6 9 6M264 93V124m-6-9 6 9 6-9M481 159H599V99m-6 9 6-9 6 9"/></g>
+            <g class="name"><text x="12" y="28">data/</text><text x="200" y="28">data_loader.py</text><text x="200" y="52">engine.py</text><text x="388" y="28">app.py</text><text x="530" y="28">app.js</text><text x="728" y="28">*_view.js</text><text x="200" y="154">update_site.py, static_api.js</text></g>
+            <g><text x="12" y="52">invoices, suppliers,</text><text x="12" y="74">expected results</text><text x="200" y="76">run 13 rules once</text><text x="388" y="52">JSON API</text><text x="530" y="52">filters, clicks,</text><text x="530" y="74">layout</text><text x="728" y="52">draw with D3,</text><text x="728" y="74">one file per view</text><text x="200" y="176">stored results for the demo</text></g>
+          </svg></div>
+          <ol>
+            <li>At the start, <code>data_loader.py</code> reads the datasets and <code>engine.py</code> runs the rules on every invoice.</li>
+            <li>When you filter, <code>app.js</code> asks the API. <code>_select()</code> in <code>data_loader.py</code> picks the matching invoices and counts them.</li>
+            <li><code>app.js</code> hands the counts to the view files, which draw them. Clicks go back to <code>app.js</code>.</li>
+          </ol>
+            <div class="table-wrap">
+            <table>
+            <tbody>
+            <tr><td><code>backend/engine.py</code></td><td>The 13 rules, and what each result is based on</td></tr>
+            <tr><td><code>backend/data_loader.py</code></td><td>Duplicate index, shared filter and counts for the views</td></tr>
+            <tr><td><code>backend/app.py</code></td><td>API and static files</td></tr>
+            <tr><td><code>frontend/js/app.js</code></td><td>State, filters, layout and inspector</td></tr>
+            <tr><td><code>backend/playground.py</code></td><td>Runs the 13 rules for every combination of errors in the example invoice</td></tr>
+            <tr><td><code>frontend/js/feed_view.js</code></td><td>Invoices flowing from the card through the rules into the result bar</td></tr>
+            <tr><td><code>frontend/js/motion.js</code></td><td>Animated transitions</td></tr>
+            <tr><td><code>frontend/js/static_api.js</code></td><td>Browser version of the API, used only by the demo</td></tr>
+            <tr><td><code>frontend/js/*_view.js</code></td><td>One file for each view: example invoice, flow, matrix, bars, overlap and table</td></tr>
+            </tbody>
+            </table>
+            </div>
+          <details>
+            <summary>API endpoints</summary>
+            <p>All endpoints except <code>/api/rules</code>, <code>/api/datasets</code> and <code>/api/playground</code> accept <code>dataset</code> (default <code>benchmark</code>). The first six also accept <code>split</code>, <code>route</code>, <code>rule</code>, <code>supplier</code>, <code>fault</code>, <code>search</code> and <code>disabled</code>, a list of rule IDs separated by commas.</p>
+            <div class="table-wrap">
+            <table>
+            <thead><tr><th scope="col">GET</th><th scope="col">Returns</th></tr></thead>
+            <tbody>
+            <tr><td><code>/api/summary</code></td><td>Route counts, before/after counts for switched-off rules, manifest agreement</td></tr>
+            <tr><td><code>/api/matrix</code></td><td>Rules, invoice fields and cell counts</td></tr>
+            <tr><td><code>/api/sankey</code></td><td>First-failure flow through the 13 rules</td></tr>
+            <tr><td><code>/api/support</code></td><td>Triage counts per rule</td></tr>
+            <tr><td><code>/api/cooccurrence</code></td><td>Rule pairs that fail together, and how many routes each rule decides</td></tr>
+            <tr><td><code>/api/invoices</code></td><td>One table page; also takes page and page_size (1 to 200)</td></tr>
+            <tr><td><code>/api/invoice/&lt;id&gt;</code></td><td>One invoice with rule results and, for test data, the known answer</td></tr>
+            <tr><td><code>/api/pdf/&lt;id&gt;</code></td><td>Source PDF, or 404 if there is none</td></tr>
+            <tr><td><code>/api/playground</code></td><td>The example invoice, its possible errors and the results of all 512 combinations</td></tr>
+            <tr><td><code>/api/datasets</code></td><td>The available datasets</td></tr>
+            <tr><td><code>/api/rules</code></td><td>The 13 rule definitions</td></tr>
+            <tr><td><code>/api/suppliers</code></td><td>The 15 registered suppliers</td></tr>
+            </tbody>
+            </table>
+            </div>
+          </details>
+        </section>
+
+        <section id="hosting" class="one">
+          <h2>Publish the website</h2>
+          <p>GitLab Pages can't run Python. For the demo, <code>scripts/update_site.py</code> runs the rules once and saves the results as JSON. The browser then does the filtering (<code>static_api.js</code>). A test checks that the demo and the app give the same answers.</p>
+          <p>GitLab builds and publishes the site after every push to the main branch.</p>
+          <h3>When the data changes</h3>
+          <p>Restart the app, then rebuild the site and look at it:</p>
+          <pre><code>python scripts/update_site.py
+python -m http.server 8000 -d public</code></pre>
+          <p>The first command also lists numbers in the texts that no longer fit the data. If you changed PDFs, run <code>scripts/build_pdf_text.py</code> before it (needs <code>requirements-dev.txt</code>).</p>
+        </section>
+
+        <section id="references" class="is-leaving none">
+          <h2>References</h2>
+          <p>Y. Ming, H. Qu, and E. Bertini, "RuleMatrix: Visualizing and Understanding Classifiers with Rules," <em>IEEE TVCG</em>, vol. 25, no. 1, pp. 342–352, Jan. 2019. <a href="https://doi.org/10.1109/TVCG.2018.2864812">doi.org/10.1109/TVCG.2018.2864812</a></p>
+          <p>The authors' code, <a href="https://github.com/rulematrix/rule-matrix-py">rulematrix/rule-matrix-py</a> (MIT), was a reference; none of it was copied. <a href="https://d3js.org">D3</a> is used under the ISC licence.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Muhammad Sajid Bashir. Visualisierung (193.166), TU Wien, winter semester 2026.</p></div>
+  </footer>
+</body>
+</html>

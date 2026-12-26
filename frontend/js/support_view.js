@@ -4,11 +4,17 @@
  * Course: Visualization VU (193.166) 2026W
  * Author: Muhammad Sajid Bashir
  *
- * Implements the Traffic-Light Triage support view (TVCG Fig. 4C replacement):
- * - Replaces probabilistic ML fidelity circles with deterministic triage stacked bars.
- * - Colors: Red (#FF4136, Invalid), Yellow (#FFDC00, Review), Green (#2ECC40, Pass).
- * - Visualizes discrete invoice counts caught and passed per rule.
+ * Triage bars that replace the fidelity view of RuleMatrix (Fig. 4C):
+ * failures by route, invoices that pass this rule, and invoices the rule
+ * could not check. The green part is not the final Pass route.
  */
+
+const SUPPORT_SEGMENTS = [
+  { key: "invalid_count", color: "#FF4136", label: "Invalid" },
+  { key: "review_count", color: "#FFDC00", label: "Review" },
+  { key: "pass_count", color: "#2ad183", label: "Passes" },
+  { key: "unchecked_count", color: "#cbd5e1", label: "Can't check" }
+];
 
 class SupportView {
   constructor(containerId, options = {}) {
@@ -19,6 +25,8 @@ class SupportView {
       headerHeight: 110,
       barWidth: 200,
       barHeight: 18,
+      sortMode: "default",
+      minFailures: 0,
       onSelectRule: () => {}
     }, options);
     this.data = null;
@@ -26,12 +34,34 @@ class SupportView {
   }
 
   setData(supportData) {
-    this.data = supportData;
+    this.renderAnimated(() => { this.data = supportData; });
+  }
+
+  renderAnimated(change) {
+    const before = Motion.capture(this.container);
+    change();
     this.render();
+    Motion.play(this.container, before);
+  }
+
+  setProbe(probe) {
+    this.probe = probe;
+    this.highlightSelection();
   }
 
   setSelectedRule(ruleId) {
     this.selectedRuleId = ruleId;
+    this.highlightSelection();
+  }
+
+  setSortMode(mode) {
+    if (mode !== "default" && mode !== "fail-count") return;
+    if (this.options.sortMode === mode) return;
+    this.renderAnimated(() => { this.options.sortMode = mode; });
+  }
+
+  setMinFailures(value) {
+    this.options.minFailures = value;
     this.highlightSelection();
   }
 
@@ -41,29 +71,21 @@ class SupportView {
     this.container.selectAll("*").remove();
 
     const { width, rowHeight, headerHeight, barWidth, barHeight } = this.options;
-    const supportList = this.data;
+    const supportList = this.options.sortMode === "fail-count"
+      ? this.data
+        .map((row, index) => ({ row, index }))
+        .sort((a, b) => b.row.fail_count - a.row.fail_count || a.index - b.index)
+        .map(item => item.row)
+      : this.data;
 
     const g = this.container.append("g")
       .attr("class", "support-group");
 
-    // Title / Header label
     g.append("text")
-      .attr("x", width / 2)
-      .attr("y", headerHeight - 16)
-      .attr("text-anchor", "middle")
-      .attr("font-size", "11px")
-      .attr("font-weight", "700")
-      .attr("fill", "#475569")
-      .text("TRAFFIC-LIGHT TRIAGE (SUPPORT VIEW)");
-
-    // Sub-header explaining the glyphs
-    g.append("text")
-      .attr("x", width / 2)
-      .attr("y", headerHeight - 34)
-      .attr("text-anchor", "middle")
-      .attr("font-size", "9.5px")
-      .attr("fill", "#64748b")
-      .text("RED: Invalid | YELLOW: Review | GREEN: Pass");
+      .attr("x", 16).attr("y", headerHeight - 56)
+      .attr("font-size", "15px").attr("font-weight", "700").attr("fill", "#334155")
+      .text("How often it fails");
+    this.drawLegend(g, 16, headerHeight - 34, width - 24);
 
     // Rows
     supportList.forEach((row, i) => {
@@ -73,6 +95,7 @@ class SupportView {
       const rowG = g.append("g")
         .attr("class", `support-row support-${row.rule_id}`)
         .attr("data-rule-id", row.rule_id)
+        .attr("data-key", `bar-row-${row.rule_id}`).attr("data-y", rowY)
         .attr("cursor", "pointer")
         .on("click", () => {
           this.options.onSelectRule(row.rule_id);
@@ -90,140 +113,100 @@ class SupportView {
         .attr("y", rowY)
         .attr("width", width)
         .attr("height", rowHeight)
-        .attr("fill", i % 2 === 0 ? "#ffffff" : "#f8fafc")
-        .attr("stroke", "#e2e8f0")
-        .attr("stroke-width", 0.5);
+        .attr("fill", "#ffffff");
 
       // Stacked Bar Calculation
-      const total = row.total_evaluated || 2050;
+      const total = row.total_evaluated;
       const barX = 16;
       const barY = centerY - barHeight / 2;
-
-      const scale = d3.scaleLinear()
-        .domain([0, total])
-        .range([0, barWidth]);
-
-      const wInvalid = scale(row.invalid_count);
-      const wReview = scale(row.review_count);
-      const wPass = scale(row.pass_count);
-
-      // Stack container border
-      rowG.append("rect")
-        .attr("x", barX)
-        .attr("y", barY)
-        .attr("width", barWidth)
-        .attr("height", barHeight)
-        .attr("rx", 3)
-        .attr("fill", "#f1f5f9")
-        .attr("stroke", "#cbd5e1")
-        .attr("stroke-width", 1);
-
-      let currentX = barX;
-
-      // 1. Red Segment (Invalid)
-      if (row.invalid_count > 0) {
-        rowG.append("rect")
-          .attr("x", currentX)
-          .attr("y", barY)
-          .attr("width", Math.max(3, wInvalid))
-          .attr("height", barHeight)
-          .attr("fill", "#FF4136");
-        currentX += Math.max(3, wInvalid);
-      }
-
-      // 2. Yellow Segment (Review)
-      if (row.review_count > 0) {
-        rowG.append("rect")
-          .attr("x", currentX)
-          .attr("y", barY)
-          .attr("width", Math.max(3, wReview))
-          .attr("height", barHeight)
-          .attr("fill", "#FFDC00");
-        currentX += Math.max(3, wReview);
-      }
-
-      // 3. Green Segment (Pass)
-      if (row.pass_count > 0) {
-        const remainingW = Math.max(0, barX + barWidth - currentX);
-        rowG.append("rect")
-          .attr("x", currentX)
-          .attr("y", barY)
-          .attr("width", remainingW)
-          .attr("height", barHeight)
-          .attr("fill", "#2ECC40")
-          .attr("opacity", 0.85);
-      }
-
-      // Count label inside/beside the bar
       const isInvalid = row.target_route === "Invalid";
       const failCount = row.fail_count;
-      const failPct = ((failCount / total) * 100).toFixed(1);
-
+      const right = width - 16;
       rowG.append("text")
-        .attr("x", barX + barWidth + 8)
+        .attr("class", "support-fail-count")
+        .attr("x", right)
         .attr("y", centerY + 4)
-        .attr("font-size", "11px")
+        .attr("text-anchor", "end")
+        .attr("font-size", "15px")
         .attr("font-weight", "700")
         .attr("fill", isInvalid ? "#b91c1c" : "#854d0e")
-        .text(`${failCount} (${failPct}%)`);
+        .text(failCount.toLocaleString("en"));
+      const safeBarWidth = Math.max(24, Math.min(barWidth, right - barX - 44));
 
-      // Action Tag badge on the far right
-      const tagX = width - 85;
-      const tagBg = isInvalid ? "#fee2e2" : "#fef9c3";
-      const tagBorder = isInvalid ? "#fca5a5" : "#fde047";
-      const tagTextColor = isInvalid ? "#991b1b" : "#854d0e";
-      const tagLabel = isInvalid ? "INVALID" : "REVIEW";
+      const scale = d3.scaleLinear()
+        .domain([0, Math.max(1, total)])
+        .range([0, safeBarWidth]);
 
-      rowG.append("rect")
-        .attr("x", tagX)
-        .attr("y", centerY - 9)
-        .attr("width", 75)
-        .attr("height", 18)
-        .attr("rx", 3)
-        .attr("fill", tagBg)
-        .attr("stroke", tagBorder)
-        .attr("stroke-width", 1);
+      let currentX = barX;
+      SUPPORT_SEGMENTS.forEach((segment) => {
+        const segmentWidth = scale(row[segment.key]);
+        if (segmentWidth <= 0) return;
+        rowG.append("rect")
+          .attr("x", currentX).attr("y", barY)
+          .attr("width", segmentWidth).attr("height", barHeight)
+          .attr("data-key", `bar-${row.rule_id}-${segment.key}`).attr("data-x0", barX)
+          .attr("fill", segment.color);
+        currentX += segmentWidth;
+      });
 
-      rowG.append("text")
-        .attr("x", tagX + 37)
-        .attr("y", centerY + 4)
-        .attr("text-anchor", "middle")
-        .attr("font-size", "9px")
-        .attr("font-weight", "700")
-        .attr("fill", tagTextColor)
-        .text(tagLabel);
     });
 
     this.highlightSelection();
+  }
+
+  drawLegend(parent, x, y, maxWidth) {
+    let cursorX = x;
+    let cursorY = y;
+    SUPPORT_SEGMENTS.forEach((segment) => {
+      const item = parent.append("g");
+      item.append("rect")
+        .attr("y", -8).attr("width", 9).attr("height", 9).attr("rx", 2)
+        .attr("fill", segment.color);
+      const text = item.append("text")
+        .attr("x", 14).attr("font-size", "13px").attr("fill", "#334155")
+        .text(segment.label);
+      const itemWidth = 14 + text.node().getComputedTextLength() + 12;
+      if (cursorX > x && cursorX + itemWidth - 12 > x + maxWidth) {
+        cursorX = x;
+        cursorY += 18;
+      }
+      item.attr("transform", `translate(${cursorX}, ${cursorY})`);
+      cursorX += itemWidth;
+    });
   }
 
   highlightSelection() {
     if (!this.container) return;
     this.container.selectAll(".support-row")
       .attr("opacity", (d, i, nodes) => {
-        if (!this.selectedRuleId) return 1.0;
         const ruleId = d3.select(nodes[i]).attr("data-rule-id");
-        return ruleId === this.selectedRuleId ? 1.0 : 0.4;
+        const row = this.data.find(item => item.rule_id === ruleId);
+        const isCurrent = this.probe
+          ? !this.probe.rules.length || this.probe.rules.includes(ruleId)
+          : !this.selectedRuleId || ruleId === this.selectedRuleId;
+        const selectionOpacity = isCurrent ? 1 : 0.25;
+        const thresholdOpacity = row && row.fail_count < this.options.minFailures ? 0.18 : 1;
+        return selectionOpacity * thresholdOpacity;
       });
   }
 
   showTooltip(event, row) {
     const tooltip = d3.select("#vis-tooltip");
-    const total = row.total_evaluated || 2050;
+    const total = row.total_evaluated;
+    const labelled = row.annotation_count + row.assisted_count;
     const html = `
       <strong>${row.rule_id}: ${row.rule_name}</strong><br/>
-      Target Action: <span style="font-weight:700;">${row.target_route}</span><br/>
+      Route if it fails: ${row.target_route}<br/>
       <hr style="border:none;border-top:1px solid #475569;margin:4px 0;"/>
-      <span style="color:#FF4136;font-weight:700;">● Invalid:</span> ${row.invalid_count.toLocaleString()} (${row.invalid_pct}%)<br/>
-      <span style="color:#FFDC00;font-weight:700;">● Human Review:</span> ${row.review_count.toLocaleString()} (${row.review_pct}%)<br/>
-      <span style="color:#2ECC40;font-weight:700;">● Passing:</span> ${row.pass_count.toLocaleString()} (${row.pass_pct}%)<br/>
-      Total Evaluated: <strong>${total.toLocaleString()}</strong> invoices<br/>
-      <span style="font-size:10px;color:#94a3b8;">Click bar to filter data table</span>
+      Fails, route Invalid: <strong>${row.invalid_count.toLocaleString()}</strong> (${row.invalid_pct}%)<br/>
+      Fails, route Review: <strong>${row.review_count.toLocaleString()}</strong> (${row.review_pct}%)<br/>
+      Passes this rule: <strong>${row.pass_count.toLocaleString()}</strong> (${row.pass_pct}%)<br/>
+      Not checkable: <strong>${row.unchecked_count.toLocaleString()}</strong> (${row.unchecked_pct}%)<br/>
+      ${labelled ? `<em>${labelled} of the failures rely on a dataset label.</em><br/>` : ""}
+      Invoices in selection: ${total.toLocaleString()}
     `;
-    tooltip.html(html)
-      .style("left", `${event.pageX + 14}px`)
-      .style("top", `${event.pageY - 30}px`)
-      .style("opacity", 1);
+    tooltip.html(html).style("opacity", 1);
+    positionVisTooltip(tooltip, event, 14);
   }
 
   hideTooltip() {

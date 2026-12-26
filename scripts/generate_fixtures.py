@@ -7,14 +7,14 @@ import pandas as pd
 
 random.seed(20261102)
 
-with open('data/suppliers.json', encoding='utf-8') as f:
+with open('data/benchmark/suppliers.json', encoding='utf-8') as f:
     suppliers_list = json.load(f)
     suppliers = {s['supplier_id']: s for s in suppliers_list}
 
-df_manifest = pd.read_csv('data/manifest.csv')
+df_manifest = pd.read_csv('data/benchmark/manifest.csv')
 fixtures_df = df_manifest[df_manifest['set'] == 'fixture'].copy()
 
-os.makedirs('data/fixtures', exist_ok=True)
+os.makedirs('data/benchmark/fixtures', exist_ok=True)
 
 # Helper references for generation
 BUYERS = [
@@ -351,7 +351,7 @@ def generate_fixture_record(row, idx):
     }
     return invoice_doc
 
-fixtures_output_path = 'data/fixtures/fixtures.jsonl'
+fixtures_output_path = 'data/benchmark/fixtures/fixtures.jsonl'
 records = []
 for idx, (_, row) in enumerate(fixtures_df.iterrows()):
     rec = generate_fixture_record(row, idx)

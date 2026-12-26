@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """
-DocRuleMatrix - Comprehensive 13-Rule Deterministic Evaluation
+DocRuleMatrix - Conformance test of the 13 rules against each manifest.csv
 Institute of Visual Computing & Human-Centered Technology, TU Wien
 Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
-Automated validation of all 13 deterministic rules across all 2,050 invoices.
-Compares computed rule failures and triage routes with manifest.csv ground truth.
+The manifests were written together with the synthetic data, so this checks that
+the code implements the specification. It is not an accuracy estimate for unseen
+invoices. The second figure repeats the test without any dataset annotation.
 """
 
 import os
@@ -17,55 +18,49 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from backend.data_loader import InvoiceDataManager
+from backend.data_loader import load_datasets
 from backend.engine import RULE_DEFINITIONS
 
-def main():
-    print("=" * 65)
-    print("DocRuleMatrix: Comprehensive 13-Rule Deterministic Evaluation")
-    print("Institute of Visual Computing & Human-Centered Technology, TU Wien")
-    print("=" * 65)
-
-    mgr = InvoiceDataManager.get_instance(ROOT_DIR)
+def check(name, mgr):
     evals = mgr.evaluations
-    total_docs = len(evals)
-
-    rule_mismatches = 0
-    route_mismatches = 0
-
-    for ev in evals:
-        if not ev["agreed"]:
-            rule_mismatches += 1
-        if ev["route"] != ev["expected_route"]:
-            route_mismatches += 1
-
+    total = len(evals)
+    result = mgr.validation
     summary = mgr.get_summary()
 
-    print("-" * 65)
-    print(f"Total Documents Evaluated: {total_docs:,}")
-    print(f"Ground Truth Agreement:   {summary['agreement_rate']}%")
-    print(f"Rule Mismatches:          {rule_mismatches} / {total_docs}")
-    print(f"Route Mismatches:         {route_mismatches} / {total_docs}")
-    print("-" * 65)
-    print(f"Triage Classification Breakdown:")
-    print(f"  * Pass (Green):          {summary['pass_count']:,} ({summary['pass_percentage']}%)")
-    print(f"  * Human Review (Yellow): {summary['review_count']:,} ({summary['review_percentage']}%)")
-    print(f"  * Invalid (Red):         {summary['invalid_count']:,} ({summary['invalid_percentage']}%)")
-    print("-" * 65)
-    print("Rule Failure Frequency:")
-    for rule in RULE_DEFINITIONS:
-        r_id = rule["id"]
-        count = summary["rule_counts"].get(r_id, 0)
-        pct = (count / total_docs * 100) if total_docs else 0
-        print(f"  {r_id:<16} : {count:>4} invoices ({pct:>4.1f}%) | Target: {rule['route']}")
-    print("=" * 65)
+    rule_mismatches = [e for e in evals if set(e["failed_rules"]) != set(e["expected_failed_rules"])]
+    route_mismatches = [e for e in evals if e["route"] != e["expected_route"]]
 
-    if rule_mismatches == 0 and route_mismatches == 0:
-        print(">> SUCCESS: ALL 2,050 INVOICES AND 13 RULES VERIFIED WITH 100% AGREEMENT.")
-        return 0
-    else:
-        print(">> ERROR: Discrepancy detected between computed output and manifest ground truth.")
+    print("=" * 72)
+    print(f"DocRuleMatrix: conformance test, dataset {name}")
+    print("=" * 72)
+    print(f"Invoices:                     {total:,}")
+    print(f"Match (rules and route):      {result['agreed']:,} ({result['agreement_rate']}%)")
+    print(f"Match without annotations:    {result['independent_agreed']:,} ({result['independent_rate']}%)")
+    print(f"Rule / route mismatches:      {len(rule_mismatches)} / {len(route_mismatches)}")
+    print("-" * 72)
+    for label, key in (("Pass", "pass"), ("Human review", "review"), ("Invalid", "invalid")):
+        print(f"{label:<14} {summary[key + '_count']:>6,} ({summary[key + '_percentage']}%)")
+    print("-" * 72)
+    print(f"{'Rule':<16} {'Fails':>6} {'computed':>9} {'assisted':>9} {'annotated':>10} {'not checkable':>14}")
+    for rule in RULE_DEFINITIONS:
+        basis = result["basis"][rule["id"]]
+        print(f"{rule['id']:<16} {summary['rule_counts'][rule['id']]:>6} "
+              f"{basis['computed']['failed']:>9} {basis['assisted']['failed']:>9} "
+              f"{basis['annotation']['failed']:>10} {basis['not_checkable']['passed']:>14}")
+    print("=" * 72)
+
+    for e in (rule_mismatches + route_mismatches)[:10]:
+        print(f"MISMATCH {e['id']}: got {e['failed_rules']} / {e['route']}, "
+              f"expected {e['expected_failed_rules']} / {e['expected_route']}")
+    if rule_mismatches or route_mismatches:
         return 1
+    print("OK: every invoice matches the manifest.")
+    return 0
+
+
+def main():
+    return max([check(name, mgr) for name, mgr in load_datasets(ROOT_DIR).items() if mgr.validation["total"]])
+
 
 if __name__ == "__main__":
     sys.exit(main())
