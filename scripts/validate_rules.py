@@ -2,7 +2,6 @@
 """
 DocRuleMatrix - Conformance test of the 13 rules against each manifest.csv
 Institute of Visual Computing & Human-Centered Technology, TU Wien
-Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
 The manifests were written together with the synthetic data, so this checks that

@@ -1,7 +1,6 @@
 """
 DocRuleMatrix - Deterministic Rule Engine for AI-Extracted Invoices
 Institute of Visual Computing & Human-Centered Technology, TU Wien
-Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
 This module implements the 13 deterministic validation rules that replace

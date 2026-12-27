@@ -7,7 +7,7 @@ Refreshes everything that is generated from the data. Standard library only.
 2. Builds the complete website with the static demo in public/ (not in Git).
 3. Lists numbers in the README, the site and the tutorial that no longer match.
 
-GitLab CI runs this on every push to main and publishes public/. Preview it with
+Preview it with
 
     python -m http.server 8000 -d public
 """

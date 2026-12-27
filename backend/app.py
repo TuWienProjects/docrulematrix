@@ -1,7 +1,6 @@
 """
 DocRuleMatrix - Flask Web Server and REST API
 Institute of Visual Computing & Human-Centered Technology, TU Wien
-Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
 This module provides the HTTP API for DocRuleMatrix and serves the

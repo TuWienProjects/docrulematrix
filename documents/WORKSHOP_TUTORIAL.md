@@ -2,11 +2,11 @@
 
 How the project works, from the invoice to the picture. For readers who want to change a rule or a view.
 
-Muhammad Sajid Bashir · TU Wien 193.166 Visualisierung (2026W)
+Muhammad Sajid Bashir · TU Wien, 2026
 
 **Contents:** [1. The problem](#1-the-problem) · [2. The paper](#2-the-paper) · [3. The rules](#3-the-rules) · [4. The data](#4-the-data) · [5. From data to views](#5-from-data-to-views) · [6. Exercises](#6-exercises)
 
-To follow along, start the app with `python run.py` and open <http://localhost:5000>. The [README](../README.md#6-quickstart) explains the installation and how to open the website.
+To follow along, start the app with `python run.py` and open <http://localhost:5000>. The [README](../README.md#6-try-it) explains the installation and how to open the website.
 
 ## 1. The problem
 
@@ -38,7 +38,7 @@ RuleMatrix explains a trained classifier. It learns a rule list that imitates th
 | Support view with fidelity and evidence | Adapted | Bars show the route of the failures. Fidelity has no meaning here because there is no model to imitate. |
 | Filtering and linked views | Adapted | Route, supplier, split and search change every view. Rules can also be switched off. |
 | Enter your own input and see which rule applies | Adapted | You make reading mistakes in an example invoice. It moves down the flow, and the rules that notice the error stay visible. |
-| Rule induction (SBRL), sampling, density estimation | Left out | The rules are written by hand, so there is nothing to learn or to estimate. |
+| Rule induction (SBRL), sampling, density estimation | Left out | The rules are fixed, so there is nothing to learn or to estimate. |
 | Click a cell to expand its density plot | Left out | Each result is a count, not a continuous distribution. Clicking a rule lists its invoices instead. |
 
 ## 3. The rules
@@ -137,7 +137,7 @@ This dataset has 1,000 generated invoices with zero to four random errors each. 
 
 If rules are switched off (`disabled=R_TOTAL,R_VAT_CALC`), `_select()` drops their failures and calculates the route again.
 
-**Demo without a server** (`static_api.js`). GitLab Pages cannot run Python. For the demo, `scripts/update_site.py` stores the rule results as JSON, and `static_api.js` does the work of `_select()` in the browser. `tests/test_static_demo.py` compares its answers with the Flask API.
+**Demo without a server** (`static_api.js`). A plain web host cannot run Python. For the demo, `scripts/update_site.py` stores the rule results as JSON, and `static_api.js` does the work of `_select()` in the browser. `tests/test_static_demo.py` compares its answers with the Flask API.
 
 **Data flow** (`sankey_view.js`). The scale is `scaleLinear().domain([0, total]).range([0, flowWidth])`. Starting at zero matters: with a minimum width added, 100 invoices would look like far more than 5 % of 2,050.
 

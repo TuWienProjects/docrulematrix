@@ -16,7 +16,7 @@ env/
 Thumbs.db
 [Dd]esktop.ini
 
-# Built by scripts/update_site.py, GitLab builds it again
+# Built by scripts/update_site.py
 /public/
 
 # Reference code of the paper's authors, not part of this project
@@ -26,10 +26,8 @@ Thumbs.db
 /*.md
 !/README.md
 
-# Only these documents are part of the submission
+# Only the tutorial is part of the project
 /documents/*
-!/documents/visvu-2026-groupOtherTopic02-Bashir-proposal.pdf
-!/documents/Proposal_Presentation_GroupOtherTopic02.pdf
 !/documents/WORKSHOP_TUTORIAL.md
 
 # Archives and logs

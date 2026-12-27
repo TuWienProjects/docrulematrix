@@ -1,7 +1,6 @@
 """
 DocRuleMatrix - Data Loader and Aggregator Service
 Institute of Visual Computing & Human-Centered Technology, TU Wien
-Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
 This service loads one invoice dataset, executes the deterministic

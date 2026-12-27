@@ -2,7 +2,6 @@
 """
 DocRuleMatrix - Main Application Launcher
 Institute of Visual Computing & Human-Centered Technology, TU Wien
-Course: Visualization VU (193.166) 2026W
 Author: Muhammad Sajid Bashir
 
 Run this script to launch the DocRuleMatrix server:
