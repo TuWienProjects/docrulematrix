@@ -15,6 +15,8 @@ A case study in checking AI-extracted invoice data with 13 clear rules and one p
 [![Based on IEEE TVCG](https://img.shields.io/badge/Based%20on-IEEE%20TVCG%202019-0284c7)](https://doi.org/10.1109/TVCG.2018.2864812)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f9d61)](LICENSE)
 
+### [Live demo](https://tuwienprojects.github.io/docrulematrix/demo/index.html) · [Website](https://tuwienprojects.github.io/docrulematrix/) · [Documentation](https://tuwienprojects.github.io/docrulematrix/documentation.html)
+
 [The problem](#1-the-business-problem) · [The gap](#2-the-gap) · [The solution](#3-the-solution) · [The science](#4-the-science-behind-it) · [Results](#5-results) · [Try it](#6-try-it) · [How it works](#7-how-it-works)
 
 </div>
@@ -132,7 +134,9 @@ There are 21 automated tests. One filter change takes 0.04 s of server time for 
 
 ## 6. Try it
 
-You need Python 3.9 or newer.
+**In the browser:** open the [live demo](https://tuwienprojects.github.io/docrulematrix/demo/index.html). Nothing to install. It has the same views and gives the same answers as the app.
+
+**On your computer:** you need Python 3.9 or newer.
 
 **Website and demo**, nothing to install:
 
@@ -254,7 +258,7 @@ python -m unittest discover tests
 python scripts/validate_rules.py
 ```
 
-**Learn more:** the [tutorial](documents/WORKSHOP_TUTORIAL.md) shows how to change a rule. The full documentation is part of the website you start in [section 6](#6-try-it).
+**Learn more:** the [tutorial](documents/WORKSHOP_TUTORIAL.md) shows how to change a rule. The [documentation](https://tuwienprojects.github.io/docrulematrix/documentation.html) covers every view and rule.
 
 ## References
 
